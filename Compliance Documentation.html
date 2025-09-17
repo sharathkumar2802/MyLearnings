@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Sharathkumar">
+    <title>Compliance Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .main-header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 40px;
+        }
+        
+        h1 { 
+            color: white; 
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            letter-spacing: -0.02em;
+        }
+        
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .section-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .section-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .section-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-card.kyc { --card-gradient: linear-gradient(135deg, #667eea, #764ba2); }
+        .section-card.self-exclusion { --card-gradient: linear-gradient(135deg, #f093fb, #f5576c); }
+        .section-card.rg-limits { --card-gradient: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .section-card.misc { --card-gradient: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .section-card.dormancy { --card-gradient: linear-gradient(135deg, #fa709a, #fee140); }
+        .section-card.api { --card-gradient: linear-gradient(135deg, #667eea, #764ba2); }
+        
+        .code-examples {
+            display: grid;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .code-block {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #333;
+        }
+        
+        .code-block h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            color: #e6e6e6;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            background: var(--card-gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        .card-description {
+            color: #718096;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .explore-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--card-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .explore-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .data-table {
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 30px;
+        }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse;
+        }
+        th { 
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; 
+            padding: 20px 16px; 
+            text-align: left; 
+            font-size: 0.85rem; 
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+        td { 
+            padding: 15px 12px; 
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 12px; 
+            vertical-align: top;
+            line-height: 1.5;
+            border-right: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+            font-family: 'Calibri', sans-serif;
+            font-weight: 400;
+            letter-spacing: -0.005em;
+        }
+        tbody tr:nth-child(even) { 
+            background: linear-gradient(90deg, #f8f9fa, #ffffff); 
+        }
+        tbody tr:hover { 
+            background: linear-gradient(90deg, #e3f2fd, #f0f8ff);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        tbody tr:hover td {
+            border-color: #3498db;
+        }
+        .state { 
+            font-weight: 600; 
+            color: #2c3e50;
+            font-size: 13px;
+            font-family: 'Calibri', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        .labels { 
+            background: linear-gradient(45deg, #e3f2fd, #f0f8ff);
+            font-family: 'Calibri', 'Courier New', monospace;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            border: 1px solid #bbdefb;
+            box-shadow: 0 2px 4px rgba(187, 222, 251, 0.3);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+        .kyc-yes { 
+            color: #d32f2f; 
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #d32f2f;
+            box-shadow: 0 2px 4px rgba(211, 47, 47, 0.2);
+            font-family: 'Calibri', sans-serif;
+            font-size: 11px;
+            letter-spacing: -0.005em;
+        }
+        .kyc-no { 
+            color: #388e3c; 
+            font-weight: 600;
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #388e3c;
+            box-shadow: 0 2px 4px rgba(56, 142, 60, 0.2);
+            font-family: 'Calibri', sans-serif;
+            font-size: 11px;
+            letter-spacing: -0.005em;
+        }
+        .yes { 
+            color: #388e3c; 
+            font-weight: 600;
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #388e3c;
+            box-shadow: 0 2px 4px rgba(56, 142, 60, 0.2);
+            font-family: 'Calibri', sans-serif;
+            font-size: 11px;
+            letter-spacing: -0.005em;
+        }
+        .no { 
+            color: #d32f2f; 
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #d32f2f;
+            box-shadow: 0 2px 4px rgba(211, 47, 47, 0.2);
+            font-family: 'Calibri', sans-serif;
+            font-size: 11px;
+            letter-spacing: -0.005em;
+        }
+        .grace { 
+            color: #f57c00; 
+            font-weight: 600;
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #f57c00;
+            box-shadow: 0 2px 4px rgba(245, 124, 0, 0.2);
+            font-family: 'Calibri', sans-serif;
+            font-size: 11px;
+            letter-spacing: -0.005em;
+        }
+        .domain { 
+            font-family: 'Calibri', 'Courier New', monospace; 
+            color: #1976d2;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(25, 118, 210, 0.2);
+            border: 1px solid #90caf9;
+            font-size: 11px;
+            letter-spacing: 0.02em;
+        }
+        .jurisdiction {
+            font-weight: 700;
+            color: #673ab7;
+            font-size: 12px;
+            background: linear-gradient(135deg, #f3e5f5, #e8d5f0);
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(103, 58, 183, 0.2);
+            border: 1px solid #d1c4e9;
+            font-family: 'Calibri', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        .filter-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .filter-container label {
+            color: white;
+            font-size: 18px;
+            margin-right: 15px;
+            font-weight: 500;
+            font-family: 'Calibri', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        .filter-container select {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            margin: 0 10px;
+            font-family: 'Calibri', sans-serif;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+        }
+        .hidden { display: none; }
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: var(--section-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .state-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .state-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-accent);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .state-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .state-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border-color: var(--card-accent);
+        }
+        
+        .jurisdiction-code {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--card-accent);
+            color: white;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .state-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #2d3748;
+        }
+        
+        .state-info {
+            color: #718096;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .waiting-period {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #f57c00;
+            color: #f57c00;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(245, 124, 0, 0.2);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.02em;
+        }
+        .upload-method {
+            background: linear-gradient(135deg, #e3f2fd, #f0f8ff);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            border: 1px solid #bbdefb;
+            box-shadow: 0 2px 4px rgba(187, 222, 251, 0.3);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+        }
+        .back-to-home {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        
+        .back-to-home:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .back-to-home.show {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .region-btn {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            display: inline-block;
+        }
+        .region-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .intl-btn {
+            background: linear-gradient(135deg, #a55eea, #8854d0);
+        }
+        .us-btn {
+            background: linear-gradient(135deg, #26de81, #20bf6b);
+        }
+        .state-card {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .state-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4ecdc4, #ff6b6b, #feca57, #48dbfb);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .state-card:hover::before {
+            transform: scaleX(1);
+        }
+        .state-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            border-color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <a href="#" onclick="goHome()" class="back-to-home" id="backToHome">
+        ← Back to Dashboard
+    </a>
+    
+    <div class="main-header" id="mainHeader">
+        <h1>🎯 Compliance Hub</h1>
+        <p class="subtitle">Comprehensive regulatory compliance management across all jurisdictions</p>
+    </div>
+    <div class="container">
+        <!-- Dashboard View -->
+        <div id="dashboard" class="dashboard-grid">
+            <div class="section-card kyc" onclick="showSection('kyc')">
+                <div class="card-icon">📝</div>
+                <h3 class="card-title">KYC Definition</h3>
+                <p class="card-description">Know Your Customer requirements and verification processes across all jurisdictions</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">35</div>
+                        <div class="stat-label">Jurisdictions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                </div>
+                <button class="explore-btn">Explore KYC</button>
+            </div>
+            
+            <div class="section-card self-exclusion" onclick="showSection('self-exclusion')">
+                <div class="card-icon">🚫</div>
+                <h3 class="card-title">Self-Exclusion</h3>
+                <p class="card-description">Platform and regulatory self-exclusion management systems</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">US States</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Upload Methods</div>
+                    </div>
+                </div>
+                <button class="explore-btn">Explore Self-Exclusion</button>
+            </div>
+            
+            <div class="section-card rg-limits" onclick="showSection('rg-limits')">
+                <div class="card-icon">⚙️</div>
+                <h3 class="card-title">Responsible Gaming</h3>
+                <p class="card-description">Deposit, loss, wagering and session limits configuration</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Limit Types</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">72</div>
+                        <div class="stat-label">Avg Wait (hrs)</div>
+                    </div>
+                </div>
+                <button class="explore-btn">Explore RG Limits</button>
+            </div>
+            
+            <div class="section-card misc" onclick="showSection('misc')">
+                <div class="card-icon">📋</div>
+                <h3 class="card-title">Miscellaneous</h3>
+                <p class="card-description">Time-out, service closure, tax forms and win/loss statements</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Services</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Coverage</div>
+                    </div>
+                </div>
+                <button class="explore-btn">Explore Misc</button>
+            </div>
+            
+            <div class="section-card dormancy" onclick="showSection('dormancy')">
+                <div class="card-icon">⏰</div>
+                <h3 class="card-title">Dormancy Rules</h3>
+                <p class="card-description">Account dormancy definitions and reactivation procedures</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">36</div>
+                        <div class="stat-label">Avg Months</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">States</div>
+                    </div>
+                </div>
+                <button class="explore-btn">Explore Dormancy</button>
+            </div>
+            
+            <div class="section-card api" onclick="showSection('api')">
+                <div class="card-icon">💻</div>
+                <h3 class="card-title">API Integration</h3>
+                <p class="card-description">Sample code and integration examples for compliance APIs</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Examples</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">REST</div>
+                        <div class="stat-label">API Type</div>
+                    </div>
+                </div>
+                <button class="explore-btn">View Code</button>
+            </div>
+        </div>
+        
+        <!-- Content Sections -->
+        <div id="kycSection" class="content-section" style="--section-gradient: linear-gradient(135deg, #667eea, #764ba2);">
+            <div class="section-header">
+                <h2 class="section-title">KYC Definition</h2>
+                <p class="section-subtitle">Know Your Customer requirements across jurisdictions</p>
+            </div>
+            <div class="region-selector">
+                <button onclick="filterRegion('international')" class="region-btn intl-btn">🌍 International</button>
+                <button onclick="filterRegion('us-states')" class="region-btn us-btn">🇺🇸 US States</button>
+            </div>
+            <div class="data-table">
+                <table id="kycTable">
+                    <thead>
+                        <tr>
+                            <th>Jurisdiction</th>
+                            <th>State/Country</th>
+                            <th>Brands/Labels</th>
+                            <th>KYC Definition</th>
+                            <th>Products</th>
+                            <th>KYC Vendors</th>
+                            <th>Document Verification</th>
+                            <th>CAMS Profile</th>
+                            <th>Domain</th>
+                            <th>Safe Reporting</th>
+                            <th>Age Check</th>
+                            <th>Authentication Method</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="seSection" class="content-section" style="--section-gradient: linear-gradient(135deg, #f093fb, #f5576c);">
+            <div class="section-header">
+                <h2 class="section-title">Self-Exclusion</h2>
+                <p class="section-subtitle">Platform and regulatory self-exclusion management</p>
+            </div>
+            <div class="data-table">
+                <table id="seTable">
+                    <thead>
+                        <tr>
+                            <th>State</th>
+                            <th>Platform Self-exclusion</th>
+                            <th>Regulatory Self-exclusion List Upload</th>
+                            <th>Data Upload Mode</th>
+                            <th>SASW State</th>
+                            <th>SE Reversals from BO Upload</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="rgSection" class="content-section" style="--section-gradient: linear-gradient(135deg, #4facfe, #00f2fe);">
+            <div class="section-header">
+                <h2 class="section-title">Responsible Gaming Limits</h2>
+                <p class="section-subtitle">Comprehensive limit management system</p>
+            </div>
+            <div class="data-table">
+                <table id="rgTable">
+                    <thead>
+                        <tr>
+                            <th>State</th>
+                            <th>Deposit Limits</th>
+                            <th>Loss Limits</th>
+                            <th>Spending Limits</th>
+                            <th>Wagering Limits</th>
+                            <th>Session Limits</th>
+                            <th>Sports Stake Limits</th>
+                            <th>Casino Stake Limits</th>
+                            <th>Poker Stake Limits</th>
+                            <th>Reality Check</th>
+                            <th>Waiting Period (hrs)</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="miscSection" class="content-section" style="--section-gradient: linear-gradient(135deg, #43e97b, #38f9d7);">
+            <div class="section-header">
+                <h2 class="section-title">Miscellaneous Services</h2>
+                <p class="section-subtitle">Additional compliance and reporting features</p>
+            </div>
+            <div class="data-table">
+                <table id="miscTable">
+                    <thead>
+                        <tr>
+                            <th>State Name</th>
+                            <th>Time-out</th>
+                            <th>Service Closure</th>
+                            <th>W2G tax forms</th>
+                            <th>Win/loss Statement</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="dormancySection" class="content-section" style="--section-gradient: linear-gradient(135deg, #fa709a, #fee140);">
+            <div class="section-header">
+                <h2 class="section-title">Dormancy Management</h2>
+                <p class="section-subtitle">Account dormancy rules and reactivation procedures</p>
+            </div>
+            <div class="data-table">
+                <table id="dormancyTable">
+                    <thead>
+                        <tr>
+                            <th>State Name</th>
+                            <th>Dormancy Definition</th>
+                            <th>Duration/Months</th>
+                            <th>Login</th>
+                            <th>Deposits</th>
+                            <th>Withdrawals</th>
+                            <th>Gameplay</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="apiSection" class="content-section" style="--section-gradient: linear-gradient(135deg, #667eea, #764ba2);">
+            <div class="section-header">
+                <h2 class="section-title">API Integration</h2>
+                <p class="section-subtitle">Sample code and integration examples</p>
+            </div>
+            <div class="code-examples">
+                <div class="code-block">
+                    <h3>KYC Verification Check</h3>
+                    <pre><code>// Check KYC status for a user
+const checkKYC = async (userId, jurisdiction) => {
+  const response = await fetch('/api/kyc/check', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userId, jurisdiction })
+  });
+  return response.json();
+};</code></pre>
+                </div>
+                
+                <div class="code-block">
+                    <h3>Self-Exclusion Status</h3>
+                    <pre><code>// Check self-exclusion status
+const checkSelfExclusion = async (userId, state) => {
+  const response = await fetch('/api/self-exclusion/status', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + token },
+    params: { userId, state }
+  });
+  return response.json();
+};</code></pre>
+                </div>
+                
+                <div class="code-block">
+                    <h3>Set Deposit Limit</h3>
+                    <pre><code>// Set responsible gaming deposit limit
+const setDepositLimit = async (userId, amount, period) => {
+  const response = await fetch('/api/rg/deposit-limit', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userId, amount, period })
+  });
+  return response.json();
+};</code></pre>
+                </div>
+                
+                <div class="code-block">
+                    <h3>Check Dormancy Status</h3>
+                    <pre><code>// Check account dormancy
+const checkDormancy = async (userId) => {
+  const response = await fetch(`/api/dormancy/${userId}`, {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + token }
+  });
+  return response.json();
+};</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showSection(type) {
+            // Hide dashboard and show back button
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('mainHeader').style.display = 'none';
+            document.getElementById('backToHome').classList.add('show');
+            
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const sectionMap = {
+                'kyc': 'kycSection',
+                'self-exclusion': 'seSection', 
+                'rg-limits': 'rgSection',
+                'misc': 'miscSection',
+                'dormancy': 'dormancySection',
+                'api': 'apiSection'
+            };
+            
+            const sectionId = sectionMap[type];
+            if (sectionId) {
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Load data and create grids
+                if (type === 'kyc') {
+                    loadKYCData();
+                    document.getElementById('kycTable').style.display = 'none';
+                } else if (type === 'self-exclusion') {
+                    loadSEData();
+                    createSEGrid();
+                } else if (type === 'rg-limits') {
+                    loadRGData();
+                    createRGGrid();
+                } else if (type === 'misc') {
+                    loadMiscData();
+                    createMiscGrid();
+                } else if (type === 'dormancy') {
+                    loadDormancyData();
+                    createDormancyGrid();
+                } else if (type === 'api') {
+                    // API section doesn't need data loading
+                }
+            }
+        }
+        
+        function goHome() {
+            // Show dashboard and hide back button
+            document.getElementById('dashboard').style.display = 'grid';
+            document.getElementById('mainHeader').style.display = 'block';
+            document.getElementById('backToHome').classList.remove('show');
+            
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+        
+        function hideOtherLinks(activeType) {
+            const links = ['kycLink', 'seLink', 'rgLink', 'miscLink', 'dormancyLink'];
+            const activeLink = activeType === 'kyc' ? 'kycLink' : activeType === 'self-exclusion' ? 'seLink' : activeType === 'rg-limits' ? 'rgLink' : activeType === 'misc' ? 'miscLink' : 'dormancyLink';
+            
+            links.forEach(linkId => {
+                const link = document.getElementById(linkId);
+                if (linkId !== activeLink) {
+                    link.style.display = 'none';
+                }
+            });
+        }
+        
+        function showAllLinks() {
+            const links = ['kycLink', 'seLink', 'rgLink', 'miscLink', 'dormancyLink'];
+            links.forEach(linkId => {
+                document.getElementById(linkId).style.display = 'inline-block';
+            });
+        }
+        
+        function clearAllViews() {
+            // Hide all tables using both methods
+            document.getElementById('kycTable').classList.add('hidden');
+            document.getElementById('kycTable').style.display = 'none';
+            document.getElementById('seTable').classList.add('hidden');
+            document.getElementById('seTable').style.display = 'none';
+            document.getElementById('rgTable').classList.add('hidden');
+            document.getElementById('rgTable').style.display = 'none';
+            document.getElementById('miscTable').classList.add('hidden');
+            document.getElementById('miscTable').style.display = 'none';
+            document.getElementById('dormancyTable').classList.add('hidden');
+            document.getElementById('dormancyTable').style.display = 'none';
+            document.getElementById('regionLinks').style.display = 'none';
+            
+            // Remove grids
+            const grids = ['statesGrid', 'intlGrid', 'seGrid', 'rgGrid', 'miscGrid', 'dormancyGrid'];
+            grids.forEach(id => {
+                const grid = document.getElementById(id);
+                if (grid) grid.remove();
+            });
+            
+            // Remove combined header
+            const header = document.getElementById('combinedHeader');
+            if (header) header.remove();
+            
+            // Remove back button
+            const backBtn = document.getElementById('backButton');
+            if (backBtn) backBtn.remove();
+        }
+        
+        function filterRegion(filter) {
+            const statesGrid = document.getElementById('statesGrid');
+            const intlGrid = document.getElementById('intlGrid');
+            
+            if (filter === 'us-states') {
+                document.getElementById('kycTable').style.display = 'none';
+                if (intlGrid) intlGrid.style.display = 'none';
+                if (!statesGrid) {
+                    createStatesGrid();
+                } else {
+                    statesGrid.style.display = 'grid';
+                }
+            } else if (filter === 'international') {
+                document.getElementById('kycTable').style.display = 'none';
+                if (statesGrid) statesGrid.style.display = 'none';
+                if (!intlGrid) {
+                    createInternationalGrid();
+                } else {
+                    intlGrid.style.display = 'grid';
+                }
+            }
+        }
+        
+        function createStatesGrid() {
+            const kycSection = document.getElementById('kycSection');
+            const statesData = [
+                {code: 'AZ', name: 'Arizona', brands: 'BetMGM'},
+                {code: 'CO', name: 'Colorado', brands: 'BetMGM'},
+                {code: 'DC', name: 'District of Columbia', brands: 'BetMGM'},
+                {code: 'IL', name: 'Illinois', brands: 'BetMGM'},
+                {code: 'IN', name: 'Indiana', brands: 'BetMGM'},
+                {code: 'IA', name: 'Iowa', brands: 'BetMGM'},
+                {code: 'KS', name: 'Kansas', brands: 'BetMGM'},
+                {code: 'KY', name: 'Kentucky', brands: 'BetMGM'},
+                {code: 'LA', name: 'Louisiana', brands: 'BetMGM'},
+                {code: 'MD', name: 'Maryland', brands: 'BetMGM'},
+                {code: 'MA', name: 'Massachusetts', brands: 'BetMGM'},
+                {code: 'MI', name: 'Michigan', brands: 'BetMGM'},
+                {code: 'MS', name: 'Mississippi', brands: 'BetMGM'},
+                {code: 'NV', name: 'Nevada', brands: 'BetMGM (Not launched)'},
+                {code: 'NJ', name: 'New Jersey', brands: 'BetMGM, Party, Borgata'},
+                {code: 'NY', name: 'New York', brands: 'BetMGM'},
+                {code: 'OH', name: 'Ohio', brands: 'BetMGM'},
+                {code: 'PA', name: 'Pennsylvania', brands: 'BetMGM, Borgata'},
+                {code: 'PR', name: 'Puerto Rico', brands: 'BetMGM'},
+                {code: 'TN', name: 'Tennessee', brands: 'BetMGM'},
+                {code: 'VA', name: 'Virginia', brands: 'BetMGM'},
+                {code: 'WV', name: 'West Virginia', brands: 'BetMGM'},
+                {code: 'WY', name: 'Wyoming', brands: 'BetMGM'}
+            ];
+            
+            const gridHTML = `
+                <div id="statesGrid" class="states-grid" style="--card-accent: #667eea;">
+                    ${statesData.map(state => `
+                        <div class="state-card" onclick="showStateDetails('${state.code}')" style="--card-accent: #667eea;">
+                            <div class="jurisdiction-code">${state.code}</div>
+                            <h3>${state.name}</h3>
+                            <div class="state-info">${state.brands}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            kycSection.insertAdjacentHTML('beforeend', gridHTML);
+        }
+        
+        function createInternationalGrid() {
+            const kycSection = document.getElementById('kycSection');
+            const intlData = [
+                {code: 'BEL', name: 'Belgium', brands: 'bb'},
+                {code: 'DNK', name: 'Denmark', brands: 'dk, bd'},
+                {code: 'FRA', name: 'France', brands: 'bf, fr'},
+                {code: 'DEU', name: 'Germany', brands: 'by, ly, sy, ry, pd, ty, sy, od'},
+                {code: 'GRC', name: 'Greece', brands: 'br, sg, vb'},
+                {code: 'ITA', name: 'Italy', brands: 'bi, py, gd'},
+                {code: 'NLD', name: 'Netherlands', brands: 'nb, np'},
+                {code: 'XON', name: 'Ontario', brands: 'oy, on, ow, so'},
+                {code: 'ROU', name: 'Romania', brands: 'sb'},
+                {code: 'ESP', name: 'Spain', brands: 'be, pe'},
+                {code: 'SWE', name: 'Sweden', brands: 'bs, ps, ns'},
+                {code: 'GBR', name: 'United Kingdom', brands: 'bz, pp, gb, sb, ld, cl, ga, fb, ch'}
+            ];
+            
+            const gridHTML = `
+                <div id="intlGrid" class="states-grid" style="--card-accent: #667eea;">
+                    ${intlData.map(country => `
+                        <div class="state-card" onclick="showJurisdictionDetails('${country.code}')" style="--card-accent: #667eea;">
+                            <div class="jurisdiction-code">${country.code}</div>
+                            <h3>${country.name}</h3>
+                            <div class="state-info">${country.brands}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            kycSection.insertAdjacentHTML('beforeend', gridHTML);
+        }
+        
+        function showStateDetails(stateCode) {
+            const rows = document.querySelectorAll('#kycTable tbody tr');
+            const statesGrid = document.getElementById('statesGrid');
+            if (statesGrid) statesGrid.style.display = 'none';
+            document.getElementById('kycTable').style.display = 'table';
+            
+            let stateName = '';
+            rows.forEach(row => {
+                const jurisdiction = row.querySelector('.jurisdiction').textContent;
+                if (jurisdiction === stateCode) {
+                    row.style.display = 'table-row';
+                    stateName = row.querySelector('.state').textContent;
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            if (stateName) showRelatedCompliance(stateName);
+            addBackButton('us-states');
+        }
+        
+        function showJurisdictionDetails(jurisdictionCode) {
+            const rows = document.querySelectorAll('#kycTable tbody tr');
+            const intlGrid = document.getElementById('intlGrid');
+            if (intlGrid) intlGrid.style.display = 'none';
+            document.getElementById('kycTable').style.display = 'table';
+            
+            let stateName = '';
+            rows.forEach(row => {
+                const jurisdiction = row.querySelector('.jurisdiction').textContent;
+                if (jurisdiction === jurisdictionCode) {
+                    row.style.display = 'table-row';
+                    stateName = row.querySelector('.state').textContent;
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            if (stateName) showRelatedCompliance(stateName);
+            addBackButton('international');
+        }
+        
+        function createSEGrid() {
+            const seSection = document.getElementById('seSection');
+            const seGrid = document.getElementById('seGrid');
+            if (seGrid) return;
+            
+            const seStates = [
+                {code: 'AZ', name: 'Arizona', platform: 'No', regulatory: 'Yes'},
+                {code: 'CO', name: 'Colorado', platform: 'No', regulatory: 'Yes'},
+                {code: 'DC', name: 'District of Columbia', platform: 'No', regulatory: 'Yes'},
+                {code: 'IL', name: 'Illinois', platform: 'No', regulatory: 'Yes'},
+                {code: 'IN', name: 'Indiana', platform: 'No', regulatory: 'Yes'},
+                {code: 'IA', name: 'Iowa', platform: 'No', regulatory: 'Yes'},
+                {code: 'KS', name: 'Kansas', platform: 'No', regulatory: 'Yes'},
+                {code: 'KY', name: 'Kentucky', platform: 'Yes', regulatory: 'Yes'},
+                {code: 'LA', name: 'Louisiana', platform: 'No', regulatory: 'Yes'},
+                {code: 'MD', name: 'Maryland', platform: 'No', regulatory: 'Yes'},
+                {code: 'MA', name: 'Massachusetts', platform: 'No', regulatory: 'Yes'},
+                {code: 'MI', name: 'Michigan', platform: 'No', regulatory: 'Yes'},
+                {code: 'MS', name: 'Mississippi', platform: 'No', regulatory: 'Yes'},
+                {code: 'NV', name: 'Nevada', platform: 'Yes', regulatory: 'Yes'},
+                {code: 'NJ', name: 'New Jersey', platform: 'Yes', regulatory: 'Yes'},
+                {code: 'NY', name: 'New York', platform: 'No', regulatory: 'Yes'},
+                {code: 'OH', name: 'Ohio', platform: 'No', regulatory: 'Yes'},
+                {code: 'PA', name: 'Pennsylvania', platform: 'No', regulatory: 'Yes'},
+                {code: 'PR', name: 'Puerto Rico', platform: 'Yes', regulatory: 'Yes'},
+                {code: 'TN', name: 'Tennessee', platform: 'Yes', regulatory: 'Yes'},
+                {code: 'VA', name: 'Virginia', platform: 'No', regulatory: 'Yes'},
+                {code: 'WV', name: 'West Virginia', platform: 'No', regulatory: 'Yes'},
+                {code: 'WY', name: 'Wyoming', platform: 'No', regulatory: 'Yes'}
+            ];
+            
+            const gridHTML = `
+                <div id="seGrid" class="states-grid">
+                    ${seStates.map(state => `
+                        <div class="state-card se" onclick="showSEDetails('${state.name}')" style="--card-accent: #f093fb;">
+                            <div class="jurisdiction-code">${state.code}</div>
+                            <h3>${state.name}</h3>
+                            <div class="state-info">Platform: ${state.platform} | Regulatory: ${state.regulatory}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            seSection.insertAdjacentHTML('beforeend', gridHTML);
+            document.getElementById('seTable').style.display = 'none';
+        }
+        
+        function createRGGrid() {
+            const rgSection = document.getElementById('rgSection');
+            const rgGrid = document.getElementById('rgGrid');
+            if (rgGrid) return;
+            
+            const rgStates = [
+                {code: 'AZ', name: 'Arizona', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'CO', name: 'Colorado', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'DC', name: 'District of Columbia', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'IL', name: 'Illinois', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'IN', name: 'Indiana', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'IA', name: 'Iowa', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'KS', name: 'Kansas', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'KY', name: 'Kentucky', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'LA', name: 'Louisiana', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'MD', name: 'Maryland', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'MA', name: 'Massachusetts', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'MI', name: 'Michigan', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'MS', name: 'Mississippi', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'NV', name: 'Nevada', deposit: 'Yes', session: 'Yes', period: '24'},
+                {code: 'NJ', name: 'New Jersey', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'NY', name: 'New York', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'OH', name: 'Ohio', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'PA', name: 'Pennsylvania', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'PR', name: 'Puerto Rico', deposit: 'Yes', session: 'Yes', period: '24'},
+                {code: 'TN', name: 'Tennessee', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'VA', name: 'Virginia', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'WV', name: 'West Virginia', deposit: 'Yes', session: 'Yes', period: '72'},
+                {code: 'WY', name: 'Wyoming', deposit: 'Yes', session: 'Yes', period: '72'}
+            ];
+            
+            const gridHTML = `
+                <div id="rgGrid" class="states-grid">
+                    ${rgStates.map(state => `
+                        <div class="state-card rg" onclick="showRGDetails('${state.name}')" style="--card-accent: #4facfe;">
+                            <div class="jurisdiction-code">${state.code}</div>
+                            <h3>${state.name}</h3>
+                            <div class="state-info">Deposit: ${state.deposit} | Session: ${state.session} | ${state.period}hrs</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            rgSection.insertAdjacentHTML('beforeend', gridHTML);
+            document.getElementById('rgTable').style.display = 'none';
+        }
+        
+        function showSEDetails(stateName) {
+            const rows = document.querySelectorAll('#seTable tbody tr');
+            const seGrid = document.getElementById('seGrid');
+            if (seGrid) seGrid.style.display = 'none';
+            document.getElementById('seTable').style.display = 'table';
+            
+            rows.forEach(row => {
+                const state = row.querySelector('.state').textContent;
+                if (state.includes(stateName)) {
+                    row.style.display = 'table-row';
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            showRelatedCompliance(stateName);
+            addBackButton('self-exclusion');
+        }
+        
+        function showRGDetails(stateName) {
+            const rows = document.querySelectorAll('#rgTable tbody tr');
+            const rgGrid = document.getElementById('rgGrid');
+            if (rgGrid) rgGrid.style.display = 'none';
+            document.getElementById('rgTable').style.display = 'table';
+            
+            rows.forEach(row => {
+                const state = row.querySelector('.state').textContent;
+                if (state.includes(stateName)) {
+                    row.style.display = 'table-row';
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            addBackButton('rg-limits');
+        }
+        
+        function showRelatedCompliance(stateName) {
+            // Show SE data if available
+            const seRows = document.querySelectorAll('#seTable tbody tr');
+            let hasSE = false;
+            seRows.forEach(row => {
+                const state = row.querySelector('.state').textContent;
+                if (state.includes(stateName)) {
+                    hasSE = true;
+                    document.getElementById('seTable').style.display = 'table';
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Show RG data if available
+            const rgRows = document.querySelectorAll('#rgTable tbody tr');
+            let hasRG = false;
+            rgRows.forEach(row => {
+                const state = row.querySelector('.state').textContent;
+                if (state.includes(stateName)) {
+                    hasRG = true;
+                    document.getElementById('rgTable').style.display = 'table';
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Create combined view header
+            const existingHeader = document.getElementById('combinedHeader');
+            if (existingHeader) existingHeader.remove();
+            
+            if (hasSE || hasRG) {
+                const header = document.createElement('div');
+                header.id = 'combinedHeader';
+                header.innerHTML = `<h2 style="text-align: center; margin: 30px 0; color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px;">Complete Compliance Data for ${stateName}</h2>`;
+                document.querySelector('.container').insertBefore(header, document.getElementById('kycTable'));
+            }
+        }
+        
+        function addBackButton(returnTo) {
+            const existingBtn = document.getElementById('backButton');
+            if (existingBtn) existingBtn.remove();
+            
+            const backBtn = document.createElement('div');
+            backBtn.id = 'backButton';
+            backBtn.innerHTML = `<button onclick="goBack('${returnTo}')" style="margin: 20px; padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; font-family: 'Inter', sans-serif;">← Back to Grid</button>`;
+            document.querySelector('.container').insertBefore(backBtn, document.getElementById('kycTable'));
+        }
+        
+        function goBack(returnTo) {
+            const backBtn = document.getElementById('backButton');
+            const header = document.getElementById('combinedHeader');
+            if (backBtn) backBtn.remove();
+            if (header) header.remove();
+            
+            // Hide all tables
+            document.getElementById('kycTable').style.display = 'none';
+            document.getElementById('seTable').style.display = 'none';
+            document.getElementById('rgTable').style.display = 'none';
+            document.getElementById('miscTable').style.display = 'none';
+            
+            // Show appropriate grid
+            if (returnTo === 'us-states') {
+                const grid = document.getElementById('statesGrid');
+                if (grid) grid.style.display = 'grid';
+            } else if (returnTo === 'international') {
+                const grid = document.getElementById('intlGrid');
+                if (grid) grid.style.display = 'grid';
+            } else if (returnTo === 'self-exclusion') {
+                const grid = document.getElementById('seGrid');
+                if (grid) grid.style.display = 'grid';
+            } else if (returnTo === 'rg-limits') {
+                const grid = document.getElementById('rgGrid');
+                if (grid) grid.style.display = 'grid';
+            } else if (returnTo === 'misc') {
+                const grid = document.getElementById('miscGrid');
+                if (grid) grid.style.display = 'grid';
+            } else if (returnTo === 'dormancy') {
+                const grid = document.getElementById('dormancyGrid');
+                if (grid) grid.style.display = 'grid';
+            }
+        }
+        
+        function loadKYCData() {
+            const tbody = document.querySelector('#kycTable tbody');
+            tbody.innerHTML = `
+                <tr data-region="international">
+                    <td class="jurisdiction">GBR</td>
+                    <td class="state">United Kingdom</td>
+                    <td class="labels">bz, pp, gb, sb, ld, cl, ga, fb, ch</td>
+                    <td class="kyc-yes">Minimum 1+1 verified</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID + DOB + Address</td>
+                    <td>CAMS, Jumio, Copy KYC</td>
+                    <td class="grace">1+1 - No grace days<br>2+2 - 28 grace days</td>
+                    <td class="domain">.com</td>
+                    <td>No</td>
+                    <td>18</td>
+                    <td>TU CHECK, GAME STOP, BGC</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">BEL</td>
+                    <td class="state">Belgium</td>
+                    <td class="labels">bb</td>
+                    <td class="kyc-yes">Verification with Egames mandatory</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID+DOB</td>
+                    <td>Regulator+Jumio</td>
+                    <td class="grace">Grace days for minor errors</td>
+                    <td class="domain">.be</td>
+                    <td>No</td>
+                    <td>18</td>
+                    <td>NRN CHECK, BGC CHECK, BEL AFFORG INFO CHECK</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">SWE</td>
+                    <td class="state">Sweden</td>
+                    <td class="labels">bs, ps, ns</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>12075 SEK (1/4th of PBA)</td>
+                    <td>ID + AGE</td>
+                    <td>Bank ID</td>
+                    <td class="grace">30 days grace period</td>
+                    <td class="domain">.se</td>
+                    <td>Half-yearly reporting</td>
+                    <td>18</td>
+                    <td>SWEDEN BLACK LIST CHECK</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">DNK</td>
+                    <td class="state">Denmark</td>
+                    <td class="labels">dk, bd</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>10,000 DKK</td>
+                    <td>NEM ID/METID + CPR</td>
+                    <td>Nem ID/METID</td>
+                    <td class="grace">No grace days</td>
+                    <td class="domain">.dk</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>DENMARK BLACK LIST CHECK</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">ESP</td>
+                    <td class="state">Spain</td>
+                    <td class="labels">be, pe</td>
+                    <td>Partial Verification with CNJ up to 150 EUR</td>
+                    <td>Partial Verification with CNJ up to 150 EUR</td>
+                    <td>ID + AGE + Doc verification</td>
+                    <td>Regulator + Jumio</td>
+                    <td class="grace">Grace days for doc verification</td>
+                    <td class="domain">.es</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>NA</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">DEU</td>
+                    <td class="state">Germany</td>
+                    <td class="labels">by, ly, sy, ry, pd, ty, sy, od</td>
+                    <td>Partial verification with Schufa up to 100 EUR</td>
+                    <td>Partial verification with Schufa up to 100 EUR</td>
+                    <td>Schufa for partial verification</td>
+                    <td>CAMS (Schufa), Sofort Ident, IdNow Video</td>
+                    <td class="grace">72 hours grace period if partially verified</td>
+                    <td class="domain">.de</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>OASIS, LUGAS</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">FRA</td>
+                    <td class="state">France</td>
+                    <td class="labels">bf, fr</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>800 EUR</td>
+                    <td>ID + DOB + Address or Address PIN</td>
+                    <td>Jumio</td>
+                    <td class="grace">30+30 grace period</td>
+                    <td class="domain">.fr</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>AML SIS CHECK, ANJ BLACK LIST CHECK</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">GRC</td>
+                    <td class="state">Greece</td>
+                    <td class="labels">br, sg, vb</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>800 EUR</td>
+                    <td>ID+DOB+Nationality+Address</td>
+                    <td>Manual doc upload</td>
+                    <td class="grace">30 days grace period</td>
+                    <td class="domain">.gr</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>NA</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">ITA</td>
+                    <td class="state">Italy</td>
+                    <td class="labels">bi, py, gd</td>
+                    <td class="kyc-yes">AAMS registration success</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID+Age+AAMS</td>
+                    <td>Manual doc upload</td>
+                    <td class="grace">30 days grace period</td>
+                    <td class="domain">.it</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>AAMS</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">ROU</td>
+                    <td class="state">Romania</td>
+                    <td class="labels">sb</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>200 EUR</td>
+                    <td>ID+DOB+Address+CNP</td>
+                    <td>Jumio</td>
+                    <td class="grace">30 days grace period</td>
+                    <td class="domain">.ro</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>-</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">NLD</td>
+                    <td class="state">Netherlands</td>
+                    <td class="labels">nb, np</td>
+                    <td class="kyc-yes">Verification is mandatory</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID+DOB+Payment instrument+Crucks+SIS</td>
+                    <td>Jumio + BlueM</td>
+                    <td class="grace">No grace days</td>
+                    <td class="domain">.nl</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>CRUCKS, IBAN</td>
+                </tr>
+                <tr data-region="international">
+                    <td class="jurisdiction">XON</td>
+                    <td class="state">Ontario</td>
+                    <td class="labels">oy, on, ow, so</td>
+                    <td class="kyc-yes">Verification is mandatory</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID+DOB</td>
+                    <td>Jumio</td>
+                    <td class="grace">No grace days</td>
+                    <td class="domain">on.label.ca</td>
+                    <td>No</td>
+                    <td>19</td>
+                    <td>XON BLACK LIST CHECK</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">NJ</td>
+                    <td class="state">New Jersey</td>
+                    <td class="labels">BetMGM, Party, Borgata, Wheel of Fortune</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication</td>
+                    <td>Sports, Casino, Poker</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC and Authentication</td>
+                    <td class="grace">NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>LexisNexis Device+Phone, KBA(IDology)</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">PA</td>
+                    <td class="state">Pennsylvania</td>
+                    <td class="labels">BetMGM, Borgata</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication</td>
+                    <td>Sports, Casino, Poker</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC, Manual doc upload</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>LexisNexis Device+Phone, KBA(IDology)</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">MI</td>
+                    <td class="state">Michigan</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports, Casino, Poker</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">WV</td>
+                    <td class="state">West Virginia</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports, Casino</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">CO</td>
+                    <td class="state">Colorado</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">IN</td>
+                    <td class="state">Indiana</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">IA</td>
+                    <td class="state">Iowa</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">AZ</td>
+                    <td class="state">Arizona</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">DC</td>
+                    <td class="state">District of Columbia</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">NY</td>
+                    <td class="state">New York</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">IL</td>
+                    <td class="state">Illinois</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">LA</td>
+                    <td class="state">Louisiana</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(Aristotle)</td>
+                    <td>Manual Doc-upload</td>
+                    <td class="grace">LA CAMS Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">OH</td>
+                    <td class="state">Ohio</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(Aristotle), LexisNexis KYC</td>
+                    <td>Jumio-KYC</td>
+                    <td class="grace">LA CAMS Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">KS</td>
+                    <td class="state">Kansas</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">MD</td>
+                    <td class="state">Maryland</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">MS</td>
+                    <td class="state">Mississippi</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">MA</td>
+                    <td class="state">Massachusetts</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio-KYC, Manual doc - Authentication</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>LexisNexis Device+Phone, ID Document</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">KY</td>
+                    <td class="state">Kentucky</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(Aristotle), LexisNexis KYC</td>
+                    <td>Onfido-KYC, Manual doc - Authentication</td>
+                    <td class="grace">LA CAMS Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>LexisNexis Device+Phone, ID Document</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">TN</td>
+                    <td class="state">Tennessee</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido-KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">VA</td>
+                    <td class="state">Virginia</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio-KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">WY</td>
+                    <td class="state">Wyoming</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido-KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">PR</td>
+                    <td class="state">Puerto Rico</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication(On-premise)</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Manual Doc-upload</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>Passive matching logic(FN+LN+DOB)</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">NV</td>
+                    <td class="state">Nevada</td>
+                    <td class="labels">BetMGM (Not launched)</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication(On-premise)</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle)</td>
+                    <td>Manual Doc-upload</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>Property visit required for authentication</td>
+                </tr>`;
+            // Don't auto-filter, let user select region
+        }
+        
+        function loadSEData() {
+            const tbody = document.querySelector('#seTable tbody');
+            tbody.innerHTML = `
+                <tr>
+                    <td class="state">New Jersey (NJ)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">SFTP - BI - Platform</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                </tr>
+                <tr>
+                    <td class="state">Pennsylvania (PA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">API</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Michigan (MI)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">West Virginia (WV)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Colorado (CO)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Indiana (IN)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Iowa (IA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Arizona (AZ)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">District of Columbia (DC)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">New York (NY)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Illinois (IL)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Louisiana (LA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Ohio (OH)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Kansas (KS)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Maryland (MD)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Mississippi (MS)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Massachusetts (MA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Kentucky (KY)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Tennessee (TN)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Virginia (VA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Wyoming (WY)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Puerto Rico (PR)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Nevada (NV)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                </tr>`;
+        }
+        
+        function loadRGData() {
+            const tbody = document.querySelector('#rgTable tbody');
+            tbody.innerHTML = `
+                <tr>
+                    <td class="state">New Jersey (NJ)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Pennsylvania (PA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Michigan (MI)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">West Virginia (WV)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Colorado (CO)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Indiana (IN)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Iowa (IA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Arizona (AZ)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">District of Columbia (DC)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">New York (NY)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Illinois (IL)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Louisiana (LA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Ohio (OH)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Kansas (KS)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Maryland (MD)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Mississippi (MS)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Massachusetts (MA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Kentucky (KY)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Tennessee (TN)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Virginia (VA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Wyoming (WY)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Puerto Rico (PR)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">24</td>
+                </tr>
+                <tr>
+                    <td class="state">Nevada (NV)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">24</td>
+                </tr>`;
+        }
+        
+        function loadMiscData() {
+            const tbody = document.querySelector('#miscTable tbody');
+            tbody.innerHTML = `
+                <tr><td class="state">New Jersey (NJ)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Pennsylvania (PA)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Michigan (MI)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">West Virginia (WV)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Colorado (CO)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Indiana (IN)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Iowa (IA)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Arizona (AZ)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">District of Columbia (DC)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">New York (NY)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Illinois (IL)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Louisiana (LA)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Ohio (OH)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Kansas (KS)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Maryland (MD)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Mississippi (MS)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Massachusetts (MA)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Kentucky (KY)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Tennessee (TN)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Virginia (VA)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Wyoming (WY)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Puerto Rico (PR)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td class="state">Nevada (NV)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>`;
+        }
+        
+        function createMiscGrid() {
+            const miscSection = document.getElementById('miscSection');
+            const miscGrid = document.getElementById('miscGrid');
+            if (miscGrid) return;
+            
+            const miscStates = [
+                {code: 'AZ', name: 'Arizona', features: 'All Services Available'},
+                {code: 'CO', name: 'Colorado', features: 'All Services Available'},
+                {code: 'DC', name: 'District of Columbia', features: 'All Services Available'},
+                {code: 'IL', name: 'Illinois', features: 'All Services Available'},
+                {code: 'IN', name: 'Indiana', features: 'All Services Available'},
+                {code: 'IA', name: 'Iowa', features: 'All Services Available'},
+                {code: 'KS', name: 'Kansas', features: 'All Services Available'},
+                {code: 'KY', name: 'Kentucky', features: 'All Services Available'},
+                {code: 'LA', name: 'Louisiana', features: 'All Services Available'},
+                {code: 'MD', name: 'Maryland', features: 'All Services Available'},
+                {code: 'MA', name: 'Massachusetts', features: 'All Services Available'},
+                {code: 'MI', name: 'Michigan', features: 'All Services Available'},
+                {code: 'MS', name: 'Mississippi', features: 'All Services Available'},
+                {code: 'NV', name: 'Nevada', features: 'All Services Available'},
+                {code: 'NJ', name: 'New Jersey', features: 'All Services Available'},
+                {code: 'NY', name: 'New York', features: 'All Services Available'},
+                {code: 'OH', name: 'Ohio', features: 'All Services Available'},
+                {code: 'PA', name: 'Pennsylvania', features: 'All Services Available'},
+                {code: 'PR', name: 'Puerto Rico', features: 'All Services Available'},
+                {code: 'TN', name: 'Tennessee', features: 'All Services Available'},
+                {code: 'VA', name: 'Virginia', features: 'All Services Available'},
+                {code: 'WV', name: 'West Virginia', features: 'All Services Available'},
+                {code: 'WY', name: 'Wyoming', features: 'All Services Available'}
+            ];
+            
+            const gridHTML = `
+                <div id="miscGrid" class="states-grid">
+                    ${miscStates.map(state => `
+                        <div class="state-card misc" onclick="showMiscDetails('${state.name}')" style="--card-accent: #43e97b;">
+                            <div class="jurisdiction-code">${state.code}</div>
+                            <h3>${state.name}</h3>
+                            <div class="state-info">${state.features}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            miscSection.insertAdjacentHTML('beforeend', gridHTML);
+            document.getElementById('miscTable').style.display = 'none';
+        }
+        
+        function showMiscDetails(stateName) {
+            const rows = document.querySelectorAll('#miscTable tbody tr');
+            const miscGrid = document.getElementById('miscGrid');
+            if (miscGrid) miscGrid.style.display = 'none';
+            document.getElementById('miscTable').style.display = 'table';
+            
+            rows.forEach(row => {
+                const state = row.querySelector('.state').textContent;
+                if (state.includes(stateName)) {
+                    row.style.display = 'table-row';
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            addBackButton('misc');
+        }
+        
+        function loadDormancyData() {
+            const tbody = document.querySelector('#dormancyTable tbody');
+            tbody.innerHTML = `
+                <tr><td class="state">Arizona (AZ)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Colorado (CO)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">District of Columbia (DC)</td><td>Login</td><td class="waiting-period">12</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Illinois (IL)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Indiana (IN)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Iowa (IA)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Kansas (KS)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Kentucky (KY)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Louisiana (LA)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Maryland (MD)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Massachusetts (MA)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Michigan (MI)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Mississippi (MS)</td><td>Login</td><td class="waiting-period">60</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Nevada (NV)</td><td>No Wagering for 16 Months</td><td class="waiting-period">16</td><td>Allowed, Player has to go to property and submit ID document</td><td class="no">Not Allowed</td><td class="yes">Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">New Jersey (NJ)</td><td>Login</td><td class="waiting-period">24</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">New York (NY)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Ohio (OH)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Pennsylvania (PA)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Puerto Rico (PR)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Tennessee (TN)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Virginia (VA)</td><td>Login</td><td class="waiting-period">60</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">West Virginia (WV)</td><td>Login</td><td class="waiting-period">16</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>
+                <tr><td class="state">Wyoming (WY)</td><td>Login</td><td class="waiting-period">36</td><td>On login attempt, player will be presented with a mandatory Interceptor to provide ID documents for re-verification</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td><td class="no">Not Allowed</td></tr>`;
+        }
+        
+        function createDormancyGrid() {
+            const dormancySection = document.getElementById('dormancySection');
+            const dormancyGrid = document.getElementById('dormancyGrid');
+            if (dormancyGrid) return;
+            
+            const dormancyStates = [
+                {code: 'AZ', name: 'Arizona', duration: '36 months'},
+                {code: 'CO', name: 'Colorado', duration: '36 months'},
+                {code: 'DC', name: 'District of Columbia', duration: '12 months'},
+                {code: 'IL', name: 'Illinois', duration: '36 months'},
+                {code: 'IN', name: 'Indiana', duration: '36 months'},
+                {code: 'IA', name: 'Iowa', duration: '36 months'},
+                {code: 'KS', name: 'Kansas', duration: '36 months'},
+                {code: 'KY', name: 'Kentucky', duration: '36 months'},
+                {code: 'LA', name: 'Louisiana', duration: '36 months'},
+                {code: 'MD', name: 'Maryland', duration: '36 months'},
+                {code: 'MA', name: 'Massachusetts', duration: '36 months'},
+                {code: 'MI', name: 'Michigan', duration: '36 months'},
+                {code: 'MS', name: 'Mississippi', duration: '60 months'},
+                {code: 'NV', name: 'Nevada', duration: '16 months'},
+                {code: 'NJ', name: 'New Jersey', duration: '24 months'},
+                {code: 'NY', name: 'New York', duration: '36 months'},
+                {code: 'OH', name: 'Ohio', duration: '36 months'},
+                {code: 'PA', name: 'Pennsylvania', duration: '36 months'},
+                {code: 'PR', name: 'Puerto Rico', duration: '36 months'},
+                {code: 'TN', name: 'Tennessee', duration: '36 months'},
+                {code: 'VA', name: 'Virginia', duration: '60 months'},
+                {code: 'WV', name: 'West Virginia', duration: '16 months'},
+                {code: 'WY', name: 'Wyoming', duration: '36 months'}
+            ];
+            
+            const gridHTML = `
+                <div id="dormancyGrid" class="states-grid">
+                    ${dormancyStates.map(state => `
+                        <div class="state-card dormancy" onclick="showDormancyDetails('${state.name}')" style="--card-accent: #fa709a;">
+                            <div class="jurisdiction-code">${state.code}</div>
+                            <h3>${state.name}</h3>
+                            <div class="state-info">${state.duration}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            dormancySection.insertAdjacentHTML('beforeend', gridHTML);
+            document.getElementById('dormancyTable').style.display = 'none';
+        }
+        
+        function showDormancyDetails(stateName) {
+            const rows = document.querySelectorAll('#dormancyTable tbody tr');
+            const dormancyGrid = document.getElementById('dormancyGrid');
+            if (dormancyGrid) dormancyGrid.style.display = 'none';
+            document.getElementById('dormancyTable').style.display = 'table';
+            
+            rows.forEach(row => {
+                const state = row.querySelector('.state').textContent;
+                if (state.includes(stateName)) {
+                    row.style.display = 'table-row';
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            addBackButton('dormancy');
+        }
+        
+        function goBackMisc() {
+            const backBtn = document.getElementById('backButton');
+            if (backBtn) backBtn.remove();
+            
+            document.getElementById('miscTable').style.display = 'none';
+            const grid = document.getElementById('miscGrid');
+            if (grid) grid.style.display = 'grid';
+        }
+    </script>
+    <div style="text-align: center; color: white; margin-top: 30px; font-size: 14px;">© Sharathkumar Mittapally| Last Updated: <span id="lastModified"></span></div>
+    <script>
+        document.getElementById('lastModified').textContent = new Date(document.lastModified).toLocaleDateString();
+    </script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCERT Grade VI Study Materials</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f8ff; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 30px; }
+        .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .subject-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .subject-card h3 { color: #e74c3c; margin-bottom: 15px; }
+        .chapter { background: #ecf0f1; padding: 10px; margin: 5px 0; border-radius: 5px; cursor: pointer; }
+        .chapter:hover { background: #d5dbdb; }
+        .content { display: none; background: #fff; padding: 20px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #3498db; }
+        .content.show { display: block; }
+        .back-btn { background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-bottom: 15px; }
+        .key-points { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .exercise { background: #e8f5e9; padding: 10px; border-radius: 5px; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 NCERT Grade VI & VII Study Materials</h1>
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button onclick="showGrade(6)" class="btn" style="margin: 0 10px;">Grade VI</button>
+            <button onclick="showGrade(7)" class="btn" style="margin: 0 10px;">Grade VII</button>
+        </div>
+        
+        <div class="subjects" id="grade6-subjects">
+            <div class="subject-card">
+                <h3>📖 English (Honeysuckle)</h3>
+                <div class="chapter">Chapter 1: Who Did Patrick's Homework?</div>
+                <div class="chapter">Chapter 2: How the Dog Found Himself a New Master</div>
+                <div class="chapter">Chapter 3: Taro's Reward</div>
+                <div class="chapter">Chapter 4: An Indian - American Woman in Space</div>
+                <div class="chapter">Chapter 5: A Different Kind of School</div>
+                <div class="chapter">Chapter 6: Who I Am</div>
+                <div class="chapter">Chapter 7: Fair Play</div>
+                <div class="chapter">Chapter 8: A Game of Chance</div>
+                <div class="chapter">Chapter 9: Desert Animals</div>
+                <div class="chapter">Chapter 10: The Banyan Tree</div>
+            </div>
+            
+            <div class="subject-card">
+                <h3>🔢 Mathematics</h3>
+                <div class="chapter">Chapter 1: Knowing Our Numbers</div>
+                <div class="chapter">Chapter 2: Whole Numbers</div>
+                <div class="chapter">Chapter 3: Playing with Numbers</div>
+                <div class="chapter">Chapter 4: Basic Geometrical Ideas</div>
+                <div class="chapter">Chapter 5: Understanding Elementary Shapes</div>
+                <div class="chapter">Chapter 6: Integers</div>
+                <div class="chapter">Chapter 7: Fractions</div>
+                <div class="chapter">Chapter 8: Decimals</div>
+                <div class="chapter">Chapter 9: Data Handling</div>
+                <div class="chapter">Chapter 10: Mensuration</div>
+            </div>
+            
+            <div class="subject-card">
+                <h3>🔬 Science</h3>
+                <div class="chapter">Chapter 1: Food: Where Does it Come From?</div>
+                <div class="chapter">Chapter 2: Components of Food</div>
+                <div class="chapter">Chapter 3: Fibre to Fabric</div>
+                <div class="chapter">Chapter 4: Sorting Materials into Groups</div>
+                <div class="chapter">Chapter 5: Separation of Substances</div>
+                <div class="chapter">Chapter 6: Changes Around Us</div>
+                <div class="chapter">Chapter 7: Getting to Know Plants</div>
+                <div class="chapter">Chapter 8: Body Movements</div>
+                <div class="chapter">Chapter 9: The Living Organisms and Their Surroundings</div>
+                <div class="chapter">Chapter 10: Motion and Measurement of Distances</div>
+                <div class="chapter">Chapter 11: Light, Shadows and Reflections</div>
+                <div class="chapter">Chapter 12: Electricity and Circuits</div>
+                <div class="chapter">Chapter 13: Fun with Magnets</div>
+                <div class="chapter">Chapter 14: Water</div>
+                <div class="chapter">Chapter 15: Air Around Us</div>
+                <div class="chapter">Chapter 16: Garbage In, Garbage Out</div>
+            </div>
+            
+            <div class="subject-card">
+                <h3>🏛️ Social Science</h3>
+                <h4>History (Our Pasts-I):</h4>
+                <div class="chapter">Chapter 1: What, Where, How and When?</div>
+                <div class="chapter">Chapter 2: From Hunting-Gathering to Growing Food</div>
+                <div class="chapter">Chapter 3: In the Earliest Cities</div>
+                <div class="chapter">Chapter 4: What Books and Burials Tell Us</div>
+                <div class="chapter">Chapter 5: Kingdoms, Kings and an Early Republic</div>
+                <h4>Geography (The Earth: Our Habitat):</h4>
+                <div class="chapter">Chapter 1: The Earth in the Solar System</div>
+                <div class="chapter">Chapter 2: Globe: Latitudes and Longitudes</div>
+                <div class="chapter">Chapter 3: Motions of the Earth</div>
+                <div class="chapter">Chapter 4: Maps</div>
+                <h4>Civics (Social and Political Life-I):</h4>
+                <div class="chapter">Chapter 1: Understanding Diversity</div>
+                <div class="chapter">Chapter 2: Diversity and Discrimination</div>
+                <div class="chapter">Chapter 3: What is Government?</div>
+                <div class="chapter">Chapter 4: Key Elements of a Democratic Government</div>
+            </div>
+            
+            <div class="subject-card">
+                <h3>🎨 Art & Craft</h3>
+                <div class="chapter">Drawing and Painting</div>
+                <div class="chapter">Paper Craft</div>
+                <div class="chapter">Clay Modeling</div>
+                <div class="chapter">Collage Making</div>
+                <div class="chapter">Nature Art</div>
+                <div class="chapter">Origami</div>
+            </div>
+            
+            <div class="subject-card">
+                <h3>🎵 Music</h3>
+                <div class="chapter">Indian Classical Music</div>
+                <div class="chapter">Folk Songs</div>
+                <div class="chapter">Musical Instruments</div>
+                <div class="chapter">Rhythm and Beat</div>
+                <div class="chapter">Voice Training</div>
+            </div>
+            
+            <div class="subject-card">
+                <h3>🧠 General Knowledge</h3>
+                <div class="chapter">Indian States and Capitals</div>
+                <div class="chapter">Famous Personalities</div>
+                <div class="chapter">National Symbols</div>
+                <div class="chapter">Sports and Games</div>
+                <div class="chapter">Festivals of India</div>
+                <div class="chapter">World Geography</div>
+            </div>
+        </div>
+        
+        <!-- Grade VII Content -->
+        <div class="subjects" id="grade7-subjects" style="display: none;">
+            <div class="subject-card">
+                <h3>📖 English (Honeycomb)</h3>
+                <div class="chapter">Chapter 1: Three Questions</div>
+                <div class="chapter">Chapter 2: A Gift of Chappals</div>
+                <div class="chapter">Chapter 3: Gopal and the Hilsa Fish</div>
+                <div class="chapter">Chapter 4: The Ashes That Made Trees Bloom</div>
+                <div class="chapter">Chapter 5: Quality</div>
+                <div class="chapter">Chapter 6: Expert Detectives</div>
+                <div class="chapter">Chapter 7: The Invention of Vita-Wonk</div>
+                <div class="chapter">Chapter 8: Fire: Friend and Foe</div>
+                <div class="chapter">Chapter 9: A Bicycle in Good Repair</div>
+                <div class="chapter">Chapter 10: The Story of Cricket</div>
+            </div>
+            
+            <div class="subject-card">
+                <h3>🔢 Mathematics</h3>
+                <div class="chapter">Chapter 1: Integers</div>
+                <div class="chapter">Chapter 2: Fractions and Decimals</div>
+                <div class="chapter">Chapter 3: Data Handling</div>
+                <div class="chapter">Chapter 4: Simple Equations</div>
+                <div class="chapter">Chapter 5: Lines and Angles</div>
+                <div class="chapter">Chapter 6: The Triangle and its Properties</div>
+                <div class="chapter">Chapter 7: Congruence of Triangles</div>
+                <div class="chapter">Chapter 8: Comparing Quantities</div>
+                <div class="chapter">Chapter 9: Rational Numbers</div>
+                <div class="chapter">Chapter 10: Practical Geometry</div>
+                <div class="chapter">Chapter 11: Perimeter and Area</div>
+                <div class="chapter">Chapter 12: Algebraic Expressions</div>
+                <div class="chapter">Chapter 13: Exponents and Powers</div>
+                <div class="chapter">Chapter 14: Symmetry</div>
+                <div class="chapter">Chapter 15: Visualising Solid Shapes</div>
+            </div>
+            
+            <div class="subject-card">
+                <h3>🔬 Science</h3>
+                <div class="chapter">Chapter 1: Nutrition in Plants</div>
+                <div class="chapter">Chapter 2: Nutrition in Animals</div>
+                <div class="chapter">Chapter 3: Fibre to Fabric</div>
+                <div class="chapter">Chapter 4: Heat</div>
+                <div class="chapter">Chapter 5: Acids, Bases and Salts</div>
+                <div class="chapter">Chapter 6: Physical and Chemical Changes</div>
+                <div class="chapter">Chapter 7: Weather, Climate and Adaptations</div>
+                <div class="chapter">Chapter 8: Winds, Storms and Cyclones</div>
+                <div class="chapter">Chapter 9: Soil</div>
+                <div class="chapter">Chapter 10: Respiration in Organisms</div>
+                <div class="chapter">Chapter 11: Transportation in Animals and Plants</div>
+                <div class="chapter">Chapter 12: Reproduction in Plants</div>
+                <div class="chapter">Chapter 13: Motion and Time</div>
+                <div class="chapter">Chapter 14: Electric Current and its Effects</div>
+                <div class="chapter">Chapter 15: Light</div>
+                <div class="chapter">Chapter 16: Water: A Precious Resource</div>
+                <div class="chapter">Chapter 17: Forests: Our Lifeline</div>
+                <div class="chapter">Chapter 18: Wastewater Story</div>
+            </div>
+            
+            <div class="subject-card">
+                <h3>🏛️ Social Science</h3>
+                <h4>History (Our Pasts-II):</h4>
+                <div class="chapter">Chapter 1: Tracing Changes Through a Thousand Years</div>
+                <div class="chapter">Chapter 2: New Kings and Kingdoms</div>
+                <div class="chapter">Chapter 3: The Delhi Sultans</div>
+                <div class="chapter">Chapter 4: The Mughal Empire</div>
+                <div class="chapter">Chapter 5: Rulers and Buildings</div>
+                <h4>Geography (Our Environment):</h4>
+                <div class="chapter">Chapter 1: Environment</div>
+                <div class="chapter">Chapter 2: Inside Our Earth</div>
+                <div class="chapter">Chapter 3: Our Changing Earth</div>
+                <div class="chapter">Chapter 4: Air</div>
+                <div class="chapter">Chapter 5: Water</div>
+                <h4>Civics (Social and Political Life-II):</h4>
+                <div class="chapter">Chapter 1: On Equality</div>
+                <div class="chapter">Chapter 2: Role of the Government in Health</div>
+                <div class="chapter">Chapter 3: How the State Government Works</div>
+                <div class="chapter">Chapter 4: Growing up as Boys and Girls</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Content Sections -->
+    <div id="content-sections">
+        <div id="english-ch1" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Who Did Patrick's Homework?</h2>
+            <div class="key-points">
+                <h4>📝 Summary:</h4>
+                <p>Patrick hates homework and finds an elf who promises to do his homework for 35 days. But the elf needs Patrick's help, making Patrick learn everything himself.</p>
+                <h4>🎯 Key Learning:</h4>
+                <ul>
+                    <li>Hard work is the key to success</li>
+                    <li>There are no shortcuts to learning</li>
+                    <li>Self-reliance is important</li>
+                </ul>
+            </div>
+            <div class="exercise">
+                <h4>💡 Questions:</h4>
+                <p>1. Why did Patrick hate doing homework?</p>
+                <p>2. What did the elf ask Patrick to do?</p>
+                <p>3. What lesson did Patrick learn?</p>
+            </div>
+        </div>
+        
+        <div id="math-ch1" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Knowing Our Numbers</h2>
+            <div class="key-points">
+                <h4>📊 Topics Covered:</h4>
+                <ul>
+                    <li>Comparing Numbers</li>
+                    <li>Large Numbers in Practice</li>
+                    <li>Using Brackets</li>
+                    <li>Roman Numerals</li>
+                </ul>
+                <h4>🔢 Examples:</h4>
+                <p><strong>Place Value:</strong> In 4,567 → 4 is in thousands place</p>
+                <p><strong>Comparison:</strong> 4,567 > 4,556</p>
+                <p><strong>Roman:</strong> I=1, V=5, X=10, L=50, C=100</p>
+            </div>
+            <div class="exercise">
+                <h4>🧮 Practice:</h4>
+                <p>1. Write 5,43,210 in words</p>
+                <p>2. Compare: 7,89,654 __ 7,98,456</p>
+                <p>3. Write XV in Hindu-Arabic numerals</p>
+            </div>
+        </div>
+        
+        <div id="science-ch1" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Food: Where Does it Come From?</h2>
+            <div class="key-points">
+                <h4>🌱 Main Concepts:</h4>
+                <ul>
+                    <li>Food from Plants: Roots, stems, leaves, fruits, seeds</li>
+                    <li>Food from Animals: Milk, eggs, meat, honey</li>
+                    <li>Herbivores, Carnivores, Omnivores</li>
+                </ul>
+                <h4>🥕 Examples:</h4>
+                <p><strong>Plant Parts:</strong> Carrot (root), Potato (stem), Spinach (leaves)</p>
+                <p><strong>Animal Products:</strong> Cow gives milk, Hen gives eggs</p>
+            </div>
+            <div class="exercise">
+                <h4>🔍 Activities:</h4>
+                <p>1. List 5 foods from plants and 5 from animals</p>
+                <p>2. Classify animals as herbivores/carnivores/omnivores</p>
+                <p>3. Name the plant part we eat: Apple, Onion, Rice</p>
+            </div>
+        </div>
+        
+        <div id="social-ch1" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>History: What, Where, How and When?</h2>
+            <div class="key-points">
+                <h4>📜 Understanding History:</h4>
+                <ul>
+                    <li>What is History? - Study of the past</li>
+                    <li>Sources: Manuscripts, inscriptions, coins, monuments</li>
+                    <li>Archaeologists and Historians</li>
+                    <li>Timeline: BC (Before Christ) and AD (Anno Domini)</li>
+                </ul>
+                <h4>🏺 Key Terms:</h4>
+                <p><strong>Archaeology:</strong> Study of remains from the past</p>
+                <p><strong>Inscription:</strong> Writing on stone, metal, or other hard surfaces</p>
+            </div>
+            <div class="exercise">
+                <h4>📚 Think About:</h4>
+                <p>1. How do we know about the past?</p>
+                <p>2. What are the different sources of history?</p>
+                <p>3. Why is it important to study history?</p>
+            </div>
+        </div>
+        
+        <div id="english-ch2" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>How the Dog Found Himself a New Master</h2>
+            <div class="key-points">
+                <h4>📖 Story Summary:</h4>
+                <p>A dog searches for the strongest master - first man, then bear, then lion, and finally finds man again as the strongest.</p>
+                <h4>🎯 Moral Lessons:</h4>
+                <ul>
+                    <li>Loyalty and companionship</li>
+                    <li>Understanding strength vs. fear</li>
+                    <li>The bond between humans and animals</li>
+                </ul>
+            </div>
+            <div class="exercise">
+                <h4>💭 Questions:</h4>
+                <p>1. Why did the dog leave his first master?</p>
+                <p>2. Who was the strongest master and why?</p>
+            </div>
+        </div>
+        
+        <div id="math-ch2" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Whole Numbers</h2>
+            <div class="key-points">
+                <h4>🔢 Key Concepts:</h4>
+                <ul>
+                    <li>Natural Numbers: 1, 2, 3, 4...</li>
+                    <li>Whole Numbers: 0, 1, 2, 3, 4...</li>
+                    <li>Properties: Closure, Commutative, Associative</li>
+                    <li>Patterns in Numbers</li>
+                </ul>
+                <h4>➕ Operations:</h4>
+                <p><strong>Addition:</strong> 5 + 3 = 8</p>
+                <p><strong>Subtraction:</strong> 8 - 3 = 5</p>
+                <p><strong>Multiplication:</strong> 4 × 3 = 12</p>
+            </div>
+            <div class="exercise">
+                <h4>🧮 Practice:</h4>
+                <p>1. Find the sum: 456 + 789</p>
+                <p>2. What comes next: 2, 4, 6, 8, __?</p>
+            </div>
+        </div>
+        
+        <div id="science-ch2" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Components of Food</h2>
+            <div class="key-points">
+                <h4>🍎 Nutrients:</h4>
+                <ul>
+                    <li>Carbohydrates - Energy (rice, bread)</li>
+                    <li>Proteins - Growth (dal, eggs)</li>
+                    <li>Fats - Energy storage (oil, butter)</li>
+                    <li>Vitamins - Health (fruits, vegetables)</li>
+                    <li>Minerals - Body functions (milk, leafy vegetables)</li>
+                </ul>
+                <h4>🥗 Balanced Diet:</h4>
+                <p>A diet containing all nutrients in right amounts</p>
+            </div>
+            <div class="exercise">
+                <h4>🔬 Test:</h4>
+                <p>1. Name foods rich in protein</p>
+                <p>2. Why do we need vitamins?</p>
+            </div>
+        </div>
+        
+        <div id="social-ch2" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Geography: The Earth in the Solar System</h2>
+            <div class="key-points">
+                <h4>🌍 Solar System:</h4>
+                <ul>
+                    <li>Sun - Center of solar system</li>
+                    <li>8 Planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune</li>
+                    <li>Moon - Earth's natural satellite</li>
+                    <li>Asteroids and Comets</li>
+                </ul>
+                <h4>🌙 Earth's Features:</h4>
+                <p><strong>Shape:</strong> Slightly flattened sphere (Geoid)</p>
+                <p><strong>Movements:</strong> Rotation and Revolution</p>
+            </div>
+            <div class="exercise">
+                <h4>🚀 Explore:</h4>
+                <p>1. Name the planets in order from the Sun</p>
+                <p>2. Why is Earth called the Blue Planet?</p>
+            </div>
+        </div>
+        
+        <div id="art-ch1" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Drawing and Painting</h2>
+            <div class="key-points">
+                <h4>🎨 Basic Techniques:</h4>
+                <ul>
+                    <li>Line Drawing - Straight, curved, zigzag</li>
+                    <li>Shading - Light and dark areas</li>
+                    <li>Color Theory - Primary, secondary colors</li>
+                    <li>Brush Techniques - Thick, thin strokes</li>
+                </ul>
+                <h4>🖌️ Materials:</h4>
+                <p>Pencils, crayons, watercolors, brushes, paper</p>
+            </div>
+            <div class="exercise">
+                <h4>✏️ Practice:</h4>
+                <p>1. Draw a simple landscape</p>
+                <p>2. Practice color mixing</p>
+            </div>
+        </div>
+        
+        <div id="music-ch1" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Indian Classical Music</h2>
+            <div class="key-points">
+                <h4>🎵 Elements:</h4>
+                <ul>
+                    <li>Raga - Melodic framework</li>
+                    <li>Tala - Rhythmic pattern</li>
+                    <li>Sur - Musical notes (Sa, Re, Ga, Ma, Pa, Dha, Ni)</li>
+                    <li>Instruments - Tabla, Sitar, Harmonium</li>
+                </ul>
+                <h4>🎼 Types:</h4>
+                <p><strong>Hindustani:</strong> North Indian classical music</p>
+                <p><strong>Carnatic:</strong> South Indian classical music</p>
+            </div>
+            <div class="exercise">
+                <h4>🎤 Practice:</h4>
+                <p>1. Learn the seven basic notes</p>
+                <p>2. Identify different instruments</p>
+            </div>
+        </div>
+        
+        <div id="gk-ch1" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Indian States and Capitals</h2>
+            <div class="key-points">
+                <h4>🇮🇳 Major States & Capitals:</h4>
+                <ul>
+                    <li>Maharashtra - Mumbai</li>
+                    <li>Karnataka - Bengaluru</li>
+                    <li>Tamil Nadu - Chennai</li>
+                    <li>West Bengal - Kolkata</li>
+                    <li>Rajasthan - Jaipur</li>
+                    <li>Gujarat - Gandhinagar</li>
+                    <li>Uttar Pradesh - Lucknow</li>
+                    <li>Madhya Pradesh - Bhopal</li>
+                </ul>
+                <h4>🏙️ Union Territories:</h4>
+                <p><strong>Delhi:</strong> National Capital Territory</p>
+                <p><strong>Chandigarh:</strong> Capital of Punjab & Haryana</p>
+            </div>
+            <div class="exercise">
+                <h4>🗺️ Quiz:</h4>
+                <p>1. What is the capital of Kerala?</p>
+                <p>2. Which state has Dispur as its capital?</p>
+                <p>3. Name 3 coastal states of India</p>
+            </div>
+        </div>
+        
+        <div id="gk-ch2" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>Famous Personalities</h2>
+            <div class="key-points">
+                <h4>🎆 Freedom Fighters:</h4>
+                <ul>
+                    <li>Mahatma Gandhi - Father of the Nation</li>
+                    <li>Jawaharlal Nehru - First Prime Minister</li>
+                    <li>Subhas Chandra Bose - Netaji</li>
+                    <li>Bhagat Singh - Revolutionary</li>
+                    <li>Rani Lakshmibai - Queen of Jhansi</li>
+                </ul>
+                <h4>📚 Scientists & Authors:</h4>
+                <p><strong>Dr. APJ Abdul Kalam:</strong> Missile Man of India</p>
+                <p><strong>Rabindranath Tagore:</strong> Nobel Prize winner, wrote National Anthem</p>
+                <p><strong>CV Raman:</strong> Nobel Prize in Physics</p>
+            </div>
+            <div class="exercise">
+                <h4>🤔 Remember:</h4>
+                <p>1. Who wrote the Indian National Anthem?</p>
+                <p>2. Which President was known as Missile Man?</p>
+                <p>3. Name the Iron Man of India</p>
+            </div>
+        </div>
+        
+        <div id="gk-ch3" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>National Symbols</h2>
+            <div class="key-points">
+                <h4>🇮🇳 Our National Symbols:</h4>
+                <ul>
+                    <li><strong>National Flag:</strong> Tricolor (Saffron, White, Green)</li>
+                    <li><strong>National Emblem:</strong> Lion Capital of Ashoka</li>
+                    <li><strong>National Animal:</strong> Royal Bengal Tiger</li>
+                    <li><strong>National Bird:</strong> Indian Peacock</li>
+                    <li><strong>National Flower:</strong> Lotus</li>
+                    <li><strong>National Tree:</strong> Banyan Tree</li>
+                    <li><strong>National Fruit:</strong> Mango</li>
+                </ul>
+                <h4>🎵 National Songs:</h4>
+                <p><strong>National Anthem:</strong> Jana Gana Mana</p>
+                <p><strong>National Song:</strong> Vande Mataram</p>
+            </div>
+            <div class="exercise">
+                <h4>🏆 Test Yourself:</h4>
+                <p>1. What are the colors of our national flag?</p>
+                <p>2. Which is our national aquatic animal?</p>
+                <p>3. Who composed Vande Mataram?</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const contentData = {
+            'Chapter 1: Who Did Patrick\'s Homework?': 'english-ch1',
+            'Chapter 2: How the Dog Found Himself a New Master': 'english-ch2',
+            'Chapter 1: Knowing Our Numbers': 'math-ch1',
+            'Chapter 2: Whole Numbers': 'math-ch2',
+            'Chapter 1: Food: Where Does it Come From?': 'science-ch1',
+            'Chapter 2: Components of Food': 'science-ch2',
+            'History: What, Where, How and When?': 'social-ch1',
+            'Geography: The Earth in the Solar System': 'social-ch2',
+            'Drawing and Painting': 'art-ch1',
+            'Indian Classical Music': 'music-ch1',
+            'Indian States and Capitals': 'gk-ch1',
+            'Famous Personalities': 'gk-ch2',
+            'National Symbols': 'gk-ch3'
+        };
+        
+        document.querySelectorAll('.chapter').forEach(chapter => {
+            chapter.addEventListener('click', () => {
+                const contentId = contentData[chapter.textContent];
+                if (contentId) {
+                    showContent(contentId);
+                } else {
+                    showGenericContent(chapter.textContent);
+                }
+            });
+        });
+        
+        function showContent(contentId) {
+            document.querySelector('.subjects').style.display = 'none';
+            document.querySelector('h1').style.display = 'none';
+            document.getElementById(contentId).classList.add('show');
+        }
+        
+        function hideContent() {
+            document.querySelector('#grade6-subjects').style.display = 'grid';
+            document.querySelector('#grade7-subjects').style.display = 'none';
+            document.querySelector('h1').style.display = 'block';
+            document.querySelectorAll('.content').forEach(content => {
+                content.classList.remove('show');
+            });
+        }
+        
+        function showGrade(grade) {
+            if (grade === 6) {
+                document.querySelector('#grade6-subjects').style.display = 'grid';
+                document.querySelector('#grade7-subjects').style.display = 'none';
+            } else if (grade === 7) {
+                document.querySelector('#grade6-subjects').style.display = 'none';
+                document.querySelector('#grade7-subjects').style.display = 'grid';
+            }
+        }
+        
+        function showGenericContent(chapterName) {
+            const examples = {
+                'Chapter 3: Taro\'s Reward': 'Japanese folktale about kindness and magical rewards',
+                'Chapter 4: An Indian - American Woman in Space': 'Kalpana Chawla\'s inspiring journey to space',
+                'Chapter 9: Desert Animals': 'How animals adapt to survive in desert conditions',
+                'Chapter 10: The Banyan Tree': 'Story of friendship between a boy and animals',
+                'Chapter 3: Playing with Numbers': 'Factors, multiples, prime numbers, divisibility rules',
+                'Chapter 4: Basic Geometrical Ideas': 'Points, lines, angles, triangles, circles',
+                'Chapter 11: Light, Shadows and Reflections': 'How light travels and creates shadows',
+                'Chapter 12: Electricity and Circuits': 'Simple electric circuits and conductors',
+                'Chapter 13: Fun with Magnets': 'Magnetic properties and uses of magnets',
+                'Chapter 14: Water': 'Water cycle, conservation, and importance',
+                'Chapter 15: Air Around Us': 'Properties of air and its importance for life',
+                'Chapter 16: Garbage In, Garbage Out': 'Waste management and recycling',
+                'Chapter 4: What Books and Burials Tell Us': 'Learning about past through archaeological evidence',
+                'Chapter 5: Kingdoms, Kings and an Early Republic': 'Ancient Indian political systems',
+                'Chapter 4: Maps': 'Reading and understanding different types of maps',
+                'Chapter 2: Diversity and Discrimination': 'Understanding equality and prejudice',
+                'Chapter 4: Key Elements of a Democratic Government': 'Principles of democracy and participation'
+            };
+            
+            const example = examples[chapterName] || 'Key NCERT concepts with real-world applications';
+            
+            const genericContent = `
+                <div class="content show">
+                    <button class="back-btn" onclick="hideContent()">← Back</button>
+                    <h2>${chapterName}</h2>
+                    <div class="key-points">
+                        <h4>📚 What You'll Learn:</h4>
+                        <p>${example}</p>
+                        <h4>🎯 Learning Goals:</h4>
+                        <ul>
+                            <li>Understand key concepts clearly</li>
+                            <li>Apply knowledge in real situations</li>
+                            <li>Develop problem-solving skills</li>
+                            <li>Connect learning to daily life</li>
+                        </ul>
+                    </div>
+                    <div class="exercise">
+                        <h4>📝 Study Tips:</h4>
+                        <p>1. Read the chapter slowly and carefully</p>
+                        <p>2. Make notes of important points</p>
+                        <p>3. Practice all exercises and examples</p>
+                        <p>4. Discuss difficult topics with teachers</p>
+                        <p>5. Review regularly for better understanding</p>
+                    </div>
+                </div>
+            `;
+            document.querySelector('.subjects').style.display = 'none';
+            document.querySelector('h1').style.display = 'none';
+            document.getElementById('content-sections').innerHTML = genericContent;
+        }
+    </script>
+</body>
+</html>
