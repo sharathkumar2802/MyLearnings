@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Sharathkumar">
+    <title>Compliance Documentation</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        h1 { 
+            text-align: center; 
+            color: white; 
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+        .container { 
+            max-width: 1600px; 
+            margin: 0 auto; 
+            overflow-x: auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 0;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        th { 
+            background: linear-gradient(135deg, #2c3e50, #34495e); 
+            color: white; 
+            padding: 18px 12px; 
+            text-align: left; 
+            font-size: 13px; 
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        td { 
+            padding: 15px 12px; 
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 12px; 
+            vertical-align: top;
+            line-height: 1.4;
+            border-right: 1px solid #f0f0f0;
+        }
+        tr:nth-child(even) { background: linear-gradient(90deg, #f8f9fa, #ffffff); }
+        tr:hover { 
+            background: linear-gradient(90deg, #e3f2fd, #f0f8ff);
+            transform: scale(1.001);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        .state { 
+            font-weight: 700; 
+            color: #2c3e50;
+            font-size: 13px;
+        }
+        .labels { 
+            background: linear-gradient(45deg, #e3f2fd, #f0f8ff);
+            font-family: 'Courier New', monospace;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            border: 1px solid #bbdefb;
+        }
+        .kyc-yes { 
+            color: #d32f2f; 
+            font-weight: 600;
+            background: #ffebee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #d32f2f;
+        }
+        .kyc-no { 
+            color: #388e3c; 
+            font-weight: 600;
+            background: #e8f5e8;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #388e3c;
+        }
+        .yes { 
+            color: #388e3c; 
+            font-weight: 600;
+            background: #e8f5e8;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #388e3c;
+        }
+        .no { 
+            color: #d32f2f; 
+            font-weight: 600;
+            background: #ffebee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #d32f2f;
+        }
+        .grace { 
+            color: #f57c00; 
+            font-weight: 600;
+            background: #fff3e0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #f57c00;
+        }
+        .domain { 
+            font-family: 'Courier New', monospace; 
+            color: #1976d2;
+            background: #e3f2fd;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .jurisdiction {
+            font-weight: 700;
+            color: #673ab7;
+            font-size: 13px;
+            background: #f3e5f5;
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .filter-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .filter-container label {
+            color: white;
+            font-size: 18px;
+            margin-right: 15px;
+            font-weight: 500;
+        }
+        .filter-container select {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        .hidden { display: none; }
+        .waiting-period {
+            background: #fff3e0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #f57c00;
+            color: #f57c00;
+            font-weight: 600;
+        }
+        .upload-method {
+            background: #e3f2fd;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            border: 1px solid #bbdefb;
+        }
+    </style>
+</head>
+<body>
+    <h1>📋 Compliance Documentation</h1>
+    <div class="filter-container">
+        <label for="complianceType">Select Type:</label>
+        <select id="complianceType" onchange="showSection()">
+            <option value="none">Select Section</option>
+            <option value="kyc">KYC Requirements</option>
+            <option value="self-exclusion">Self-Exclusion</option>
+            <option value="rg-limits">RG Limits</option>
+        </select>
+        <select id="regionFilter" onchange="filterRegion()" style="display:none;">
+            <option value="all">All Regions</option>
+            <option value="international">International</option>
+            <option value="us-states">US States</option>
+        </select>
+    </div>
+    <div class="container">
+        <table id="kycTable" class="hidden">
+            <thead>
+                <tr>
+                    <th>Jurisdiction</th>
+                    <th>State/Country</th>
+                    <th>Brands/Labels</th>
+                    <th>KYC Requirements</th>
+                    <th>Products</th>
+                    <th>KYC Vendors</th>
+                    <th>Document Verification</th>
+                    <th>CAMS Profile</th>
+                    <th>Domain</th>
+                    <th>Safe Reporting</th>
+                    <th>Age Check</th>
+                    <th>Authentication Method</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-region="international">
+                    <td class="jurisdiction">GBR</td>
+                    <td class="state">United Kingdom</td>
+                    <td class="labels">bz, pp, gb, sb, ld, cl, ga, fb, ch</td>
+                    <td class="kyc-yes">Minimum 1+1 verified</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID + DOB + Address</td>
+                    <td>CAMS, Jumio, Copy KYC</td>
+                    <td class="grace">1+1 - No grace days<br>2+2 - 28 grace days</td>
+                    <td class="domain">.com</td>
+                    <td>No</td>
+                    <td>18</td>
+                    <td>TU CHECK, GAME STOP, BGC</td>
+                </tr>
+                <tr data-region="us-states">
+                    <td class="jurisdiction">NJ</td>
+                    <td class="state">New Jersey</td>
+                    <td class="labels">BetMGM, Party, Borgata, Wheel of Fortune</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication</td>
+                    <td>Sports, Casino, Poker</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC and Authentication</td>
+                    <td class="grace">NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>LexisNexis Device+Phone, KBA(IDology)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table id="seTable" class="hidden">
+            <thead>
+                <tr>
+                    <th>State</th>
+                    <th>Platform Self-exclusion</th>
+                    <th>Regulatory Self-exclusion List Upload</th>
+                    <th>Data Upload Mode</th>
+                    <th>SASW State</th>
+                    <th>SE Reversals from BO Upload</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="state">New Jersey (NJ)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">SFTP - BI - Platform</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                </tr>
+                <tr>
+                    <td class="state">Pennsylvania (PA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">API</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table id="rgTable" class="hidden">
+            <thead>
+                <tr>
+                    <th>State</th>
+                    <th>Deposit Limits</th>
+                    <th>Loss Limits</th>
+                    <th>Spending Limits</th>
+                    <th>Wagering Limits</th>
+                    <th>Session Limits</th>
+                    <th>Sports Stake Limits</th>
+                    <th>Casino Stake Limits</th>
+                    <th>Poker Stake Limits</th>
+                    <th>Reality Check</th>
+                    <th>Waiting Period (hrs)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="state">New Jersey (NJ)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Pennsylvania (PA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        function showSection() {
+            const type = document.getElementById('complianceType').value;
+            const regionFilter = document.getElementById('regionFilter');
+            const kycTable = document.getElementById('kycTable');
+            const seTable = document.getElementById('seTable');
+            const rgTable = document.getElementById('rgTable');
+            
+            // Hide all tables
+            kycTable.classList.add('hidden');
+            seTable.classList.add('hidden');
+            rgTable.classList.add('hidden');
+            regionFilter.style.display = 'none';
+            
+            if (type === 'kyc') {
+                kycTable.classList.remove('hidden');
+                regionFilter.style.display = 'inline-block';
+            } else if (type === 'self-exclusion') {
+                seTable.classList.remove('hidden');
+            } else if (type === 'rg-limits') {
+                rgTable.classList.remove('hidden');
+            }
+        }
+        
+        function filterRegion() {
+            const filter = document.getElementById('regionFilter').value;
+            const rows = document.querySelectorAll('#kycTable tbody tr');
+            
+            rows.forEach(row => {
+                const region = row.getAttribute('data-region');
+                if (filter === 'all' || filter === region) {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    <div style="text-align: center; color: white; margin-top: 30px; font-size: 14px;">Author: Sharathkumar</div>
+</body>
+</html>

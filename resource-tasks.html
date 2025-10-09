@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resource Task View</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; margin: 0; }
+        .container { max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 10px; }
+        h1 { color: white; text-align: center; font-size: 2.5em; margin-bottom: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-weight: 300; }
+        .section { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .nav { padding: 15px; text-align: center; }
+        .nav a { color: #3498db; text-decoration: none; margin: 0 15px; font-weight: bold; }
+        .nav a:hover { color: #2980b9; }
+        .employee-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; width: 100%; }
+        .employee-card { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); transition: transform 0.2s ease; }
+        .employee-card:hover { transform: translateY(-2px); }
+        .employee-name { font-size: 1.3em; font-weight: 400; color: #2c3e50; margin-bottom: 15px; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .task-count { background: #3498db; color: white; padding: 5px 10px; border-radius: 20px; font-size: 12px; margin-bottom: 15px; text-align: center; }
+        .task-item { margin: 10px 0; padding: 12px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #3498db; }
+        .task-title { font-weight: bold; color: #2c3e50; margin-bottom: 5px; }
+        .task-meta { color: #7f8c8d; font-size: 12px; margin-bottom: 5px; }
+        .task-status { padding: 3px 8px; border-radius: 15px; font-size: 11px; font-weight: bold; }
+        .status-pending { background: #f39c12; color: white; }
+        .status-inprogress { background: #3498db; color: white; }
+        .status-completed { background: #27ae60; color: white; }
+        .no-tasks { text-align: center; color: #7f8c8d; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👥 Resource Task Overview</h1>
+        
+        <div class="section nav">
+            <a href="Sharath.html">🏠 Home</a>
+            <a href="resource-tasks.html">📊 Tasks</a>
+        </div>
+
+        <div class="employee-grid" id="employeeGrid">
+            <!-- Employee cards will be displayed here -->
+        </div>
+    </div>
+
+    <script>
+        function loadTasks() {
+            return JSON.parse(localStorage.getItem('employeeTasks')) || [];
+        }
+
+        function renderEmployeeCards() {
+            const tasks = loadTasks();
+            const employeeGroups = {};
+            
+            // Group tasks by employee
+            tasks.forEach(task => {
+                if (!employeeGroups[task.employee]) {
+                    employeeGroups[task.employee] = [];
+                }
+                employeeGroups[task.employee].push(task);
+            });
+
+            const grid = document.getElementById('employeeGrid');
+            
+            if (Object.keys(employeeGroups).length === 0) {
+                grid.innerHTML = '<div style="text-align: center; color: white; font-size: 1.2em;">No tasks assigned yet</div>';
+                return;
+            }
+
+            grid.innerHTML = Object.keys(employeeGroups).map(employee => {
+                const employeeTasks = employeeGroups[employee];
+                return `
+                    <div class="employee-card">
+                        <div class="employee-name">${employee}</div>
+                        <div class="task-count">${employeeTasks.length} Task${employeeTasks.length !== 1 ? 's' : ''}</div>
+                        ${employeeTasks.length > 0 ? employeeTasks.map(task => `
+                            <div class="task-item">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                    <div class="task-title">${task.title}</div>
+                                    <div style="display: flex; gap: 5px;">
+                                        <button onclick="editTask(${task.id})" style="background: #f39c12; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">Edit</button>
+                                        <button onclick="deleteTask(${task.id})" style="background: #e74c3c; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">Delete</button>
+                                    </div>
+                                </div>
+                                <div class="task-meta">Priority: ${task.priority} | Start: ${task.startDate || 'N/A'} | End: ${task.endDate || task.dueDate || 'N/A'}</div>
+                                <div class="task-meta">
+                                    <span class="task-status status-${task.status.toLowerCase().replace(' ', '')}">${task.status}</span>
+                                    ${task.storyReference ? `<span style="margin-left: 10px; background: #95a5a6; color: white; padding: 2px 6px; border-radius: 10px; font-size: 10px;">${task.storyReference}</span>` : ''}
+                                </div>
+                                <div style="color: #2c3e50; font-size: 13px; margin-top: 8px;">${task.description}</div>
+                            </div>
+                        `).join('') : '<div class="no-tasks">No tasks assigned</div>'}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteTask(taskId) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                let tasks = loadTasks();
+                const deletedTask = tasks.find(task => task.id === taskId);
+                if (deletedTask) {
+                    deletedTask.deletedAt = new Date().toISOString();
+                    
+                    // Store in deleted tasks history
+                    let deletedTasks = JSON.parse(localStorage.getItem('deletedTasks')) || [];
+                    deletedTasks.unshift(deletedTask);
+                    localStorage.setItem('deletedTasks', JSON.stringify(deletedTasks));
+                }
+                
+                tasks = tasks.filter(task => task.id !== taskId);
+                localStorage.setItem('employeeTasks', JSON.stringify(tasks));
+                renderEmployeeCards();
+            }
+        }
+
+        function editTask(taskId) {
+            const tasks = loadTasks();
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                localStorage.setItem('editingTask', JSON.stringify(task));
+                window.location.href = 'Sharath.html';
+            }
+        }
+
+        // Initialize
+        renderEmployeeCards();
+        
+        // Refresh every 5 seconds to show updates
+        setInterval(renderEmployeeCards, 5000);
+    </script>
+</body>
+</html>

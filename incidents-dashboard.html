@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LO-Compliance Incidents Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; padding: 20px; line-height: 1.6; }
+        .container { max-width: 1600px; margin: 0 auto; }
+        h1 { color: #e8f4fd; text-align: center; font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 30px; text-shadow: 0 0 20px rgba(232, 244, 253, 0.5); font-weight: 700; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); padding: 20px; border-radius: 16px; text-align: center; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+        .stat-number { font-size: 2.5em; font-weight: 700; color: #64b5f6; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .stat-label { color: #b3d9ff; font-size: 0.9em; margin-top: 8px; }
+        
+        .controls { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; align-items: center; }
+        .search-box { padding: 12px 20px; border: none; border-radius: 12px; font-size: 16px; width: 300px; background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8)); color: #1a202c; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); }
+        .filter-btn { padding: 10px 18px; border: none; border-radius: 8px; background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); color: #e8f4fd; cursor: pointer; font-weight: 500; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease; z-index: 100; position: relative; }
+        .filter-btn:hover, .filter-btn.active { background: linear-gradient(145deg, rgba(100,181,246,0.3), rgba(100,181,246,0.2)); }
+        
+        .table-container { background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); border-radius: 16px; overflow: hidden; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: linear-gradient(135deg, #1e3a8a, #1e40af, #3b82f6); color: #e8f4fd; padding: 15px 12px; text-align: left; font-weight: 600; position: sticky; top: 0; z-index: 10; }
+        td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); color: #e8f4fd; }
+        tr:hover { background: linear-gradient(145deg, rgba(100,181,246,0.1), rgba(100,181,246,0.05)); }
+        
+        .priority-high { color: #ff6b6b; font-weight: 600; }
+        .priority-moderate { color: #ffd93d; font-weight: 600; }
+        .priority-low { color: #6bcf7f; font-weight: 600; }
+        
+        .status-new { background: #4ecdc4; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8em; }
+        .status-progress { background: #45b7d1; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8em; }
+        .status-awaiting { background: #f39c12; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8em; }
+        
+        .incident-id { color: #64b5f6; font-weight: 600; }
+        .created-date { color: #b3d9ff; font-size: 0.9em; }
+        
+        .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .page-btn { padding: 8px 12px; border: none; border-radius: 8px; background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); color: #e8f4fd; cursor: pointer; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); }
+        .page-btn.active { background: linear-gradient(145deg, rgba(100,181,246,0.3), rgba(100,181,246,0.2)); }
+        
+        @media (max-width: 768px) {
+            .controls { flex-direction: column; align-items: stretch; }
+            .search-box { width: 100%; }
+            table { font-size: 0.8em; }
+            th, td { padding: 8px 6px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 LO-Compliance Incidents Dashboard</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalIncidents">0</div>
+                <div class="stat-label">Total Incidents</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="highPriority">0</div>
+                <div class="stat-label">High Priority</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="inProgress">0</div>
+                <div class="stat-label">In Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="newIncidents">0</div>
+                <div class="stat-label">New</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="awaitingIncidents">0</div>
+                <div class="stat-label">Awaiting</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="loadServiceNowData()" style="padding: 10px 18px; border: none; border-radius: 8px; background: linear-gradient(145deg, #4ecdc4, #44a08d); color: white; font-weight: 600; cursor: pointer;">📡 Load from ServiceNow</button>
+            <button onclick="refreshData()" style="padding: 10px 18px; border: none; border-radius: 8px; background: linear-gradient(145deg, #667eea, #764ba2); color: white; font-weight: 600; cursor: pointer;">🔄 Refresh</button>
+            <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search incidents...">
+            <button class="filter-btn active" onclick="filterByStatus('all')">All</button>
+            <button class="filter-btn" onclick="filterByStatus('New')">New</button>
+            <button class="filter-btn" onclick="filterByStatus('In progress')">In Progress</button>
+            <button class="filter-btn" onclick="filterByStatus('Awaiting')">Awaiting</button>
+            <button class="filter-btn" onclick="filterByPriority('P08 - High')">High Priority</button>
+            <button class="filter-btn" onclick="filterByPriority('P16 - Moderate')">Moderate</button>
+            <button class="filter-btn" onclick="filterByPriority('P120 - Low')">Low Priority</button>
+            <select class="search-box" id="assignedFilter" onchange="filterByAssigned()" style="width: 250px;">
+                <option value="all">All Assignees</option>
+            </select>
+        </div>
+        
+        <div class="table-container">
+            <table id="incidentsTable">
+                <thead>
+                    <tr>
+                        <th>Incident ID</th>
+                        <th>Created</th>
+                        <th>Priority</th>
+                        <th>Description</th>
+                        <th>Assigned To</th>
+                        <th>Status</th>
+                        <th>Caller</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <script>
+        let incidents = [];
+        let snowUrl = '';
+        
+        // Function to fetch data from ServiceNow
+        async function fetchFromServiceNow(url) {
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                return data.result || data;
+            } catch (error) {
+                console.error('Error fetching from ServiceNow:', error);
+                alert('Error connecting to ServiceNow. Using sample data.');
+                return getSampleData();
+            }
+        }
+        
+        // Function to load ServiceNow data
+        async function loadServiceNowData() {
+            const url = prompt('Enter ServiceNow incidents API URL:', 'https://your-instance.service-now.com/api/now/table/incident');
+            if (url) {
+                snowUrl = url;
+                const data = await fetchFromServiceNow(url);
+                incidents = mapServiceNowData(data);
+                filteredIncidents = [...incidents];
+                renderTable();
+                updateStats();
+                populateAssignedFilter();
+            }
+        }
+        
+        // Refresh data function
+        async function refreshData() {
+            if (snowUrl) {
+                const data = await fetchFromServiceNow(snowUrl);
+                incidents = mapServiceNowData(data);
+                filteredIncidents = [...incidents];
+                renderTable();
+                updateStats();
+                populateAssignedFilter();
+                alert('Data refreshed successfully!');
+            } else {
+                alert('No ServiceNow URL configured. Please load data first.');
+            }
+        }
+        
+        // Map ServiceNow data to our format
+        function mapServiceNowData(data) {
+            return data.map(item => ({
+                id: item.number || item.sys_id,
+                created: item.sys_created_on || item.opened_at,
+                priority: item.priority || 'P120 - Low',
+                description: item.short_description || item.description,
+                assignedTo: item.assigned_to?.display_value || item.assigned_to || '',
+                status: item.state?.display_value || item.state || 'New',
+                caller: item.caller_id?.display_value || item.caller_id || 'Unknown'
+            }));
+        }
+        
+        // Refresh data function
+        async function refreshData() {
+            if (snowUrl) {
+                const data = await fetchFromServiceNow(snowUrl);
+                incidents = mapServiceNowData(data);
+                filteredIncidents = [...incidents];
+                renderTable();
+                updateStats();
+                populateAssignedFilter();
+                alert('Data refreshed successfully!');
+            } else {
+                alert('No ServiceNow URL configured. Please load data first.');
+            }
+        }
+        
+        // Sample data fallback
+        function getSampleData() {
+            return [
+            {id: "INC1652712", created: "10-10-2023 13:55:25", priority: "P120 - Low", description: "INTTN2023PT: Weak TLS Configuration - External", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2081448", created: "26-02-2025 15:53:09", priority: "P120 - Low", description: "INTMD2022PT: Apache Tomcat Default Files", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2207406", created: "20-08-2025 15:00:36", priority: "P120 - Low", description: "INTPA2025PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2224671", created: "12-09-2025 17:51:50", priority: "P16 - Moderate", description: "Sportsinteraction.com / 359697506 / IP mapping issue", assignedTo: "", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2222336", created: "09-09-2025 17:01:03", priority: "P16 - Moderate", description: "Gamesense Page Displays Black Background & Requires Users To Double Tap The Casino Tab Along The Footer To Return To Casino Lobby", assignedTo: "", status: "In progress", caller: "Matt Gross"},
+            {id: "INC2233182", created: "24-09-2025 12:33:35", priority: "P16 - Moderate", description: "IDNow documents saved in the wrong format", assignedTo: "", status: "New", caller: "Karolina Marinova"},
+            {id: "INC2155037", created: "06-06-2025 20:57:13", priority: "P120 - Low", description: "Unable to access player documents in Arizona back office", assignedTo: "", status: "In progress", caller: "Timothy Kim"},
+            {id: "INC2222188", created: "09-09-2025 14:48:19", priority: "P120 - Low", description: "Zendesk concern with closed account RG", assignedTo: "", status: "In progress", caller: "Jo Stewart"},
+            {id: "INC1830024", created: "07-05-2024 13:31:57", priority: "P120 - Low", description: "INTIA2024PT: Out-of-date Apache Tomcat", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2125033", created: "26-04-2025 01:02:44", priority: "P16 - Moderate", description: "Icinga Monitoring - Disk Checks on ie1p1xrftp101.ie01.bpty", assignedTo: "", status: "Awaiting", caller: "GCC ROW"},
+            {id: "INC2151904", created: "03-06-2025 09:22:29", priority: "P16 - Moderate", description: "Incorrectly mapped IP - pp_Tashamca", assignedTo: "", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC1989540", created: "06-11-2024 15:01:45", priority: "P120 - Low", description: "INTKS2024PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2231656", created: "22-09-2025 17:51:06", priority: "P16 - Moderate", description: "Excluded user bf_Acrawl managed to create account", assignedTo: "", status: "New", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2232266", created: "23-09-2025 11:40:19", priority: "P120 - Low", description: "Creating p120 Incident for Greece Safe Customer Account report", assignedTo: "", status: "New", caller: "Pragathi Ketham"},
+            {id: "INC1475641", created: "17-03-2023 10:29:57", priority: "P120 - Low", description: "[Security Incident] INTLA2023PT: Out-of-date Apache Tomcat - Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2219715", created: "05-09-2025 16:45:52", priority: "P120 - Low", description: "Multiple automatic database verification checks showing in Preports for sportingbet.za", assignedTo: "", status: "In progress", caller: "Melanie Enrile"},
+            {id: "INC2015177", created: "05-12-2024 10:10:30", priority: "P16 - Moderate", description: "Compliance-Vulnerable log4j version", assignedTo: "", status: "Awaiting", caller: "Vamsi Mohan Reddy Challa"},
+            {id: "INC2215674", created: "01-09-2025 04:27:01", priority: "P16 - Moderate", description: "No Registrations on row labels", assignedTo: "", status: "In progress", caller: "GCC Email"},
+            {id: "INC2180666", created: "16-07-2025 00:42:20", priority: "P16 - Moderate", description: "Bwin.de / 190658143 / IP mismatch", assignedTo: "", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2217024", created: "02-09-2025 15:03:56", priority: "P120 - Low", description: "INTNC2025PT: Out-of-date Tomcat with Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2219731", created: "05-09-2025 17:03:29", priority: "P16 - Moderate", description: "Missing verification document - INC request: oy_oyihZa981432", assignedTo: "", status: "New", caller: "Karolina Marinova"},
+            {id: "INC2189569", created: "28-07-2025 11:38:54", priority: "P16 - Moderate", description: "Username - ld_patacake123", assignedTo: "", status: "In progress", caller: "GCC Email"},
+            {id: "INC1802834", created: "04-04-2024 14:24:06", priority: "P120 - Low", description: "INTVA2024PT: Weak TLS Configuration - External", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2230956", created: "21-09-2025 23:56:37", priority: "P16 - Moderate", description: "SINGLE USER ISSUE: sr_srazDh123870 unable to log in due to underage error message", assignedTo: "", status: "New", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2196549", created: "06-08-2025 09:38:37", priority: "P16 - Moderate", description: "Spain ICS Issue Number 320: Duplicate IPs reported in JUC for ADC", assignedTo: "", status: "In progress", caller: "Suneeth Behera"},
+            {id: "INC1711497", created: "20-12-2023 17:46:31", priority: "P120 - Low", description: "[Security Incident] INTVA2023PT: Java JMX Agent Insecure Configuration", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2216756", created: "02-09-2025 11:14:47", priority: "P120 - Low", description: "INTDC2025PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1802835", created: "04-04-2024 14:25:22", priority: "P120 - Low", description: "INTVA2024PT: Out-of-date Tomcat with Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2157602", created: "11-06-2025 10:41:29", priority: "P120 - Low", description: "INTMA2025PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1364241", created: "09-11-2022 11:52:17", priority: "P120 - Low", description: "[Security Incident] INTTN2022PT: Out-of-date Apache Tomcat – Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1860706", created: "10-06-2024 15:38:20", priority: "P120 - Low", description: "INTMI2024PT: Software Components Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2128454", created: "01-05-2025 12:09:03", priority: "P16 - Moderate", description: "Error during facial verification - sr_JooPaulo2740", assignedTo: "", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2204910", created: "16-08-2025 23:58:27", priority: "P16 - Moderate", description: "pe_peFCIQ912614 was able to increase his deposit limits after they were decreased", assignedTo: "", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC1801112", created: "02-04-2024 17:13:46", priority: "P120 - Low", description: "INTNY2024PT: Out-of-date Apache Tomcat", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1787759", created: "19-03-2024 12:26:52", priority: "P120 - Low", description: "INTLA2024PT: Apache Tomcat Default Files", assignedTo: "Sagar Patil", status: "Awaiting", caller: "Sagar Patil"},
+            {id: "INC2181275", created: "16-07-2025 16:50:42", priority: "P16 - Moderate", description: "Brazil: ID front document not opening in Back-Office", assignedTo: "", status: "New", caller: "Karolina Marinova"},
+            {id: "INC2216833", created: "02-09-2025 12:17:30", priority: "P120 - Low", description: "INTCO2025PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1339535", created: "13-10-2022 15:51:09", priority: "P120 - Low", description: "KSINT2022PT: SSL Medium Strength Cipher Suites Supported (SWEET32)", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2201114", created: "12-08-2025 10:41:06", priority: "P16 - Moderate", description: "GA4 Registration Success API numbers are dropped compared to Transactional data base", assignedTo: "", status: "In progress", caller: "Chaitanya Nooka"},
+            {id: "INC1339499", created: "13-10-2022 15:42:39", priority: "P120 - Low", description: "[Security Incident] KSINT2022PT: Out-of-date Apache Tomcat – Multiple Vulnerabilities", assignedTo: "", status: "In progress", caller: "Vulnerability Integration"},
+            {id: "INC1888669", created: "12-07-2024 15:14:18", priority: "P120 - Low", description: "INTIL2024PT: Stored/Reflected Cross-Site Scripting (XSS)", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2223190", created: "10-09-2025 17:46:35", priority: "P16 - Moderate", description: "sr_Lohan6394 - no email delivery", assignedTo: "", status: "New", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC1711526", created: "20-12-2023 18:17:35", priority: "P120 - Low", description: "[Security Incident] INTMI2023PT: Java JMX Agent Insecure Configuration", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2186760", created: "24-07-2025 02:19:13", priority: "P16 - Moderate", description: "BackOffice loading issue", assignedTo: "", status: "Awaiting", caller: "Punit J Ravani"},
+            {id: "INC2025659", created: "18-12-2024 12:05:09", priority: "P120 - Low", description: "INTKY2024PT: Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2227868", created: "17-09-2025 13:00:03", priority: "P16 - Moderate", description: "Face Match Alerts", assignedTo: "", status: "New", caller: "Arpan Vasudev"},
+            {id: "INC2182143", created: "17-07-2025 14:45:42", priority: "P120 - Low", description: "INTWV2025PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2132421", created: "07-05-2025 07:25:08", priority: "P120 - Low", description: "INTOH2025PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "In progress", caller: "Vulnerability Integration"},
+            {id: "INC2222237", created: "09-09-2025 15:46:03", priority: "P16 - Moderate", description: "Observed overall drop in BWINDE", assignedTo: "", status: "New", caller: "GCC Email"},
+            {id: "INC2216914", created: "02-09-2025 13:54:24", priority: "P120 - Low", description: "INTIN2025PT: Out-of-date Tomcat with Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1892558", created: "17-07-2024 12:30:24", priority: "P120 - Low", description: "INTCO2024PT: Apache Tomcat Default Files", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1580656", created: "17-07-2023 14:54:33", priority: "P120 - Low", description: "INTVA2023PT: Software Components Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2206074", created: "18-08-2025 20:18:05", priority: "P16 - Moderate", description: "BWIN - Online gambling and betting by a self-excluded player on EE (CODJOGADOR 9249428)", assignedTo: "", status: "New", caller: "Francisco Courela"},
+            {id: "INC2207571", created: "20-08-2025 16:56:08", priority: "P120 - Low", description: "INTIL2025PT: (Internal) Web Application Potentially Vulnerable to Clickjacking", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1892510", created: "17-07-2024 12:06:49", priority: "P120 - Low", description: "INTCO2024PT: Out-of-date Tomcat with Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2228128", created: "17-09-2025 16:57:56", priority: "P16 - Moderate", description: "BV overriding certain account status at point of transaction", assignedTo: "", status: "In progress", caller: "Mark Jones"},
+            {id: "INC2230968", created: "22-09-2025 05:35:15", priority: "P16 - Moderate", description: "SRIJ exclusion not activated", assignedTo: "", status: "New", caller: "Krishna Chaitanya Chadalawada"},
+            {id: "INC2081427", created: "26-02-2025 15:39:18", priority: "P120 - Low", description: "INTMA2024PT: Apache Tomcat Default Files", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2232608", created: "23-09-2025 16:54:01", priority: "P16 - Moderate", description: "Coral - Product Closure date discrepancy", assignedTo: "", status: "New", caller: "Robyn Tamara Yvonne Cowans"},
+            {id: "INC2209780", created: "23-08-2025 12:08:38", priority: "P16 - Moderate", description: "A mismatch was identified between the details shown in our system/PXP and those reflected in the Payper portal for a cashout request.", assignedTo: "", status: "In progress", caller: "Dheeraj Singh"},
+            {id: "INC2096561", created: "18-03-2025 06:18:53", priority: "P120 - Low", description: "INTMD2023PT: Out-of-date Apache Tomcat - Reference Ticket INC1712627", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2224833", created: "13-09-2025 07:19:19", priority: "P16 - Moderate", description: "Single Player Issue: Player si_siBrend7036033 can't open casino product", assignedTo: "", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2207649", created: "20-08-2025 18:39:34", priority: "P16 - Moderate", description: "Customer unable to play due to IP mismatch on On.PartyCasino.Ca", assignedTo: "", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2225480", created: "14-09-2025 09:46:37", priority: "P16 - Moderate", description: "[FAILURE] Brazil SAFE Validation Failed for SR on 2025-09-13", assignedTo: "", status: "In progress", caller: "GCC US"},
+            {id: "INC1711975", created: "21-12-2023 11:39:28", priority: "P120 - Low", description: "INTMA2023PT: Weak SSL/TLS Configuration - External", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1711519", created: "20-12-2023 18:01:53", priority: "P120 - Low", description: "[Security Incident] INTOH2023PT: Java JMX Agent Insecure Configuration", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2215659", created: "31-08-2025 22:27:46", priority: "P16 - Moderate", description: "User sr_Antonioadrian99 has issues verifying his account", assignedTo: "", status: "New", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC1995244", created: "13-11-2024 13:06:01", priority: "P120 - Low", description: "INTWY2024PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1711537", created: "20-12-2023 18:22:24", priority: "P120 - Low", description: "[Security Incident] INTMD2022PT: Java JMX Agent Insecure Configuration", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2216763", created: "02-09-2025 11:16:40", priority: "P120 - Low", description: "INTDC2025PT: (Internal) Web Application Potentially Vulnerable to Clickjacking", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2098715", created: "20-03-2025 15:23:51", priority: "P120 - Low", description: "INTLA2025PT: Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2157197", created: "10-06-2025 16:38:29", priority: "P16 - Moderate", description: "User bo_bophEn867386 unable to access their account", assignedTo: "", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2230999", created: "22-09-2025 08:31:14", priority: "P120 - Low", description: "Non Player Impacting: Data error", assignedTo: "", status: "Awaiting", caller: "Manish Varma"},
+            {id: "INC1660061", created: "19-10-2023 10:08:49", priority: "P120 - Low", description: "INTON2023PT: Apache Tomcat Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1888655", created: "12-07-2024 15:09:30", priority: "P120 - Low", description: "INTIL2024PT: Software Components Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2195801", created: "05-08-2025 11:53:11", priority: "P120 - Low", description: "Gala Bingo accounts have been closed", assignedTo: "", status: "Awaiting", caller: "Craig Fisher"},
+            {id: "INC1855348", created: "04-06-2024 16:58:05", priority: "P120 - Low", description: "INTMA2024PT: Out-of-date Tomcat with Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1860289", created: "10-06-2024 11:16:54", priority: "P120 - Low", description: "INTMA2024PT: Out-of-date Tomcat with Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1401877", created: "23-12-2022 15:39:08", priority: "P120 - Low", description: "INTMD2022PT: Out-of-date Apache Tomcat – Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2218767", created: "04-09-2025 14:55:24", priority: "P120 - Low", description: "INTNJ2025PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2217144", created: "02-09-2025 16:23:47", priority: "P120 - Low", description: "INTPR2025PT: Out-of-date Tomcat with Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1878055", created: "01-07-2024 09:14:03", priority: "P120 - Low", description: "INTDC2024PT: Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2216775", created: "02-09-2025 11:25:54", priority: "P16 - Moderate", description: "potential user gumedebonakelephindy@gmail.com unable to register at sportingbet.co.za", assignedTo: "", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2206518", created: "19-08-2025 12:41:25", priority: "P16 - Moderate", description: "BetMGM MI Users Unable to Create an Account", assignedTo: "", status: "In progress", caller: "CS 2nd Line – US"},
+            {id: "INC2189813", created: "28-07-2025 14:33:41", priority: "P16 - Moderate", description: "last few days, you have received more and more feedback from LUGAS that there are invalid events", assignedTo: "", status: "New", caller: "Manish Varma"},
+            {id: "INC2229890", created: "20-09-2025 01:29:19", priority: "P120 - Low", description: "Accounts was placed on RG closed due to denied reactivation request. However, account category does not update the end date of the RG closed.", assignedTo: "", status: "New", caller: "Homer Venancio"},
+            {id: "INC1711406", created: "20-12-2023 16:52:40", priority: "P120 - Low", description: "{Security Incident} INTAZ2022PT: Java JMX Agent Insecure Configuration", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2207541", created: "20-08-2025 16:40:10", priority: "P120 - Low", description: "INTIL2025PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2225834", created: "14-09-2025 18:17:08", priority: "P16 - Moderate", description: "sportingbet.co.za users unable to verify their passport numbers", assignedTo: "", status: "New", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2209394", created: "22-08-2025 17:48:46", priority: "P120 - Low", description: "Error to resolve rmc_docupload_bra_facematch alert", assignedTo: "", status: "In progress", caller: "Karina Acosta"},
+            {id: "INC2157549", created: "11-06-2025 10:08:07", priority: "P120 - Low", description: "INTMA2025PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2229741", created: "19-09-2025 17:38:50", priority: "P16 - Moderate", description: "BetMGM User Unable to Remove Service Closure", assignedTo: "", status: "Awaiting", caller: "Maria Vazquezdiaz"},
+            {id: "INC1376261", created: "23-11-2022 11:58:48", priority: "P120 - Low", description: "[Security Incident] INTWY2022PT: Out-of-date Apache Tomcat – Multiple Vulnerabilities", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1711457", created: "20-12-2023 17:00:18", priority: "P120 - Low", description: "[Security Incident] INTLA2023PT: Java JMX Agent Insecure Configuration", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1580620", created: "17-07-2023 14:19:06", priority: "P120 - Low", description: "INTVA2023PT: Weak SSL/TLS Configuration - External", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2151781", created: "02-06-2025 22:19:44", priority: "P16 - Moderate", description: "When attempting to access documents for an Arizona account (az_) at the https://backofficereal-us.partygaming.com/ site, I am getting an error stating 'You are'", assignedTo: "", status: "New", caller: "Kyle Anderson"},
+            {id: "INC2025671", created: "18-12-2024 12:08:34", priority: "P120 - Low", description: "INTKY2024PT: Web Application Potentially Vulnerable to Clickjacking", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2224647", created: "12-09-2025 17:10:25", priority: "P16 - Moderate", description: "SINGLE PLAYER ISSUE: od_odvLKB002349 can not deposit as he is not able to set up his CFR limit", assignedTo: "", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC1660065", created: "19-10-2023 10:09:56", priority: "P120 - Low", description: "INTON2023PT: Common Client Software Outdated", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1712668", created: "22-12-2023 10:33:08", priority: "P120 - Low", description: "INTMD2023PT: Weak TLS Configuration - External", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2224550", created: "12-09-2025 15:24:10", priority: "P16 - Moderate", description: "vb_vbhJuF932647/br_brOD0w439581 Greek player managed to play with real-money bonus while having own account on CoolOff", assignedTo: "", status: "New", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2228363", created: "18-09-2025 08:12:29", priority: "P16 - Moderate", description: "For Spain, CORE team missed 6 players profile creation event on 18th of Sep", assignedTo: "", status: "New", caller: "Suneeth Behera"},
+            {id: "INC1660128", created: "19-10-2023 11:01:27", priority: "P120 - Low", description: "INTON2023PT: Common Client Software Outdated", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2207569", created: "20-08-2025 16:55:05", priority: "P120 - Low", description: "INTIL2025PT: (Internal) Web Application Potentially Vulnerable to Clickjacking", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2182152", created: "17-07-2025 14:56:05", priority: "P120 - Low", description: "INTWV2025PT: (Internal) Web Application Potentially Vulnerable to Clickjacking", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2231528", created: "22-09-2025 15:37:32", priority: "P16 - Moderate", description: "Wrong IP detection - si_gordgrant", assignedTo: "", status: "New", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2157610", created: "11-06-2025 10:42:58", priority: "P120 - Low", description: "INTMA2025PT: (Internal) Web Application Potentially Vulnerable to Clickjacking", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1995156", created: "13-11-2024 12:04:53", priority: "P120 - Low", description: "INTAZ2024PT: (Internal) Apache Tomcat - Out of Date and Vulnerable", assignedTo: "", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2216456", created: "01-09-2025 19:40:40", priority: "P16 - Moderate", description: "NNA flag not functioning - 'bz_bzfYGL650151'", assignedTo: "", status: "New", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2208695", created: "21-08-2025 21:08:32", priority: "P16 - Moderate", description: "JARVIS EZCash Category Logs Not Visible for FEClosed in PA / Restricted in NJ", assignedTo: "Aakash Jindal", status: "In progress", caller: "Desimarie Caballero"},
+            {id: "INC2226006", created: "15-09-2025 10:14:42", priority: "P16 - Moderate", description: "Single BetMGM NV User Is Getting The 'cannot access from your country' Login Error", assignedTo: "Aakash Jindal", status: "In progress", caller: "Kayla Simmons"},
+            {id: "INC2220921", created: "07-09-2025 21:22:17", priority: "P16 - Moderate", description: "False Positives With GSR 'rdm_gsr_co_after_dep'", assignedTo: "Aakash Jindal", status: "In progress", caller: "Maulick Dani"},
+            {id: "INC2182462", created: "17-07-2025 21:19:31", priority: "P16 - Moderate", description: "Single BetMGM AZ Account Did Not Auto Suspend For Suspended - Regulation 99F.19", assignedTo: "Aakash Jindal", status: "In progress", caller: "Sumbal Shakaib"},
+            {id: "INC2207760", created: "20-08-2025 21:19:45", priority: "P16 - Moderate", description: "Single BetMGM MI User On Cool-Off Past End Date", assignedTo: "Aakash Jindal", status: "In progress", caller: "CS 2nd Line – US"},
+            {id: "INC2222340", created: "09-09-2025 17:09:41", priority: "P16 - Moderate", description: "BetMGM IL/PA users Unable To Re-enter SSN After Being Reset By Risk", assignedTo: "Aakash Jindal", status: "In progress", caller: "Sean Okeefe"},
+            {id: "INC2167833", created: "26-06-2025 17:00:05", priority: "P120 - Low", description: "Single Player Impacting: BetMGM NJ User Unable to Withdraw Due to Account Hold Error", assignedTo: "Aakash Jindal", status: "In progress", caller: "CS 2nd Line – US"},
+            {id: "INC2215068", created: "30-08-2025 19:21:38", priority: "P16 - Moderate", description: "Single Borgata NJ User Unable to Login After Being Manually Converted From Dormant Status", assignedTo: "Aakash Jindal", status: "In progress", caller: "CS 2nd Line – US"},
+            {id: "INC2211508", created: "26-08-2025 01:14:48", priority: "P16 - Moderate", description: "Single BetMGM PR User CustomerBlockedInactive - Bet Rejections", assignedTo: "Aakash Jindal", status: "In progress", caller: "Daniel Forbes"},
+            {id: "INC2212278", created: "27-08-2025 04:43:04", priority: "P16 - Moderate", description: "Unable To Resolve rmc_docupload Alert On Single BetMGM KY Account", assignedTo: "Aakash Jindal", status: "In progress", caller: "Marinel Grace Danez"},
+            {id: "INC2216072", created: "01-09-2025 13:23:38", priority: "P16 - Moderate", description: "Single Player Impacting: BetMGM NJ User Unable to Withdraw Due to Account Hold Error", assignedTo: "Aakash Jindal", status: "In progress", caller: "CS 2nd Line – US"},
+            {id: "INC2212881", created: "27-08-2025 20:48:19", priority: "P16 - Moderate", description: "Single Borgata NJ User Unable To Login To Upload Documents For Their Dormant Account", assignedTo: "Aakash Jindal", status: "In progress", caller: "CS 2nd Line – US"},
+            {id: "INC2132717", created: "07-05-2025 12:06:26", priority: "P16 - Moderate", description: "Closed Inactive Category Is Considered As Dormant Player for Borgata NJ User", assignedTo: "Aakash Jindal", status: "In progress", caller: "Sreeram Chander"},
+            {id: "INC1593945", created: "02-08-2023 16:40:29", priority: "P16 - Moderate", description: "SOF-doc_upload (customer impacting)", assignedTo: "Aakash Jindal", status: "Awaiting", caller: "Daniel Lomax"},
+            {id: "INC2229888", created: "20-09-2025 00:56:12", priority: "P16 - Moderate", description: "Single BetMGM OH User Unable To Place Bet", assignedTo: "Aakash Jindal", status: "In progress", caller: "Krishna Kanth Sharma"},
+            {id: "INC2222218", created: "09-09-2025 15:18:39", priority: "P16 - Moderate", description: "Single BetMGM CO/NV User SSN issue", assignedTo: "Aakash Jindal", status: "In progress", caller: "Kayla Simmons"},
+            {id: "INC2229893", created: "20-09-2025 02:17:20", priority: "P16 - Moderate", description: "BetMGM ON Users Unable To Play Due To Regional Restriction Error", assignedTo: "Aakash Jindal", status: "In progress", caller: "Krishna Kanth Sharma"},
+            {id: "INC2220965", created: "08-09-2025 08:11:11", priority: "P16 - Moderate", description: "Observed PPOS Errors on GelocationService", assignedTo: "Aakash Jindal", status: "In progress", caller: "GCC US"},
+            {id: "INC2206794", created: "19-08-2025 16:28:44", priority: "P08 - High", description: "KYC Fail Retry Not Working for Multiple Labels", assignedTo: "Abel Pratley", status: "In progress", caller: "Scott Beattie3"},
+            {id: "INC2232582", created: "23-09-2025 16:02:51", priority: "P08 - High", description: "RE-KYC process completion issue", assignedTo: "Lakshman Reddy Chinnam", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2114077", created: "10-04-2025 09:55:27", priority: "P16 - Moderate", description: "Bwin.be player bb_bbNeal5634972 requestedo verify account when already KYC verified", assignedTo: "Akash Chouhan", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC1706983", created: "14-12-2023 19:16:05", priority: "P120 - Low", description: "[Security Incident] [Vuln Mgmt - Tio]: Apache Log4j < 2.15.0 Remote Code Execution (Nix)", assignedTo: "Akash Chouhan", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2116905", created: "14-04-2025 13:10:12", priority: "P16 - Moderate", description: "User block on Geo Comply did not reflect on our end ow_owXdrH049721", assignedTo: "Akash Chouhan", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2216206", created: "01-09-2025 14:57:00", priority: "P16 - Moderate", description: "Issue with ID & Age Verification Updates from Jarvis", assignedTo: "Akash Chouhan", status: "In progress", caller: "Putta Manvitha"},
+            {id: "INC2205540", created: "18-08-2025 10:36:09", priority: "P16 - Moderate", description: "Sportingbet.bet.br sr_Rener4576 informed that documents are invalid after login", assignedTo: "Akash Chouhan", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2195992", created: "05-08-2025 14:37:16", priority: "P16 - Moderate", description: "Alert error on preports - bt_AJRPRS", assignedTo: "Ananth Karnambalaiahgari", status: "Awaiting", caller: "Thales Santos"},
+            {id: "INC2079405", created: "24-02-2025 15:04:41", priority: "P120 - Low", description: "We've been receiving Multiple Document Alerts (refer to INC1681052)", assignedTo: "Ananth Karnambalaiahgari", status: "Awaiting", caller: "Nikolay Ivanov Ivanov"},
+            {id: "INC2165232", created: "23-06-2025 09:51:41", priority: "P16 - Moderate", description: "SRIJ exclusion not activated", assignedTo: "Chittaranjan Bhuyan", status: "Awaiting", caller: "Stefan Angelov"},
+            {id: "INC1653951", created: "11-10-2023 16:56:27", priority: "P16 - Moderate", description: "IP discrepancy", assignedTo: "Chittaranjan Bhuyan", status: "Awaiting", caller: "Natalie Borastero"},
+            {id: "INC2186685", created: "23-07-2025 19:36:24", priority: "P120 - Low", description: "Stuck Alerts", assignedTo: "Chittaranjan Bhuyan", status: "In progress", caller: "Angela Villabon"},
+            {id: "INC2223924", created: "11-09-2025 18:25:05", priority: "P16 - Moderate", description: "Incorrect display of KYC verification date - ES accounts", assignedTo: "Goutham Bheesetti", status: "In progress", caller: "Russell Medley"},
+            {id: "INC2132244", created: "06-05-2025 17:56:38", priority: "P16 - Moderate", description: "Single Player Impacting - bwin.gr user is unable to set Loss limits", assignedTo: "Goutham Bheesetti", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2222829", created: "10-09-2025 12:36:43", priority: "P16 - Moderate", description: "KYC Verification : Bwin.es players are unable to play with pending KYC", assignedTo: "Goutham Bheesetti", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2201625", created: "12-08-2025 13:32:44", priority: "P16 - Moderate", description: "issued the cx with a new coral rewards card", assignedTo: "Goutham Bheesetti", status: "In progress", caller: "Nicola Lubniewski"},
+            {id: "INC1692262", created: "28-11-2023 11:00:32", priority: "P16 - Moderate", description: "Distorted Documents uploaded from Affiliate accounts", assignedTo: "Goutham Bheesetti", status: "In progress", caller: "Aleksandar Spasov"},
+            {id: "INC2130710", created: "04-05-2025 19:26:56", priority: "P16 - Moderate", description: "User br_batiraki13 not able to set RG limits", assignedTo: "Goutham Bheesetti", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2185894", created: "23-07-2025 00:20:19", priority: "P16 - Moderate", description: "IP mapping issue - br_brLeoni1286704", assignedTo: "Goutham Bheesetti", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2197630", created: "07-08-2025 13:29:01", priority: "P16 - Moderate", description: "CopyKYC checks not run for multi-channel accounts", assignedTo: "JayaKrishna Jonnalagadda", status: "Awaiting", caller: "Julian McDonald"},
+            {id: "INC2197969", created: "07-08-2025 20:09:07", priority: "P120 - Low", description: "Daily Alert-Failed EODs(.COM PROD) SCHEMA_NAME:ppokerops", assignedTo: "Lakshman Reddy Chinnam", status: "In progress", caller: "GCC Email"},
+            {id: "INC2202936", created: "13-08-2025 23:00:26", priority: "P16 - Moderate", description: "User pe_peZHKs795205 limit removal", assignedTo: "Lakshman Reddy Chinnam", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2223173", created: "10-09-2025 17:18:53", priority: "P16 - Moderate", description: "Back office Error in Spain", assignedTo: "Lakshman Reddy Chinnam", status: "In progress", caller: "Sirisha Kanduru"},
+            {id: "INC2195349", created: "04-08-2025 19:26:44", priority: "P16 - Moderate", description: "Span blacklist check pending glitch", assignedTo: "Lakshman Reddy Chinnam", status: "In progress", caller: "Naveen Avuti"},
+            {id: "INC2223961", created: "11-09-2025 19:17:07", priority: "P16 - Moderate", description: "Single player issue by_bygw6n351793 unable to verify via TINK", assignedTo: "Lakshman Reddy Chinnam", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2155410", created: "07-06-2025 18:02:53", priority: "P16 - Moderate", description: "Single Player Impacting - Account be_neymario_7 closed by the system without apparent reason", assignedTo: "Maheshwari Kotha", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2138039", created: "14-05-2025 15:51:32", priority: "P16 - Moderate", description: "Product Blocks - Being Overridden", assignedTo: "Maheshwari Kotha", status: "In progress", caller: "James Robinson"},
+            {id: "INC2151597", created: "02-06-2025 16:49:45", priority: "P16 - Moderate", description: "Restricted alert referencing anonymized accounts", assignedTo: "Manikanta Beldhe", status: "Awaiting", caller: "GCC Email"},
+            {id: "INC2187790", created: "25-07-2025 11:24:36", priority: "P16 - Moderate", description: "Spanish labels // Regulatory required data not displayed in Jarvis", assignedTo: "Manikanta Beldhe", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2221524", created: "08-09-2025 17:36:49", priority: "P16 - Moderate", description: "NV CustomerBlockedInactiveError Rejection Spike on 9/7/25", assignedTo: "Manmeet Mayank", status: "In progress", caller: "Christian Monal"},
+            {id: "INC2232693", created: "23-09-2025 17:54:49", priority: "P16 - Moderate", description: "Single MI User Getting Dormant Error", assignedTo: "Manmeet Mayank", status: "In progress", caller: "Kayla Simmons"},
+            {id: "INC2224378", created: "12-09-2025 12:41:52", priority: "P16 - Moderate", description: "KYC Fail Screens - User Fails Address Only, Then Retries Attempt In KYC Fail Screen And It Fails SSN", assignedTo: "Manmeet Mayank", status: "Awaiting", caller: "Scott Beattie"},
+            {id: "INC2210079", created: "23-08-2025 19:05:05", priority: "P16 - Moderate", description: "SINGLE PLAYER ISSUE: vb_vbxCVz562431 unable to play due to loss limits error message", assignedTo: "Moneesh Sankalp Mandhadi Kishan Sri", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2204405", created: "15-08-2025 23:56:34", priority: "P16 - Moderate", description: "Unable to set Lugas limit - od_odTimo2495878", assignedTo: "Murumuri Bramhanandam", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2184472", created: "21-07-2025 11:04:45", priority: "P16 - Moderate", description: "500 internal server errors on [Kyx] initiateKyxWorkflow", assignedTo: "Nadimpalli Haritha", status: "Awaiting", caller: "Abhinava Venkata Krishna Murthy Gude"},
+            {id: "INC2198569", created: "08-08-2025 14:52:25", priority: "P16 - Moderate", description: "Incorrect start and complete Timestamps for Jumio Data", assignedTo: "Nadimpalli Haritha", status: "In progress", caller: "SaiDinesh Gurijala"},
+            {id: "INC2186026", created: "23-07-2025 09:53:12", priority: "P120 - Low", description: "Jarvis showing start and end date incorrectly", assignedTo: "Narendra Sonthineni", status: "In progress", caller: "Nikki Snodgrass"},
+            {id: "INC1844514", created: "23-05-2024 12:46:25", priority: "P120 - Low", description: "Missing documents in P reports (connection errors from Jumio to P reports)", assignedTo: "Naveen Kankanala", status: "Awaiting", caller: "Russell Medley"},
+            {id: "INC2137408", created: "13-05-2025 19:57:29", priority: "P16 - Moderate", description: "BetMGM NJ User Unable to Place Bets or Deposit/Withdraw Due to Account Hold", assignedTo: "Naveen Kankanala", status: "In progress", caller: "CS 2nd Line – US"},
+            {id: "INC2035206", created: "03-01-2025 08:47:17", priority: "P16 - Moderate", description: "sr_Rodolfo1842 prompted to verify their Face id even though it's already verified/Sportingbet.bet.br", assignedTo: "Naveen Kankanala", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2081772", created: "27-02-2025 00:28:21", priority: "P16 - Moderate", description: "User sr_Gilvan9835 cannot verify his account", assignedTo: "Naveen Kankanala", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2154962", created: "06-06-2025 17:35:17", priority: "P16 - Moderate", description: "BetMGM MI - Out of State Guests are Receiving Validation Error When Switching States", assignedTo: "Naveen Kankanala", status: "Awaiting", caller: "GCC US"},
+            {id: "INC2131877", created: "06-05-2025 11:59:21", priority: "P16 - Moderate", description: "SR Migrated Accounts", assignedTo: "Naveen Kankanala", status: "In progress", caller: "Arpan Vasudev"},
+            {id: "INC2040227", created: "08-01-2025 21:32:39", priority: "P16 - Moderate", description: "Sportingbet.bet.br Brazil user stuck on new KYC", assignedTo: "Naveen Kankanala", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2110238", created: "05-04-2025 11:49:55", priority: "P16 - Moderate", description: "Unable to request the WD : Facial recognition (sr_sbDiogo8011535)", assignedTo: "Naveen Kankanala", status: "In progress", caller: "Lakshmi Balijepalli"},
+            {id: "INC2139209", created: "15-05-2025 18:19:22", priority: "P120 - Low", description: "is_John16131in- SSN marked verified but mi_John16131in is SSN. Lexis Nexis is not able to verify the linked SSN on the illinois acct.", assignedTo: "Naveen Kankanala", status: "In progress", caller: "Sumbal Shakaib"},
+            {id: "INC2112152", created: "07-04-2025 20:45:27", priority: "P16 - Moderate", description: "Issues with Sefie Check during KYC Verfication", assignedTo: "Naveen Kankanala", status: "Awaiting", caller: "Yessica Erricaldi"},
+            {id: "INC2140053", created: "16-05-2025 22:30:52", priority: "P16 - Moderate", description: "Bets are Being Rejected Due to RG Loss Limit Despite Having the Limit Turned Off", assignedTo: "Naveen Kankanala", status: "In progress", caller: "Ryan Fletcher"},
+            {id: "INC2201746", created: "12-08-2025 15:13:25", priority: "P16 - Moderate", description: "Player br_aldessini is unable to login", assignedTo: "Posimsetti Navya Sree", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2200861", created: "11-08-2025 21:52:23", priority: "P16 - Moderate", description: "User dk_emsivba77 not able to login", assignedTo: "Rajesh Thadavena", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2124181", created: "24-04-2025 22:03:39", priority: "P16 - Moderate", description: "user oy_NIMHA unable to log in to their account", assignedTo: "Rajesh Thadavena", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2193416", created: "01-08-2025 23:24:16", priority: "P16 - Moderate", description: "User pe_pePovX383541 deposit limit bug", assignedTo: "Ramar Kasipandi", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2217065", created: "02-09-2025 15:35:56", priority: "P16 - Moderate", description: "AML_SRC_OF_FUNDS_LIMITS- need clarification of rules", assignedTo: "Ravi Teja Samudrala", status: "New", caller: "David Cheong"},
+            {id: "INC2199277", created: "09-08-2025 14:46:48", priority: "P16 - Moderate", description: "Account Name: sr_sbJose4675500", assignedTo: "Rohith Kumar Valapishetty", status: "In progress", caller: "Arpan Vasudev"},
+            {id: "INC2193268", created: "01-08-2025 17:11:41", priority: "P16 - Moderate", description: "query re Oddset user od_odSteff5475946 - contradictory Payment REKYC values", assignedTo: "Rohith Kumar Valapishetty", status: "In progress", caller: "Russell Medley"},
+            {id: "INC2177108", created: "10-07-2025 16:57:52", priority: "P16 - Moderate", description: "Unable to place bet after successful re kyc via Postident", assignedTo: "Rohith Kumar Valapishetty", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2175537", created: "08-07-2025 16:29:19", priority: "P16 - Moderate", description: "bwin.fr users able to apply cool off category after the acc is pemanentlyclosed category", assignedTo: "Sagnik Ghosh", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2203663", created: "14-08-2025 23:54:05", priority: "P16 - Moderate", description: "Unable to View Uploaded Documents on Single BetMGM ON Account", assignedTo: "Sarraf Prasad", status: "Awaiting", caller: "John Lopez"},
+            {id: "INC2186691", created: "23-07-2025 19:47:07", priority: "P16 - Moderate", description: "bt_taang18 - Permanent closure with SE indefinite applied instead of IP Verified", assignedTo: "Sarraf Prasad", status: "Awaiting", caller: "Radka Nedkova"},
+            {id: "INC2225658", created: "14-09-2025 14:00:04", priority: "P16 - Moderate", description: "bwin.pt | Customer cannot register | #28827396", assignedTo: "Sarraf Prasad", status: "In progress", caller: "Thales Santos"},
+            {id: "INC2212150", created: "26-08-2025 18:41:10", priority: "P16 - Moderate", description: "BetMGM Puerto Rico - EOY Statements", assignedTo: "Sarraf Prasad", status: "In progress", caller: "Fady Khalil"},
+            {id: "INC2202381", created: "13-08-2025 12:08:23", priority: "P16 - Moderate", description: "BWIN - Online gaming and betting by a self-excluded player in EE (CODJOGADOR 388674919)", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "Francisco Courela"},
+            {id: "INC2159695", created: "13-06-2025 23:52:19", priority: "P16 - Moderate", description: "Monthly RG Limits Log for the user mi_Christopher2119 did not auto verified", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – US"},
+            {id: "INC2142929", created: "20-05-2025 22:46:24", priority: "P16 - Moderate", description: "Single player issue - High-value player unable to create account", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2187026", created: "24-07-2025 11:32:12", priority: "P16 - Moderate", description: "Prod issue - UK SE error messages", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "Annapareddy Govardhana Reddy"},
+            {id: "INC2181236", created: "16-07-2025 16:09:03", priority: "P16 - Moderate", description: "Wheel of Fortune Patron Didn't Receive Automated Self-Exclusion Confirmation Email", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "Lucas Niglio"},
+            {id: "INC2177175", created: "10-07-2025 18:07:55", priority: "P16 - Moderate", description: "BWIN - Online gaming and betting by a self-excluded player in EE (CODPLAYER 8274019)", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "Francisco Courela"},
+            {id: "INC2150531", created: "31-05-2025 23:46:53", priority: "P16 - Moderate", description: "Single Player Issue: bo_box3cy780368 // Cannot remove Weekly Casino Stake Limits // Bwin.co", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2134784", created: "10-05-2025 08:00:24", priority: "P16 - Moderate", description: "Failures in BWINBE and DANSKESPIL Registrations", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "GCC Email"},
+            {id: "INC2152514", created: "03-06-2025 19:03:39", priority: "P16 - Moderate", description: "User sr_srvUz7744839 not able to place sport bets", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2226394", created: "15-09-2025 15:34:24", priority: "P16 - Moderate", description: "Italian players applying vertical exclusion on their accounts after account termination", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2190947", created: "29-07-2025 20:37:58", priority: "P16 - Moderate", description: "Drop in Logins,Deposits,Casino spins and Betslips on SBBRAZIL", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "GCC Email"},
+            {id: "INC2153272", created: "04-06-2025 17:56:09", priority: "P16 - Moderate", description: "User be_albrech76 claims he never made deposit limit change requests in November 2024", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2174610", created: "07-07-2025 14:42:35", priority: "P120 - Low", description: "Multiple Doc Upload alerts generated", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "Emil Markov"},
+            {id: "INC2217345", created: "02-09-2025 20:42:08", priority: "P16 - Moderate", description: "SINGLE PLAYER ISSUE: by_byhBx5542209 unable to set CFR limits", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2105267", created: "29-03-2025 19:22:42", priority: "P16 - Moderate", description: "User bg_bgB4sv898841 perma closed unable to create a new account", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2128610", created: "01-05-2025 14:56:44", priority: "P16 - Moderate", description: "LOGIN ISSUE: Brazilian players on partypoker.com unable to log in on desktop Poker client", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2221693", created: "09-09-2025 07:55:12", priority: "P16 - Moderate", description: "Player bo_Luis5179 is unable to play due to limits error", assignedTo: "Shankara Ram Mohan Jaganathan", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2174873", created: "07-07-2025 21:08:57", priority: "P16 - Moderate", description: "377068345 - user IP country block / Confirmation of IP country and Data release", assignedTo: "Sharathkumar Mittapally", status: "Awaiting", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2205940", created: "18-08-2025 16:34:35", priority: "P16 - Moderate", description: "es_suspicious_match incorrect triggers for alerts with RGClosed category", assignedTo: "Sheela Pranavi", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2204376", created: "15-08-2025 21:35:20", priority: "P16 - Moderate", description: "gd_Alessandro49U77 unable to login", assignedTo: "Shilpa Gayamnane", status: "In progress", caller: "CS 2nd Line – Tech Support"},
+            {id: "INC2147582", created: "28-05-2025 09:09:50", priority: "P16 - Moderate", description: "Germany monthly deposit limits issue in production", assignedTo: "Shilpa Gayamnane", status: "In progress", caller: "Praveen Veluru"},
+            {id: "INC2215121", created: "30-08-2025 22:34:25", priority: "P16 - Moderate", description: "PEG-ALERT::R0021::Issue with TransUnion Authentication.", assignedTo: "Shruthi Medchalam Sri", status: "Awaiting", caller: "GCC ROW"},
+            {id: "INC2174079", created: "06-07-2025 17:16:00", priority: "P16 - Moderate", description: "PEG Alerts - PEG ALERT::R5004::High CPU-100%::ie1p1xrcpv005.ie01.bpty::call PEG WEB::10", assignedTo: "Shruthi Medchalam Sri", status: "In progress", caller: "GCC ROW"},
+            {id: "INC2213014", created: "28-08-2025 09:05:15", priority: "P16 - Moderate", description: "PEG Alerts - PEG ALERT::R5004::High CPU-96%::ie1p1xrris013.ie01.bpty::call PEG WEB::10", assignedTo: "Shruthi Medchalam Sri", status: "In progress", caller: "GCC ROW"},
+            {id: "INC2163112", created: "19-06-2025 11:13:49", priority: "P16 - Moderate", description: "Document Upload link from Cashier - for UK 2+2 journey", assignedTo: "Shruthi Medchalam Sri", status: "In progress", caller: "Russell Medley"},
+            {id: "INC2198472", created: "08-08-2025 13:14:23", priority: "P16 - Moderate", description: "Discrepancies with Doc Upload date in EDP- Ladbrokes", assignedTo: "Srikant Rajagopal", status: "In progress", caller: "Srihari K"},
+            {id: "INC1376264", created: "23-11-2022 11:59:35", priority: "P120 - Low", description: "[Security Incident] INTWY2022PT: Software Components Out of Date and Vulnerable", assignedTo: "Srikant Rajagopal", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2179027", created: "14-07-2025 09:54:48", priority: "P16 - Moderate", description: "Inconsistent Full registration dates.", assignedTo: "Srikant Rajagopal", status: "In progress", caller: "Nuno Oliveira"},
+            {id: "INC2165005", created: "22-06-2025 16:37:22", priority: "P16 - Moderate", description: "Registration Date Discrepancies – Sportingbet Brazil", assignedTo: "Srikant Rajagopal", status: "In progress", caller: "Daniel Segev"},
+            {id: "INC2162199", created: "18-06-2025 08:26:59", priority: "P16 - Moderate", description: "France: Anomalies in SAFE reporting", assignedTo: "Sudhakar Thorati", status: "In progress", caller: "Suneeth Behera"},
+            {id: "INC1217369", created: "06-06-2022 12:00:59", priority: "P16 - Moderate", description: "[SECURITY INCIDENT] : ILINT2022PT: Out-of-date Apache Tomcat – Multiple Vulnerabilities", assignedTo: "Sudhakar Thorati", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC1476104", created: "17-03-2023 15:29:36", priority: "P120 - Low", description: "INTLA2023PT: SSL RC4 Cipher Suites Supported (Bar Mitzvah)", assignedTo: "Sudhakar Thorati", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2096919", created: "18-03-2025 13:20:22", priority: "P16 - Moderate", description: "BWIN - Depósito por jogador autoexcluído (ID 364702088)", assignedTo: "Sudhakar Thorati", status: "In progress", caller: "Francisco Courela"},
+            {id: "INC1652940", created: "10-10-2023 16:39:32", priority: "P120 - Low", description: "INTKS2023PT: Unauthenticated Access to Spring Batch Admin", assignedTo: "Sudhakar Thorati", status: "Awaiting", caller: "Vulnerability Integration"},
+            {id: "INC2221185", created: "08-09-2025 12:15:33", priority: "P16 - Moderate", description: "We are currently experiencing web service response delays from the following new nodes:fr1p1xrfri001.fr01.bpty fr1p1xrfri002.fr01.bpty", assignedTo: "Sudhakar Thorati", status: "In progress", caller: "Sudhakar Thorati"},
+            {id: "INC2146164", created: "26-05-2025 01:51:58", priority: "P16 - Moderate", description: "PEG Alerts - PEG ALERT:R5010:Files not generated:ie1p1xrris001:call PEG WEB:15", assignedTo: "Sudhakar Thorati", status: "In progress", caller: "GCC ROW"},
+            {id: "INC2151967", created: "03-06-2025 10:09:55", priority: "P16 - Moderate", description: "Colombia: France: Discrepancy between the financial balance and the gaming balance recorded in SAFE", assignedTo: "Sudhakar Thorati", status: "In progress", caller: "Suneeth Behera"},
+            {id: "INC2099252", created: "21-03-2025 11:18:22", priority: "P16 - Moderate", description: "Wallet - Germany SAFE issues", assignedTo: "Sudhakar Thorati", status: "In progress", caller: "Praveen Veluru"},
+            {id: "INC1481902", created: "24-03-2023 10:26:54", priority: "P16 - Moderate", description: "Missing Files (Italy) : missing HA sessions files", assignedTo: "Sudhakar Thorati", status: "In progress", caller: "Massimiliano Pasquale"},
+            {id: "INC2151853", created: "03-06-2025 08:21:28", priority: "P120 - Low", description: "Request to create an incident - P120", assignedTo: "Sudhakar Thorati", status: "In progress", caller: "Suneeth Behera"},
+            {id: "INC2180938", created: "16-07-2025 11:45:19", priority: "P16 - Moderate", description: "Overall Drop: Observed overall drop in all products on both P1 and P5 clusters.", assignedTo: "Sumit Saurav", status: "In progress", caller: "GCC Email"},
+            {id: "INC1977722", created: "24-10-2024 20:35:37", priority: "P16 - Moderate", description: "Mississippi Geolocation Error When Player is Outside of Beacon Range is Vague", assignedTo: "Sumit Saurav", status: "In progress", caller: "Roman Stashchyshyn"},
+            {id: "INC2196210", created: "05-08-2025 17:22:21", priority: "P16 - Moderate", description: "sportingbet.bet.br sr_sbCrist9143315 unable to log in - error message 'You need to be over 18'", assignedTo: "Ummagani Vinay Kumar", status: "In progress", caller: "CS 2nd Line – Tech Support"}
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 40;
+        let filteredIncidents = [...incidents];
+
+        function updateStats() {
+            document.getElementById('totalIncidents').textContent = incidents.length;
+            document.getElementById('highPriority').textContent = incidents.filter(i => i.priority.includes('P08')).length;
+            document.getElementById('inProgress').textContent = incidents.filter(i => i.status === 'In progress').length;
+            document.getElementById('newIncidents').textContent = incidents.filter(i => i.status === 'New').length;
+            document.getElementById('awaitingIncidents').textContent = incidents.filter(i => i.status === 'Awaiting').length;
+        }
+
+        function getPriorityClass(priority) {
+            if (priority.includes('P08')) return 'priority-high';
+            if (priority.includes('P16')) return 'priority-moderate';
+            return 'priority-low';
+        }
+
+        function getStatusClass(status) {
+            if (status === 'New') return 'status-new';
+            if (status === 'In progress') return 'status-progress';
+            return 'status-awaiting';
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageIncidents = filteredIncidents.slice(start, end);
+
+            tbody.innerHTML = pageIncidents.map(incident => `
+                <tr>
+                    <td><span class="incident-id">${incident.id}</span></td>
+                    <td><span class="created-date">${incident.created}</span></td>
+                    <td><span class="${getPriorityClass(incident.priority)}">${incident.priority}</span></td>
+                    <td>${incident.description}</td>
+                    <td>${incident.assignedTo || 'Unassigned'}</td>
+                    <td><span class="${getStatusClass(incident.status)}">${incident.status}</span></td>
+                    <td>${incident.caller}</td>
+                </tr>
+            `).join('');
+
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredIncidents.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            
+            let paginationHTML = '';
+            for (let i = 1; i <= totalPages; i++) {
+                paginationHTML += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            pagination.innerHTML = paginationHTML;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderTable();
+        }
+
+        function filterByStatus(status) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (status === 'all') {
+                filteredIncidents = [...incidents];
+            } else {
+                filteredIncidents = incidents.filter(i => i.status === status);
+            }
+            currentPage = 1;
+            renderTable();
+        }
+
+        function filterByPriority(priority) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            filteredIncidents = incidents.filter(i => i.priority === priority);
+            currentPage = 1;
+            renderTable();
+        }
+
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            filteredIncidents = incidents.filter(incident => 
+                incident.id.toLowerCase().includes(query) ||
+                incident.description.toLowerCase().includes(query) ||
+                incident.caller.toLowerCase().includes(query) ||
+                incident.assignedTo.toLowerCase().includes(query)
+            );
+            currentPage = 1;
+            renderTable();
+        });
+
+        // Initialize with sample data
+        incidents = getSampleData();
+        
+        // Functions are now directly accessible via onclick
+        
+        // Initialize
+        updateStats();
+        populateAssignedFilter();
+        renderTable();
+        
+        // Auto-refresh every 5 minutes if ServiceNow URL is set
+        setInterval(() => {
+            if (snowUrl) {
+                refreshData();
+            }
+        }, 300000);
+        
+        function populateAssignedFilter() {
+            const assignees = [...new Set(incidents.map(i => i.assignedTo).filter(a => a))].sort();
+            const select = document.getElementById('assignedFilter');
+            assignees.forEach(assignee => {
+                const option = document.createElement('option');
+                option.value = assignee;
+                option.textContent = assignee;
+                select.appendChild(option);
+            });
+        }
+        
+        function filterByAssigned() {
+            const assignee = document.getElementById('assignedFilter').value;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (assignee === 'all') {
+                filteredIncidents = [...incidents];
+            } else {
+                filteredIncidents = incidents.filter(i => i.assignedTo === assignee);
+            }
+            currentPage = 1;
+            renderTable();
+        }
+    </script>
+</body>
+</html>

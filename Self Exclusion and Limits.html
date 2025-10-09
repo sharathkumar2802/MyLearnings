@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Sharathkumar">
+    <title>Self-Exclusion Compliance</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        h1 { 
+            text-align: center; 
+            color: white; 
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            overflow-x: auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 0;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        th { 
+            background: linear-gradient(135deg, #2c3e50, #34495e); 
+            color: white; 
+            padding: 18px 12px; 
+            text-align: left; 
+            font-size: 13px; 
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        td { 
+            padding: 15px 12px; 
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 12px; 
+            vertical-align: top;
+            line-height: 1.4;
+            border-right: 1px solid #f0f0f0;
+        }
+        tr:nth-child(even) { background: linear-gradient(90deg, #f8f9fa, #ffffff); }
+        tr:hover { 
+            background: linear-gradient(90deg, #e3f2fd, #f0f8ff);
+            transform: scale(1.001);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        .state { 
+            font-weight: 700; 
+            color: #2c3e50;
+            font-size: 13px;
+        }
+        .yes { 
+            color: #388e3c; 
+            font-weight: 600;
+            background: #e8f5e8;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #388e3c;
+        }
+        .no { 
+            color: #d32f2f; 
+            font-weight: 600;
+            background: #ffebee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #d32f2f;
+        }
+        .upload-method {
+            background: #e3f2fd;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            border: 1px solid #bbdefb;
+        }
+        .filter-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .filter-container label {
+            color: white;
+            font-size: 18px;
+            margin-right: 15px;
+            font-weight: 500;
+        }
+        .filter-container select {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .hidden { display: none; }
+        .waiting-period {
+            background: #fff3e0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #f57c00;
+            color: #f57c00;
+            font-weight: 600;
+        }
+        #se-data { display: none; }
+        #rg-data { display: none; }
+    </style>
+</head>
+<body>
+    <h1>📋 Compliance Documentation</h1>
+    <div class="filter-container">
+        <label for="complianceFilter">Select Compliance Type:</label>
+        <select id="complianceFilter" onchange="filterCompliance()">
+            <option value="none">Select Type</option>
+            <option value="self-exclusion">Self-Exclusion</option>
+            <option value="rg-limits">RG Limits</option>
+        </select>
+    </div>
+    <div class="container">
+        <table>
+            <thead id="se-headers" class="hidden">
+                <tr>
+                    <th>State</th>
+                    <th>Platform Self-exclusion</th>
+                    <th>Regulatory Self-exclusion List Upload</th>
+                    <th>Data Upload Mode</th>
+                    <th>SASW State</th>
+                    <th>SE Reversals from BO Upload</th>
+                </tr>
+            </thead>
+            <thead id="rg-headers" class="hidden">
+                <tr>
+                    <th>State</th>
+                    <th>Deposit Limits</th>
+                    <th>Loss Limits</th>
+                    <th>Spending Limits</th>
+                    <th>Wagering Limits</th>
+                    <th>Session Limits</th>
+                    <th>Sports Stake Limits</th>
+                    <th>Casino Stake Limits</th>
+                    <th>Poker Stake Limits</th>
+                    <th>Reality Check</th>
+                    <th>Waiting Period (hrs)</th>
+                </tr>
+            </thead>
+            <tbody id="se-data">
+                <tr>
+                    <td class="state">New Jersey (NJ)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">SFTP - BI - Platform</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                </tr>
+                <tr>
+                    <td class="state">Pennsylvania (PA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">API</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Michigan (MI)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">West Virginia (WV)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Colorado (CO)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Indiana (IN)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Iowa (IA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Arizona (AZ)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">District of Columbia (DC)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">New York (NY)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Illinois (IL)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Louisiana (LA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Ohio (OH)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Kansas (KS)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Maryland (MD)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Mississippi (MS)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Massachusetts (MA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Kentucky (KY)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Tennessee (TN)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Virginia (VA)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Wyoming (WY)</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Puerto Rico (PR)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                    <td class="state">Nevada (NV)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="upload-method">Manual upload using BO report</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                </tr>
+            </tbody>
+            <tbody id="rg-data">
+                <tr>
+                    <td class="state">New Jersey (NJ)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Pennsylvania (PA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Michigan (MI)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">West Virginia (WV)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Colorado (CO)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Indiana (IN)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Iowa (IA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Arizona (AZ)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">District of Columbia (DC)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">New York (NY)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Illinois (IL)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Louisiana (LA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Ohio (OH)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Kansas (KS)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Maryland (MD)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Mississippi (MS)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Massachusetts (MA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Kentucky (KY)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Tennessee (TN)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Virginia (VA)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Wyoming (WY)</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">72</td>
+                </tr>
+                <tr>
+                    <td class="state">Puerto Rico (PR)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">24</td>
+                </tr>
+                <tr>
+                    <td class="state">Nevada (NV)</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="yes">Yes</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="no">No</td>
+                    <td class="waiting-period">24</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        function filterCompliance() {
+            const filter = document.getElementById('complianceFilter').value;
+            const seHeaders = document.getElementById('se-headers');
+            const rgHeaders = document.getElementById('rg-headers');
+            const seData = document.getElementById('se-data');
+            const rgData = document.getElementById('rg-data');
+            
+            // Hide all by default
+            seHeaders.style.display = 'none';
+            rgHeaders.style.display = 'none';
+            seData.style.display = 'none';
+            rgData.style.display = 'none';
+            
+            if (filter === 'self-exclusion') {
+                seHeaders.style.display = 'table-header-group';
+                seData.style.display = 'table-row-group';
+            } else if (filter === 'rg-limits') {
+                rgHeaders.style.display = 'table-header-group';
+                rgData.style.display = 'table-row-group';
+            }
+        }
+    </script>
+    <div style="text-align: center; color: white; margin-top: 30px; font-size: 14px;">Author: Sharathkumar</div>
+</body>
+</html>

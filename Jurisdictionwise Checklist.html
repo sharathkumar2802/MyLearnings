@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Sharathkumar">
+    <title>KYC Requirements by Jurisdiction</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        h1 { 
+            text-align: center; 
+            color: white; 
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+        .container { 
+            max-width: 1600px; 
+            margin: 0 auto; 
+            overflow-x: auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 0;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        th { 
+            background: linear-gradient(135deg, #2c3e50, #34495e); 
+            color: white; 
+            padding: 18px 12px; 
+            text-align: left; 
+            font-size: 13px; 
+            position: sticky; 
+            top: 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        td { 
+            padding: 15px 12px; 
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 12px; 
+            vertical-align: top;
+            line-height: 1.4;
+            border-right: 1px solid #f0f0f0;
+        }
+        tr:nth-child(even) { background: linear-gradient(90deg, #f8f9fa, #ffffff); }
+        tr:hover { 
+            background: linear-gradient(90deg, #e3f2fd, #f0f8ff);
+            transform: scale(1.001);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        .country { 
+            font-weight: 700; 
+            color: #2c3e50;
+            font-size: 13px;
+        }
+        .labels { 
+            background: linear-gradient(45deg, #e3f2fd, #f0f8ff);
+            font-family: 'Courier New', monospace;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            border: 1px solid #bbdefb;
+        }
+        .kyc-yes { 
+            color: #d32f2f; 
+            font-weight: 600;
+            background: #ffebee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #d32f2f;
+        }
+        .kyc-no { 
+            color: #388e3c; 
+            font-weight: 600;
+            background: #e8f5e8;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #388e3c;
+        }
+        .grace { 
+            color: #f57c00; 
+            font-weight: 600;
+            background: #fff3e0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid #f57c00;
+        }
+        .domain { 
+            font-family: 'Courier New', monospace; 
+            color: #1976d2;
+            background: #e3f2fd;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .jurisdiction {
+            font-weight: 700;
+            color: #673ab7;
+            font-size: 13px;
+            background: #f3e5f5;
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .filter-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .filter-container label {
+            color: white;
+            font-size: 18px;
+            margin-right: 15px;
+            font-weight: 500;
+        }
+        .filter-container select {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .hidden { display: none; }
+        tbody tr { display: none; }
+    </style>
+</head>
+<body>
+    <h1>📋 Compliance Documentation</h1>
+    <div class="filter-container">
+        <label for="jurisdictionFilter">Filter by Region:</label>
+        <select id="jurisdictionFilter" onchange="filterTable()">
+            <option value="none">Select Jurisdiction</option>
+            <option value="international">International</option>
+            <option value="us-states">US States</option>
+        </select>
+    </div>
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Jurisdiction</th>
+                    <th>State/Country</th>
+                    <th>Brands/Labels</th>
+                    <th>KYC Requirements</th>
+                    <th>Products</th>
+                    <th>KYC Vendors</th>
+                    <th>Document Verification</th>
+                    <th>CAMS Profile</th>
+                    <th>Domain</th>
+                    <th>Safe Reporting</th>
+                    <th>Age Check</th>
+                    <th>Authentication Method</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="jurisdiction">GBR</td>
+                    <td class="country">United Kingdom</td>
+                    <td class="labels">bz, pp, gb, sb, ld, cl, ga, fb, ch</td>
+                    <td class="kyc-yes">Minimum 1+1 verified</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID + DOB + Address</td>
+                    <td>CAMS, Jumio, Copy KYC</td>
+                    <td class="grace">1+1 - No grace days<br>2+2 - 28 grace days</td>
+                    <td class="domain">.com</td>
+                    <td>No</td>
+                    <td>18</td>
+                    <td>TU CHECK, GAME STOP, BGC</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">BEL</td>
+                    <td class="country">Belgium</td>
+                    <td class="labels">bb</td>
+                    <td class="kyc-yes">Verification with Egames mandatory</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID+DOB</td>
+                    <td>Regulator+Jumio</td>
+                    <td class="grace">Grace days for minor errors</td>
+                    <td class="domain">.be</td>
+                    <td>No</td>
+                    <td>18</td>
+                    <td>NRN CHECK, BGC CHECK, BEL AFFORG INFO CHECK</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">SWE</td>
+                    <td class="country">Sweden</td>
+                    <td class="labels">bs, ps, ns</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>12075 SEK (1/4th of PBA)</td>
+                    <td>ID + AGE</td>
+                    <td>Bank ID</td>
+                    <td class="grace">30 days grace period</td>
+                    <td class="domain">.se</td>
+                    <td>Half-yearly reporting</td>
+                    <td>18</td>
+                    <td>SWEDEN BLACK LIST CHECK</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">DNK</td>
+                    <td class="country">Denmark</td>
+                    <td class="labels">dk, bd</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>10,000 DKK</td>
+                    <td>NEM ID/METID + CPR</td>
+                    <td>Nem ID/METID</td>
+                    <td class="grace">No grace days</td>
+                    <td class="domain">.dk</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>DENMARK BLACK LIST CHECK</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">ESP</td>
+                    <td class="country">Spain</td>
+                    <td class="labels">be, pe</td>
+                    <td>Partial Verification with CNJ up to 150 EUR</td>
+                    <td>Partial Verification with CNJ up to 150 EUR</td>
+                    <td>ID + AGE + Doc verification</td>
+                    <td>Regulator + Jumio</td>
+                    <td class="grace">Grace days for doc verification</td>
+                    <td class="domain">.es</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>NA</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">DEU</td>
+                    <td class="country">Germany</td>
+                    <td class="labels">by, ly, sy, ry, pd, ty, sy, od</td>
+                    <td>Partial verification with Schufa up to 100 EUR</td>
+                    <td>Partial verification with Schufa up to 100 EUR</td>
+                    <td>Schufa for partial verification</td>
+                    <td>CAMS (Schufa), Sofort Ident, IdNow Video</td>
+                    <td class="grace">72 hours grace period if partially verified</td>
+                    <td class="domain">.de</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>OASIS, LUGAS</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">FRA</td>
+                    <td class="country">France</td>
+                    <td class="labels">bf, fr</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>800 EUR</td>
+                    <td>ID + DOB + Address or Address PIN</td>
+                    <td>Jumio</td>
+                    <td class="grace">30+30 grace period</td>
+                    <td class="domain">.fr</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>AML SIS CHECK, ANJ BLACK LIST CHECK</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">GRC</td>
+                    <td class="country">Greece</td>
+                    <td class="labels">br, sg, vb</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>800 EUR</td>
+                    <td>ID+DOB+Nationality+Address</td>
+                    <td>Manual doc upload</td>
+                    <td class="grace">30 days grace period</td>
+                    <td class="domain">.gr</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>NA</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">ITA</td>
+                    <td class="country">Italy</td>
+                    <td class="labels">bi, py, gd</td>
+                    <td class="kyc-yes">AAMS registration success</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID+Age+AAMS</td>
+                    <td>Manual doc upload</td>
+                    <td class="grace">30 days grace period</td>
+                    <td class="domain">.it</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>AAMS</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">ROU</td>
+                    <td class="country">Romania</td>
+                    <td class="labels">sb</td>
+                    <td class="kyc-no">No dependency on KYC</td>
+                    <td>200 EUR</td>
+                    <td>ID+DOB+Address+CNP</td>
+                    <td>Jumio</td>
+                    <td class="grace">30 days grace period</td>
+                    <td class="domain">.ro</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">NLD</td>
+                    <td class="country">Netherlands</td>
+                    <td class="labels">nb, np</td>
+                    <td class="kyc-yes">Verification is mandatory</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID+DOB+Payment instrument+Crucks+SIS</td>
+                    <td>Jumio + BlueM</td>
+                    <td class="grace">No grace days</td>
+                    <td class="domain">.nl</td>
+                    <td>Yes</td>
+                    <td>18</td>
+                    <td>CRUCKS, IBAN</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">XON</td>
+                    <td class="country">Ontario</td>
+                    <td class="labels">oy, on, ow, so</td>
+                    <td class="kyc-yes">Verification is mandatory</td>
+                    <td class="kyc-no">No KYC no deposits</td>
+                    <td>ID+DOB</td>
+                    <td>Jumio</td>
+                    <td class="grace">No grace days</td>
+                    <td class="domain">on.label.ca</td>
+                    <td>No</td>
+                    <td>19</td>
+                    <td>XON BLACK LIST CHECK</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">NJ</td>
+                    <td class="country">New Jersey</td>
+                    <td class="labels">BetMGM, Party, Borgata, Wheel of Fortune</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication</td>
+                    <td>Sports, Casino, Poker</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC and Authentication</td>
+                    <td class="grace">NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>LexisNexis Device+Phone, KBA(IDology)</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">PA</td>
+                    <td class="country">Pennsylvania</td>
+                    <td class="labels">BetMGM, Borgata</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication</td>
+                    <td>Sports, Casino, Poker</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC, Manual doc upload</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>LexisNexis Device+Phone, KBA(IDology)</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">MI</td>
+                    <td class="country">Michigan</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports, Casino, Poker</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">WV</td>
+                    <td class="country">West Virginia</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports, Casino</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">CO</td>
+                    <td class="country">Colorado</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">IN</td>
+                    <td class="country">Indiana</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">IA</td>
+                    <td class="country">Iowa</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">AZ</td>
+                    <td class="country">Arizona</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">DC</td>
+                    <td class="country">District of Columbia</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">NY</td>
+                    <td class="country">New York</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">IL</td>
+                    <td class="country">Illinois</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">LA</td>
+                    <td class="country">Louisiana</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(Aristotle)</td>
+                    <td>Manual Doc-upload</td>
+                    <td class="grace">LA CAMS Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">OH</td>
+                    <td class="country">Ohio</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(Aristotle), LexisNexis KYC</td>
+                    <td>Jumio-KYC</td>
+                    <td class="grace">LA CAMS Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">KS</td>
+                    <td class="country">Kansas</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">MD</td>
+                    <td class="country">Maryland</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">MS</td>
+                    <td class="country">Mississippi</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido - KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">MA</td>
+                    <td class="country">Massachusetts</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio-KYC, Manual doc - Authentication</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>LexisNexis Device+Phone, ID Document</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">KY</td>
+                    <td class="country">Kentucky</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(Aristotle), LexisNexis KYC</td>
+                    <td>Onfido-KYC, Manual doc - Authentication</td>
+                    <td class="grace">LA CAMS Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>LexisNexis Device+Phone, ID Document</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">TN</td>
+                    <td class="country">Tennessee</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido-KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">VA</td>
+                    <td class="country">Virginia</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Jumio-KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">WY</td>
+                    <td class="country">Wyoming</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Onfido-KYC</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>CAMS Verification</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">PR</td>
+                    <td class="country">Puerto Rico</td>
+                    <td class="labels">BetMGM</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication(On-premise)</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle), LexisNexis KYC</td>
+                    <td>Manual Doc-upload</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>Passive matching logic(FN+LN+DOB)</td>
+                </tr>
+                <tr>
+                    <td class="jurisdiction">NV</td>
+                    <td class="country">Nevada</td>
+                    <td class="labels">BetMGM (Not launched)</td>
+                    <td class="kyc-yes">ID+Age+SSN+Address+Authentication(On-premise)</td>
+                    <td>Sports</td>
+                    <td>KYC-CAMS(IDology+Aristotle)</td>
+                    <td>Manual Doc-upload</td>
+                    <td class="grace">Non-NJ Profile</td>
+                    <td class="domain">.com</td>
+                    <td>Yes</td>
+                    <td>21</td>
+                    <td>Property visit required for authentication</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        function filterTable() {
+            const filter = document.getElementById('jurisdictionFilter').value;
+            const rows = document.querySelectorAll('tbody tr');
+            
+            const internationalJurisdictions = ['GBR', 'BEL', 'SWE', 'DNK', 'ESP', 'DEU', 'FRA', 'GRC', 'ITA', 'ROU', 'NLD', 'XON'];
+            const usStates = ['NJ', 'PA', 'MI', 'WV', 'CO', 'IN', 'IA', 'AZ', 'DC', 'NY', 'IL', 'LA', 'OH', 'KS', 'MD', 'MS', 'MA', 'KY', 'TN', 'VA', 'WY', 'PR', 'NV'];
+            
+            rows.forEach(row => {
+                const jurisdiction = row.querySelector('.jurisdiction').textContent;
+                
+                if (filter === 'international' && internationalJurisdictions.includes(jurisdiction)) {
+                    row.style.display = 'table-row';
+                } else if (filter === 'us-states' && usStates.includes(jurisdiction)) {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    <div style="text-align: center; color: white; margin-top: 30px; font-size: 14px;">Author: Sharathkumar</div>
+</body>
+</html>

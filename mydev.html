@@ -6,33 +6,413 @@
     <title>NCERT Grade VI Study Materials</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #f0f8ff; padding: 20px; }
+        
+        body { 
+            font-family: 'Comic Sans MS', cursive, Arial, sans-serif; 
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #fad0c4);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: '⭐🌟✨🎈🎉🌈';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 2rem;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: -1;
+            animation: floatStars 15s linear infinite;
+        }
+        
+        @keyframes floatStars {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        
         .container { max-width: 1200px; margin: 0 auto; }
-        h1 { text-align: center; color: #2c3e50; margin-bottom: 30px; }
-        .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .subject-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        .subject-card h3 { color: #e74c3c; margin-bottom: 15px; }
-        .chapter { background: #ecf0f1; padding: 10px; margin: 5px 0; border-radius: 5px; cursor: pointer; }
-        .chapter:hover { background: #d5dbdb; }
-        .content { display: none; background: #fff; padding: 20px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #3498db; }
-        .content.show { display: block; }
-        .back-btn { background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-bottom: 15px; }
-        .key-points { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; }
-        .exercise { background: #e8f5e9; padding: 10px; border-radius: 5px; margin: 5px 0; }
+        
+        h1 { 
+            text-align: center; 
+            color: #ff6b6b; 
+            margin-bottom: 30px; 
+            font-size: 3rem;
+            text-shadow: 3px 3px 0px #fff, 6px 6px 0px #ff9ff3;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .subjects { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .subjects.filtered .subject-card {
+            display: none;
+        }
+        
+        .subjects.filtered .subject-card.match {
+            display: block;
+            animation: searchPulse 0.6s ease;
+        }
+        
+        @keyframes searchPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .subject-card { 
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px; 
+            padding: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: scale(1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+            100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        }
+        
+        .subject-card:hover { 
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: wiggle 0.5s ease-in-out;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: scale(1.05) rotate(2deg); }
+            25% { transform: scale(1.05) rotate(-1deg); }
+            75% { transform: scale(1.05) rotate(3deg); }
+        }
+        
+        .subject-card h3 { 
+            color: white; 
+            margin-bottom: 20px; 
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.5); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.8); }
+        }
+        
+        .chapter { 
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            padding: 15px; 
+            margin: 8px 0; 
+            border-radius: 15px; 
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            color: #2d3436;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter::before {
+            content: '🎯';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .chapter:hover {
+            background: linear-gradient(135deg, #fdcb6e, #e17055);
+            transform: translateX(10px) scale(1.02);
+            border-color: #ff7675;
+            box-shadow: 0 5px 15px rgba(255,118,117,0.4);
+        }
+        
+        .chapter:hover::before {
+            opacity: 1;
+        }
+        
+        .content { 
+            display: none; 
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            padding: 30px; 
+            margin: 15px 0; 
+            border-radius: 20px; 
+            border: 4px solid #ff7675;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .content.show { 
+            display: block; 
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .back-btn { 
+            background: linear-gradient(135deg, #ff7675, #fd79a8);
+            color: white; 
+            border: none; 
+            padding: 12px 24px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255,118,117,0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,118,117,0.6);
+        }
+        
+        .key-points { 
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 20px; 
+            border-radius: 15px; 
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(116,185,255,0.3);
+        }
+        
+        .exercise { 
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 20px; 
+            border-radius: 15px; 
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,184,148,0.3);
+        }
+        
+        .puzzle-container { 
+            display: grid; 
+            gap: 25px; 
+            margin-top: 25px; 
+        }
+        
+        .puzzle-item { 
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            padding: 25px; 
+            border-radius: 20px; 
+            border: 4px solid #fdcb6e;
+            box-shadow: 0 8px 25px rgba(253,203,110,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .puzzle-item::before {
+            content: '🧩';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+        
+        .puzzle-item h4 { 
+            color: #d63031; 
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .puzzle-item button { 
+            background: linear-gradient(135deg, #e84393, #fd79a8);
+            color: white; 
+            border: none; 
+            padding: 12px 24px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            margin-top: 15px; 
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(232,67,147,0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .puzzle-item button:hover { 
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(232,67,147,0.6);
+        }
+        
+        .answer { 
+            background: linear-gradient(135deg, #00b894, #55efc4);
+            color: white;
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-top: 15px; 
+            border-left: 6px solid #00cec9;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,184,148,0.3);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes sparkleFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-50px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes popUp {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            position: relative;
+        }
+        
+        #searchBox {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: 4px solid #ff6b6b;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            box-shadow: 0 8px 25px rgba(255,107,107,0.3);
+            outline: none;
+            font-family: 'Comic Sans MS', cursive;
+            transition: all 0.3s ease;
+        }
+        
+        #searchBox:focus {
+            transform: scale(1.02);
+            box-shadow: 0 12px 35px rgba(255,107,107,0.5);
+            border-color: #fd79a8;
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .search-result-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-result-item:hover {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            transform: translateX(5px);
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-highlight {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📚 NCERT Grade VI & VII Study Materials</h1>
+        <h1>🌟 Fun Learning Adventure! 🚀</h1>
+        <div style="text-align: center; margin-bottom: 30px;">
+            <p style="font-size: 1.5rem; color: #ff6b6b; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">Welcome to Your Magical Study World! ✨</p>
+        </div>
         
-        <div style="text-align: center; margin-bottom: 20px;">
-            <button onclick="showGrade(6)" class="btn" style="margin: 0 10px;">Grade VI</button>
-            <button onclick="showGrade(7)" class="btn" style="margin: 0 10px;">Grade VII</button>
+        <!-- Search Box -->
+        <div class="search-container">
+            <input type="text" id="searchBox" placeholder="🔍 Search for chapters, topics, or anything..." oninput="searchContent()">
+            <div id="searchResults" class="search-results"></div>
         </div>
         
         <div class="subjects" id="grade6-subjects">
-            <div class="subject-card">
-                <h3>📖 English (Honeysuckle)</h3>
+            <div class="subject-card" onclick="playSound()">
+                <h3>📖 English Adventures</h3>
                 <div class="chapter">Chapter 1: Who Did Patrick's Homework?</div>
                 <div class="chapter">Chapter 2: How the Dog Found Himself a New Master</div>
                 <div class="chapter">Chapter 3: Taro's Reward</div>
@@ -45,8 +425,8 @@
                 <div class="chapter">Chapter 10: The Banyan Tree</div>
             </div>
             
-            <div class="subject-card">
-                <h3>🔢 Mathematics</h3>
+            <div class="subject-card" onclick="playSound()">
+                <h3>🔢 Math Magic</h3>
                 <div class="chapter">Chapter 1: Knowing Our Numbers</div>
                 <div class="chapter">Chapter 2: Whole Numbers</div>
                 <div class="chapter">Chapter 3: Playing with Numbers</div>
@@ -59,8 +439,8 @@
                 <div class="chapter">Chapter 10: Mensuration</div>
             </div>
             
-            <div class="subject-card">
-                <h3>🔬 Science</h3>
+            <div class="subject-card" onclick="playSound()">
+                <h3>🔬 Science Wonders</h3>
                 <div class="chapter">Chapter 1: Food: Where Does it Come From?</div>
                 <div class="chapter">Chapter 2: Components of Food</div>
                 <div class="chapter">Chapter 3: Fibre to Fabric</div>
@@ -79,8 +459,8 @@
                 <div class="chapter">Chapter 16: Garbage In, Garbage Out</div>
             </div>
             
-            <div class="subject-card">
-                <h3>🏛️ Social Science</h3>
+            <div class="subject-card" onclick="playSound()">
+                <h3>🏛️ World Explorer</h3>
                 <h4>History (Our Pasts-I):</h4>
                 <div class="chapter">Chapter 1: What, Where, How and When?</div>
                 <div class="chapter">Chapter 2: From Hunting-Gathering to Growing Food</div>
@@ -99,8 +479,8 @@
                 <div class="chapter">Chapter 4: Key Elements of a Democratic Government</div>
             </div>
             
-            <div class="subject-card">
-                <h3>🎨 Art & Craft</h3>
+            <div class="subject-card" onclick="playSound()">
+                <h3>🎨 Creative Corner</h3>
                 <div class="chapter">Drawing and Painting</div>
                 <div class="chapter">Paper Craft</div>
                 <div class="chapter">Clay Modeling</div>
@@ -109,8 +489,8 @@
                 <div class="chapter">Origami</div>
             </div>
             
-            <div class="subject-card">
-                <h3>🎵 Music</h3>
+            <div class="subject-card" onclick="playSound()">
+                <h3>🎵 Musical Journey</h3>
                 <div class="chapter">Indian Classical Music</div>
                 <div class="chapter">Folk Songs</div>
                 <div class="chapter">Musical Instruments</div>
@@ -118,8 +498,8 @@
                 <div class="chapter">Voice Training</div>
             </div>
             
-            <div class="subject-card">
-                <h3>🧠 General Knowledge</h3>
+            <div class="subject-card" onclick="playSound()">
+                <h3>🧠 Smart Facts</h3>
                 <div class="chapter">Indian States and Capitals</div>
                 <div class="chapter">Famous Personalities</div>
                 <div class="chapter">National Symbols</div>
@@ -127,86 +507,19 @@
                 <div class="chapter">Festivals of India</div>
                 <div class="chapter">World Geography</div>
             </div>
+            
+            <div class="subject-card" onclick="playSound()">
+                <h3>🧩 Brain Games</h3>
+                <div class="chapter">Math Riddles</div>
+                <div class="chapter">Word Puzzles</div>
+                <div class="chapter">Logic Games</div>
+                <div class="chapter">Number Patterns</div>
+                <div class="chapter">Brain Teasers</div>
+                <div class="chapter">Picture Puzzles</div>
+            </div>
         </div>
         
-        <!-- Grade VII Content -->
-        <div class="subjects" id="grade7-subjects" style="display: none;">
-            <div class="subject-card">
-                <h3>📖 English (Honeycomb)</h3>
-                <div class="chapter">Chapter 1: Three Questions</div>
-                <div class="chapter">Chapter 2: A Gift of Chappals</div>
-                <div class="chapter">Chapter 3: Gopal and the Hilsa Fish</div>
-                <div class="chapter">Chapter 4: The Ashes That Made Trees Bloom</div>
-                <div class="chapter">Chapter 5: Quality</div>
-                <div class="chapter">Chapter 6: Expert Detectives</div>
-                <div class="chapter">Chapter 7: The Invention of Vita-Wonk</div>
-                <div class="chapter">Chapter 8: Fire: Friend and Foe</div>
-                <div class="chapter">Chapter 9: A Bicycle in Good Repair</div>
-                <div class="chapter">Chapter 10: The Story of Cricket</div>
-            </div>
-            
-            <div class="subject-card">
-                <h3>🔢 Mathematics</h3>
-                <div class="chapter">Chapter 1: Integers</div>
-                <div class="chapter">Chapter 2: Fractions and Decimals</div>
-                <div class="chapter">Chapter 3: Data Handling</div>
-                <div class="chapter">Chapter 4: Simple Equations</div>
-                <div class="chapter">Chapter 5: Lines and Angles</div>
-                <div class="chapter">Chapter 6: The Triangle and its Properties</div>
-                <div class="chapter">Chapter 7: Congruence of Triangles</div>
-                <div class="chapter">Chapter 8: Comparing Quantities</div>
-                <div class="chapter">Chapter 9: Rational Numbers</div>
-                <div class="chapter">Chapter 10: Practical Geometry</div>
-                <div class="chapter">Chapter 11: Perimeter and Area</div>
-                <div class="chapter">Chapter 12: Algebraic Expressions</div>
-                <div class="chapter">Chapter 13: Exponents and Powers</div>
-                <div class="chapter">Chapter 14: Symmetry</div>
-                <div class="chapter">Chapter 15: Visualising Solid Shapes</div>
-            </div>
-            
-            <div class="subject-card">
-                <h3>🔬 Science</h3>
-                <div class="chapter">Chapter 1: Nutrition in Plants</div>
-                <div class="chapter">Chapter 2: Nutrition in Animals</div>
-                <div class="chapter">Chapter 3: Fibre to Fabric</div>
-                <div class="chapter">Chapter 4: Heat</div>
-                <div class="chapter">Chapter 5: Acids, Bases and Salts</div>
-                <div class="chapter">Chapter 6: Physical and Chemical Changes</div>
-                <div class="chapter">Chapter 7: Weather, Climate and Adaptations</div>
-                <div class="chapter">Chapter 8: Winds, Storms and Cyclones</div>
-                <div class="chapter">Chapter 9: Soil</div>
-                <div class="chapter">Chapter 10: Respiration in Organisms</div>
-                <div class="chapter">Chapter 11: Transportation in Animals and Plants</div>
-                <div class="chapter">Chapter 12: Reproduction in Plants</div>
-                <div class="chapter">Chapter 13: Motion and Time</div>
-                <div class="chapter">Chapter 14: Electric Current and its Effects</div>
-                <div class="chapter">Chapter 15: Light</div>
-                <div class="chapter">Chapter 16: Water: A Precious Resource</div>
-                <div class="chapter">Chapter 17: Forests: Our Lifeline</div>
-                <div class="chapter">Chapter 18: Wastewater Story</div>
-            </div>
-            
-            <div class="subject-card">
-                <h3>🏛️ Social Science</h3>
-                <h4>History (Our Pasts-II):</h4>
-                <div class="chapter">Chapter 1: Tracing Changes Through a Thousand Years</div>
-                <div class="chapter">Chapter 2: New Kings and Kingdoms</div>
-                <div class="chapter">Chapter 3: The Delhi Sultans</div>
-                <div class="chapter">Chapter 4: The Mughal Empire</div>
-                <div class="chapter">Chapter 5: Rulers and Buildings</div>
-                <h4>Geography (Our Environment):</h4>
-                <div class="chapter">Chapter 1: Environment</div>
-                <div class="chapter">Chapter 2: Inside Our Earth</div>
-                <div class="chapter">Chapter 3: Our Changing Earth</div>
-                <div class="chapter">Chapter 4: Air</div>
-                <div class="chapter">Chapter 5: Water</div>
-                <h4>Civics (Social and Political Life-II):</h4>
-                <div class="chapter">Chapter 1: On Equality</div>
-                <div class="chapter">Chapter 2: Role of the Government in Health</div>
-                <div class="chapter">Chapter 3: How the State Government Works</div>
-                <div class="chapter">Chapter 4: Growing up as Boys and Girls</div>
-            </div>
-        </div>
+
     </div>
     
     <!-- Content Sections -->
@@ -290,7 +603,123 @@
                     <li>Timeline: BC (Before Christ) and AD (Anno Domini)</li>
                 </ul>
                 <h4>🏺 Key Terms:</h4>
-                <p><strong>Archaeology:</strong> Study of remains from the past</p>
+                <p><strong>Archaeology:</strong> Study of past through material remains</p>
+                <p><strong>Inscriptions:</strong> Writing on stone, metal or other hard surfaces</p>
+            </div>
+            <div class="exercise">
+                <h4>🤔 Think About:</h4>
+                <p>1. How do we know about people who lived long ago?</p>
+                <p>2. What sources help historians study the past?</p>
+                <p>3. Why is it important to learn about history?</p>
+            </div>
+        </div>
+        
+        <!-- Interactive Puzzles Section -->
+        <div id="puzzle-math" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>🧮 Math Riddles</h2>
+            <div class="puzzle-container">
+                <div class="puzzle-item">
+                    <h4>Puzzle 1: Number Magic</h4>
+                    <p>I am a number between 10 and 20. When you divide me by 3, you get remainder 1. When you divide me by 4, you get remainder 2. What number am I?</p>
+                    <button onclick="showAnswer('ans1')">Show Answer</button>
+                    <div id="ans1" class="answer" style="display:none;">Answer: 10! (10÷3 = 3 remainder 1, 10÷4 = 2 remainder 2)</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Puzzle 2: Age Problem</h4>
+                    <p>Sarah is 8 years old. Her mother is 3 times as old as Sarah. How old will her mother be when Sarah is 16?</p>
+                    <button onclick="showAnswer('ans2')">Show Answer</button>
+                    <div id="ans2" class="answer" style="display:none;">Answer: 32 years old! (Mother is currently 24, in 8 years she'll be 32)</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Puzzle 3: Pattern Fun</h4>
+                    <p>What comes next? 2, 4, 8, 16, ___</p>
+                    <button onclick="showAnswer('ans3')">Show Answer</button>
+                    <div id="ans3" class="answer" style="display:none;">Answer: 32! (Each number doubles: 2×2=4, 4×2=8, 8×2=16, 16×2=32)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="puzzle-word" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>📝 Word Puzzles</h2>
+            <div class="puzzle-container">
+                <div class="puzzle-item">
+                    <h4>Riddle 1: What Am I?</h4>
+                    <p>I have keys but no locks. I have space but no room. You can enter but not go inside. What am I?</p>
+                    <button onclick="showAnswer('word1')">Show Answer</button>
+                    <div id="word1" class="answer" style="display:none;">Answer: A Keyboard!</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Riddle 2: Letter Mystery</h4>
+                    <p>What letter comes next in this sequence? O, T, T, F, F, S, S, ___</p>
+                    <button onclick="showAnswer('word2')">Show Answer</button>
+                    <div id="word2" class="answer" style="display:none;">Answer: E! (One, Two, Three, Four, Five, Six, Seven, Eight)</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Riddle 3: Word Play</h4>
+                    <p>I am a 5-letter word. Remove my first letter and I'm a crime. Remove my first two letters and I'm an animal. What am I?</p>
+                    <button onclick="showAnswer('word3')">Show Answer</button>
+                    <div id="word3" class="answer" style="display:none;">Answer: GRAPE! (Remove G = RAPE, Remove GR = APE)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="puzzle-logic" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>🧠 Logic Games</h2>
+            <div class="puzzle-container">
+                <div class="puzzle-item">
+                    <h4>Logic 1: The Bridge Crossing</h4>
+                    <p>Four people need to cross a bridge at night. They have one flashlight. Only 2 can cross at a time. They take 1, 2, 5, and 10 minutes respectively. How can all cross in 17 minutes?</p>
+                    <button onclick="showAnswer('logic1')">Show Answer</button>
+                    <div id="logic1" class="answer" style="display:none;">Answer: 1&2 cross (2 min), 1 returns (1 min), 5&10 cross (10 min), 2 returns (2 min), 1&2 cross (2 min) = 17 minutes!</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Logic 2: The Coin Problem</h4>
+                    <p>You have 12 coins. 11 are real, 1 is fake (lighter). Using a balance scale only 3 times, how do you find the fake coin?</p>
+                    <button onclick="showAnswer('logic2')">Show Answer</button>
+                    <div id="logic2" class="answer" style="display:none;">Answer: Divide into groups of 4. Weigh two groups. If balanced, fake is in third group. If not, fake is in lighter group. Repeat process!</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Logic 3: The Light Switches</h4>
+                    <p>You're outside a room with 3 light switches. Inside are 3 bulbs. You can only enter once. How do you match each switch to its bulb?</p>
+                    <button onclick="showAnswer('logic3')">Show Answer</button>
+                    <div id="logic3" class="answer" style="display:none;">Answer: Turn on first switch for 5 minutes, then off. Turn on second switch. Enter room: Hot bulb = first switch, On bulb = second switch, Cool/off bulb = third switch!</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="puzzle-number" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>🔢 Number Patterns</h2>
+            <div class="puzzle-container">
+                <div class="puzzle-item">
+                    <h4>Pattern 1: Magic Square</h4>
+                    <p>Fill the 3×3 grid so each row, column, and diagonal adds to 15:<br>
+                    [2] [_] [_]<br>
+                    [_] [5] [_]<br>
+                    [_] [_] [8]</p>
+                    <button onclick="showAnswer('num1')">Show Answer</button>
+                    <div id="num1" class="answer" style="display:none;">Answer:<br>[2][7][6]<br>[9][5][1]<br>[4][3][8]</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Pattern 2: Fibonacci Fun</h4>
+                    <p>What are the next two numbers? 1, 1, 2, 3, 5, 8, ___, ___</p>
+                    <button onclick="showAnswer('num2')">Show Answer</button>
+                    <div id="num2" class="answer" style="display:none;">Answer: 13, 21! (Each number is sum of previous two: 5+8=13, 8+13=21)</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Pattern 3: Number Pyramid</h4>
+                    <p>Complete the pyramid where each number is sum of two below:<br>
+                    &nbsp;&nbsp;&nbsp;[___]<br>
+                    &nbsp;&nbsp;[7] [9]<br>
+                    [3] [4] [5]</p>
+                    <button onclick="showAnswer('num3')">Show Answer</button>
+                    <div id="num3" class="answer" style="display:none;">Answer: 16! (3+4=7, 4+5=9, 7+9=16)</div>
+                </div>
+            </div>
+        </div>f remains from the past</p>
                 <p><strong>Inscription:</strong> Writing on stone, metal, or other hard surfaces</p>
             </div>
             <div class="exercise">
@@ -508,6 +937,113 @@
                 <p>3. Who composed Vande Mataram?</p>
             </div>
         </div>
+        
+        <!-- Interactive Puzzles Section -->
+        <div id="puzzle-math" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>🧮 Math Riddles</h2>
+            <div class="puzzle-container">
+                <div class="puzzle-item">
+                    <h4>Puzzle 1: Number Magic</h4>
+                    <p>I am a number between 10 and 20. When you divide me by 3, you get remainder 1. When you divide me by 4, you get remainder 2. What number am I?</p>
+                    <button onclick="showAnswer('ans1')">Show Answer</button>
+                    <div id="ans1" class="answer" style="display:none;">Answer: 10! (10÷3 = 3 remainder 1, 10÷4 = 2 remainder 2)</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Puzzle 2: Age Problem</h4>
+                    <p>Sarah is 8 years old. Her mother is 3 times as old as Sarah. How old will her mother be when Sarah is 16?</p>
+                    <button onclick="showAnswer('ans2')">Show Answer</button>
+                    <div id="ans2" class="answer" style="display:none;">Answer: 32 years old! (Mother is currently 24, in 8 years she'll be 32)</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Puzzle 3: Pattern Fun</h4>
+                    <p>What comes next? 2, 4, 8, 16, ___</p>
+                    <button onclick="showAnswer('ans3')">Show Answer</button>
+                    <div id="ans3" class="answer" style="display:none;">Answer: 32! (Each number doubles: 2×2=4, 4×2=8, 8×2=16, 16×2=32)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="puzzle-word" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>📝 Word Puzzles</h2>
+            <div class="puzzle-container">
+                <div class="puzzle-item">
+                    <h4>Riddle 1: What Am I?</h4>
+                    <p>I have keys but no locks. I have space but no room. You can enter but not go inside. What am I?</p>
+                    <button onclick="showAnswer('word1')">Show Answer</button>
+                    <div id="word1" class="answer" style="display:none;">Answer: A Keyboard!</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Riddle 2: Letter Mystery</h4>
+                    <p>What letter comes next in this sequence? O, T, T, F, F, S, S, ___</p>
+                    <button onclick="showAnswer('word2')">Show Answer</button>
+                    <div id="word2" class="answer" style="display:none;">Answer: E! (One, Two, Three, Four, Five, Six, Seven, Eight)</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Riddle 3: Word Play</h4>
+                    <p>I am a 5-letter word. Remove my first letter and I'm a crime. Remove my first two letters and I'm an animal. What am I?</p>
+                    <button onclick="showAnswer('word3')">Show Answer</button>
+                    <div id="word3" class="answer" style="display:none;">Answer: GRAPE! (Remove G = RAPE, Remove GR = APE)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="puzzle-logic" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>🧠 Logic Games</h2>
+            <div class="puzzle-container">
+                <div class="puzzle-item">
+                    <h4>Logic 1: The Bridge Crossing</h4>
+                    <p>Four people need to cross a bridge at night. They have one flashlight. Only 2 can cross at a time. They take 1, 2, 5, and 10 minutes respectively. How can all cross in 17 minutes?</p>
+                    <button onclick="showAnswer('logic1')">Show Answer</button>
+                    <div id="logic1" class="answer" style="display:none;">Answer: 1&2 cross (2 min), 1 returns (1 min), 5&10 cross (10 min), 2 returns (2 min), 1&2 cross (2 min) = 17 minutes!</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Logic 2: The Coin Problem</h4>
+                    <p>You have 12 coins. 11 are real, 1 is fake (lighter). Using a balance scale only 3 times, how do you find the fake coin?</p>
+                    <button onclick="showAnswer('logic2')">Show Answer</button>
+                    <div id="logic2" class="answer" style="display:none;">Answer: Divide into groups of 4. Weigh two groups. If balanced, fake is in third group. If not, fake is in lighter group. Repeat process!</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Logic 3: The Light Switches</h4>
+                    <p>You're outside a room with 3 light switches. Inside are 3 bulbs. You can only enter once. How do you match each switch to its bulb?</p>
+                    <button onclick="showAnswer('logic3')">Show Answer</button>
+                    <div id="logic3" class="answer" style="display:none;">Answer: Turn on first switch for 5 minutes, then off. Turn on second switch. Enter room: Hot bulb = first switch, On bulb = second switch, Cool/off bulb = third switch!</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="puzzle-number" class="content">
+            <button class="back-btn" onclick="hideContent()">← Back</button>
+            <h2>🔢 Number Patterns</h2>
+            <div class="puzzle-container">
+                <div class="puzzle-item">
+                    <h4>Pattern 1: Magic Square</h4>
+                    <p>Fill the 3×3 grid so each row, column, and diagonal adds to 15:<br>
+                    [2] [_] [_]<br>
+                    [_] [5] [_]<br>
+                    [_] [_] [8]</p>
+                    <button onclick="showAnswer('num1')">Show Answer</button>
+                    <div id="num1" class="answer" style="display:none;">Answer:<br>[2][7][6]<br>[9][5][1]<br>[4][3][8]</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Pattern 2: Fibonacci Fun</h4>
+                    <p>What are the next two numbers? 1, 1, 2, 3, 5, 8, ___, ___</p>
+                    <button onclick="showAnswer('num2')">Show Answer</button>
+                    <div id="num2" class="answer" style="display:none;">Answer: 13, 21! (Each number is sum of previous two: 5+8=13, 8+13=21)</div>
+                </div>
+                <div class="puzzle-item">
+                    <h4>Pattern 3: Number Pyramid</h4>
+                    <p>Complete the pyramid where each number is sum of two below:<br>
+                    &nbsp;&nbsp;&nbsp;[___]<br>
+                    &nbsp;&nbsp;[7] [9]<br>
+                    [3] [4] [5]</p>
+                    <button onclick="showAnswer('num3')">Show Answer</button>
+                    <div id="num3" class="answer" style="display:none;">Answer: 16! (3+4=7, 4+5=9, 7+9=16)</div>
+                </div>
+            </div>
+        </div>
     </div>
     
     <script>
@@ -524,7 +1060,11 @@
             'Indian Classical Music': 'music-ch1',
             'Indian States and Capitals': 'gk-ch1',
             'Famous Personalities': 'gk-ch2',
-            'National Symbols': 'gk-ch3'
+            'National Symbols': 'gk-ch3',
+            'Math Riddles': 'puzzle-math',
+            'Word Puzzles': 'puzzle-word',
+            'Logic Games': 'puzzle-logic',
+            'Number Patterns': 'puzzle-number'
         };
         
         document.querySelectorAll('.chapter').forEach(chapter => {
@@ -538,30 +1078,187 @@
             });
         });
         
+        // Clear search when showing content
+        function clearSearch() {
+            document.getElementById('searchBox').value = '';
+            document.getElementById('searchResults').style.display = 'none';
+            document.querySelector('.subjects').classList.remove('filtered');
+        }
+        
         function showContent(contentId) {
+            // Add celebration effect
+            createConfetti();
+            clearSearch();
             document.querySelector('.subjects').style.display = 'none';
             document.querySelector('h1').style.display = 'none';
+            document.querySelector('.search-container').style.display = 'none';
             document.getElementById(contentId).classList.add('show');
         }
         
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '1000';
+                confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
         function hideContent() {
-            document.querySelector('#grade6-subjects').style.display = 'grid';
-            document.querySelector('#grade7-subjects').style.display = 'none';
+            document.querySelector('.subjects').style.display = 'grid';
             document.querySelector('h1').style.display = 'block';
+            document.querySelector('.search-container').style.display = 'block';
             document.querySelectorAll('.content').forEach(content => {
                 content.classList.remove('show');
             });
+            clearSearch();
         }
         
-        function showGrade(grade) {
-            if (grade === 6) {
-                document.querySelector('#grade6-subjects').style.display = 'grid';
-                document.querySelector('#grade7-subjects').style.display = 'none';
-            } else if (grade === 7) {
-                document.querySelector('#grade6-subjects').style.display = 'none';
-                document.querySelector('#grade7-subjects').style.display = 'grid';
+        function showAnswer(answerId) {
+            const answerDiv = document.getElementById(answerId);
+            if (answerDiv.style.display === 'none') {
+                answerDiv.style.display = 'block';
+                // Add sparkle effect
+                createSparkles(event.target);
+            } else {
+                answerDiv.style.display = 'none';
             }
         }
+        
+        function createSparkles(element) {
+            const rect = element.getBoundingClientRect();
+            for (let i = 0; i < 10; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.innerHTML = '✨';
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                sparkle.style.top = (rect.top + Math.random() * rect.height) + 'px';
+                sparkle.style.fontSize = '1rem';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '1000';
+                sparkle.style.animation = 'sparkleFloat 1s ease-out forwards';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1000);
+            }
+        }
+        
+        function playSound() {
+            // Visual feedback instead of audio
+            const emojis = ['🎉', '🎆', '✨', '🌈', '🌟'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            const feedback = document.createElement('div');
+            feedback.innerHTML = randomEmoji;
+            feedback.style.position = 'fixed';
+            feedback.style.left = '50%';
+            feedback.style.top = '20%';
+            feedback.style.fontSize = '3rem';
+            feedback.style.pointerEvents = 'none';
+            feedback.style.zIndex = '1000';
+            feedback.style.animation = 'popUp 0.8s ease-out forwards';
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => {
+                feedback.remove();
+            }, 800);
+        }
+        
+        function searchContent() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase().trim();
+            const searchResults = document.getElementById('searchResults');
+            const subjectsGrid = document.querySelector('.subjects');
+            
+            if (searchTerm.length === 0) {
+                searchResults.style.display = 'none';
+                subjectsGrid.classList.remove('filtered');
+                document.querySelectorAll('.subject-card').forEach(card => {
+                    card.classList.remove('match');
+                });
+                return;
+            }
+            
+            // Simple search data
+            const searchData = [
+                { title: 'English Adventures', type: 'subject', keywords: 'english stories patrick homework dog master' },
+                { title: 'Math Magic', type: 'subject', keywords: 'math mathematics numbers fractions geometry' },
+                { title: 'Science Wonders', type: 'subject', keywords: 'science plants animals food water air magnets' },
+                { title: 'World Explorer', type: 'subject', keywords: 'social science history geography civics government' },
+                { title: 'Creative Corner', type: 'subject', keywords: 'art craft drawing painting origami' },
+                { title: 'Musical Journey', type: 'subject', keywords: 'music classical folk instruments rhythm' },
+                { title: 'Smart Facts', type: 'subject', keywords: 'general knowledge states capitals personalities symbols' },
+                { title: 'Brain Games', type: 'subject', keywords: 'puzzles riddles logic games patterns brain teasers' },
+                { title: 'Patrick Homework Story', type: 'chapter', keywords: 'patrick homework elf magic' },
+                { title: 'Numbers and Counting', type: 'chapter', keywords: 'numbers counting place value roman' },
+                { title: 'Plants and Animals', type: 'chapter', keywords: 'plants animals food nutrition' },
+                { title: 'Math Riddles', type: 'puzzle', keywords: 'math riddles number magic age problems' },
+                { title: 'Word Puzzles', type: 'puzzle', keywords: 'word puzzles riddles letters mystery' }
+            ];
+            
+            // Find matches
+            const results = searchData.filter(item => 
+                item.title.toLowerCase().includes(searchTerm) || 
+                item.keywords.toLowerCase().includes(searchTerm)
+            );
+            
+            // Display results
+            if (results.length > 0) {
+                searchResults.innerHTML = results.map(result => 
+                    `<div class="search-result-item" onclick="selectSearchResult('${result.title}', '${result.type}')">
+                        <strong>${result.title}</strong>
+                        <div style="font-size: 0.9rem; color: #666; text-transform: capitalize;">${result.type}</div>
+                    </div>`
+                ).join('');
+                searchResults.style.display = 'block';
+            } else {
+                searchResults.innerHTML = '<div class="search-result-item">No results found 😢<br><small>Try: math, english, puzzles, science</small></div>';
+                searchResults.style.display = 'block';
+            }
+        }
+        
+
+        
+        function selectSearchResult(title, type) {
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('searchBox').value = '';
+            
+            // Create sparkle effect
+            createSparkles(document.getElementById('searchBox'));
+            
+            // Show relevant content
+            if (type === 'subject') {
+                const subjectCards = document.querySelectorAll('.subject-card h3');
+                subjectCards.forEach(card => {
+                    if (card.textContent.includes(title.split(' ')[0])) {
+                        card.closest('.subject-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        card.closest('.subject-card').style.animation = 'searchPulse 1s ease';
+                    }
+                });
+            }
+        }
+        
+        // Hide search results when clicking outside
+        document.addEventListener('click', function(event) {
+            const searchContainer = document.querySelector('.search-container');
+            if (!searchContainer.contains(event.target)) {
+                document.getElementById('searchResults').style.display = 'none';
+            }
+        });
         
         function showGenericContent(chapterName) {
             const examples = {

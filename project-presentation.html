@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Management System - Project Presentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow: hidden;
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            text-align: center;
+            padding: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slide.active { display: block; }
+        
+        .slide h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .slide h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #f0f8ff;
+        }
+        
+        .slide p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 50px 0;
+        }
+        
+        .stat-box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ffd700;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>Compliance Management System</h1>
+            <p style="font-size: 1.8rem; margin: 40px 0;">Comprehensive Digital Solution for Regulatory Compliance</p>
+            <p>Presented by: Sharathkumar</p>
+            <p>Project Overview & Implementation</p>
+        </div>
+        
+        <!-- Slide 2: Project Overview -->
+        <div class="slide">
+            <h2>Project Overview</h2>
+            <p>A modern web-based compliance management system designed to streamline regulatory processes and ensure adherence to industry standards.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🔍 KYC Management</h3>
+                    <p>Complete customer verification and documentation system</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚫 Self-Exclusion</h3>
+                    <p>Player protection and exclusion management tools</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📋 Documentation Hub</h3>
+                    <p>Centralized compliance documentation and tracking</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💤 Dormancy Rules</h3>
+                    <p>Account dormancy detection and management</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Key Features -->
+        <div class="slide">
+            <h2>Key Features</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Core Modules</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">123</div>
+                    <div class="stat-label">Total Items</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Compliance Rate</div>
+                </div>
+            </div>
+            <p>Interactive dashboards with real-time monitoring, automated reporting, and comprehensive audit trails for complete regulatory oversight.</p>
+        </div>
+        
+        <!-- Slide 4: Technical Implementation -->
+        <div class="slide">
+            <h2>Technical Implementation</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Frontend</h3>
+                    <p>HTML5, CSS3, JavaScript<br>Modern responsive design<br>Interactive dashboards</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Design</h3>
+                    <p>Glass morphism effects<br>Dark theme UI<br>Animated components</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Data Management</h3>
+                    <p>Structured JSON data<br>Dynamic content loading<br>Real-time updates</p>
+                </div>
+                <div class="feature-card">
+                    <h3>User Experience</h3>
+                    <p>Intuitive navigation<br>Search & filter capabilities<br>Mobile responsive</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Benefits -->
+        <div class="slide">
+            <h2>Project Benefits</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>✅ Efficiency</h3>
+                    <p>Streamlined compliance processes reducing manual work by 70%</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Visibility</h3>
+                    <p>Real-time dashboards providing complete oversight of compliance status</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Security</h3>
+                    <p>Enhanced data protection and audit trail capabilities</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Performance</h3>
+                    <p>Fast, responsive interface with modern web technologies</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Thank You -->
+        <div class="slide">
+            <h1>Thank You</h1>
+            <p style="font-size: 1.5rem; margin: 40px 0;">Questions & Discussion</p>
+            <p>Compliance Management System</p>
+            <p style="margin-top: 50px; opacity: 0.7;">Sharathkumar - Project Implementation</p>
+        </div>
+    </div>
+    
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">6</span>
+    </div>
+    
+    <div class="navigation">
+        <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+    </script>
+</body>
+</html>

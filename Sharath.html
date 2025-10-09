@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Task Tracker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; margin: 0; }
+        .container { max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 10px; }
+        h1 { color: white; text-align: center; font-size: 2.5em; margin-bottom: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-weight: 300; }
+        h2 { color: #2c3e50; margin-bottom: 20px; font-weight: 400; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .section { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .form-row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
+        input, select, textarea { padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+        input[type="text"], select { flex: 1; min-width: 200px; }
+        textarea { width: 100%; min-height: 80px; resize: vertical; }
+        button { background: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        button:hover { background: #2980b9; }
+        .tasks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; width: 100%; }
+        .task-card { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .task-title { font-size: 1.2em; font-weight: bold; color: #2c3e50; }
+        .task-status { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .status-pending { background: #f39c12; color: white; }
+        .status-inprogress { background: #3498db; color: white; }
+        .status-completed { background: #27ae60; color: white; }
+        .task-meta { color: #7f8c8d; font-size: 14px; margin-bottom: 10px; }
+        .task-description { color: #2c3e50; line-height: 1.5; }
+        .footer { text-align: center; color: white; margin-top: 40px; opacity: 0.8; padding: 20px; background: rgba(0,0,0,0.1); border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Employee Task Tracker</h1>
+
+        <div class="section" style="text-align: center; padding: 15px;">
+            <a href="Sharath.html" style="color: #3498db; text-decoration: none; font-weight: bold; font-size: 16px; margin: 0 15px; display: inline-block; padding: 8px 16px; border-radius: 6px; background: rgba(52, 152, 219, 0.1);">🏠 Home</a>
+            <a href="resource-tasks.html" style="color: #3498db; text-decoration: none; font-weight: bold; font-size: 16px; margin: 0 15px; display: inline-block; padding: 8px 16px; border-radius: 6px; background: rgba(52, 152, 219, 0.1);">📊 Tasks</a>
+        </div>
+
+        <div class="section">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">Add New Task</h2>
+            <form id="taskForm">
+                <div class="form-row">
+                    <select id="employeeName" required>
+                        <option value="">Select Employee</option>
+                        <option value="Jonnalagadda JayaKrishna">Jonnalagadda JayaKrishna</option>
+                        <option value="Maheshwari Kotha">Maheshwari Kotha</option>
+                        <option value="Lakshman Reddy Chinnam">Lakshman Reddy Chinnam</option>
+                        <option value="Madhava Reddy Penthali">Madhava Reddy Penthali</option>
+                        <option value="Murumuri Bramhanandam">Murumuri Bramhanandam</option>
+                        <option value="M S Shruthi">M S Shruthi</option>
+                        <option value="Goutham Bheesetti">Goutham Bheesetti</option>
+                        <option value="Abburi Srikanth">Abburi Srikanth</option>
+                        <option value="Hrishabh Mishra">Hrishabh Mishra</option>
+                        <option value="Gayamnane Shilpa">Gayamnane Shilpa</option>
+                        <option value="Shankara Ram Mohan Jaganathan">Shankara Ram Mohan Jaganathan</option>
+                        <option value="Vyshnavi Thatipalli">Vyshnavi Thatipalli</option>
+                        <option value="Posimsetti Navya Sree">Posimsetti Navya Sree</option>
+                        <option value="Chittaranjan Bhuyan">Chittaranjan Bhuyan</option>
+                        <option value="Harshit Gupta">Harshit Gupta</option>
+                        <option value="Gowtham Govind">Gowtham Govind</option>
+                        <option value="Beldhe Manikanta">Beldhe Manikanta</option>
+                        <option value="Nadimpalli Haritha">Nadimpalli Haritha</option>
+                        <option value="Sri Sagar Gorripatti">Sri Sagar Gorripatti</option>
+                        <option value="Boya Nageswara Babu">Boya Nageswara Babu</option>
+                        <option value="Swetha Pulijala">Swetha Pulijala</option>
+                        <option value="Sudhakar Thorati">Sudhakar Thorati</option>
+                        <option value="Karanambalaiahgari Ananth Kumar">Karanambalaiahgari Ananth Kumar</option>
+                        <option value="Hema Satya Sri Kaalla">Hema Satya Sri Kaalla</option>
+                        <option value="Manmeet Mayank">Manmeet Mayank</option>
+                        <option value="Siddharth Munipelli">Siddharth Munipelli</option>
+                        <option value="Naveen Kankanala">Naveen Kankanala</option>
+                        <option value="Abhishek Saprey">Abhishek Saprey</option>
+                        <option value="Paloju Supraja">Paloju Supraja</option>
+                        <option value="Suravarapu Janapriya">Suravarapu Janapriya</option>
+                        <option value="Adla Rachana">Adla Rachana</option>
+                        <option value="Venkannagari Valleshwar Reddy">Venkannagari Valleshwar Reddy</option>
+                        <option value="Shrinivas Guntaka">Shrinivas Guntaka</option>
+                        <option value="Siddharth Gargate">Siddharth Gargate</option>
+                        <option value="Sumit Saurav">Sumit Saurav</option>
+                        <option value="Sheela Pranavi">Sheela Pranavi</option>
+                        <option value="Ummangani Vinay Kumar">Ummangani Vinay Kumar</option>
+                        <option value="Sonthineni Narendra">Sonthineni Narendra</option>
+                        <option value="Priyanka Monala">Priyanka Monala</option>
+                        <option value="Ramar Kalangiam K">Ramar Kalangiam K</option>
+                        <option value="Chintala Sreevidya">Chintala Sreevidya</option>
+                        <option value="Abel Pratley">Abel Pratley</option>
+                        <option value="Dodla Harshitha">Dodla Harshitha</option>
+                        <option value="Chandrakanth Alajpuri">Chandrakanth Alajpuri</option>
+                        <option value="Sushanth C">Sushanth C</option>
+                        <option value="Ketham Pragathi">Ketham Pragathi</option>
+                        <option value="Geriki Guru Prakash">Geriki Guru Prakash</option>
+                        <option value="Rambabu Keshetti">Rambabu Keshetti</option>
+                        <option value="Thadavena Rajesh">Thadavena Rajesh</option>
+                        <option value="Sharathkumar Mittapally">Sharathkumar Mittapally</option>
+                        <option value="Naga Venkata Kumar Raju Mudunuri">Naga Venkata Kumar Raju Mudunuri</option>
+                        <option value="Preethi Uggina">Preethi Uggina</option>
+                        <option value="Rohith Kumar Valapishetty">Rohith Kumar Valapishetty</option>
+                        <option value="Sai Deepak Vaddepally">Sai Deepak Vaddepally</option>
+                        <option value="Shruthi Gurevugari">Shruthi Gurevugari</option>
+                        <option value="Sivanarayana Thammineni">Sivanarayana Thammineni</option>
+                        <option value="Sivasai Pranaya Sri Bandaru">Sivasai Pranaya Sri Bandaru</option>
+                        <option value="Swapna Chennuri">Swapna Chennuri</option>
+                        <option value="Arunakumari Jangeti">Arunakumari Jangeti</option>
+                        <option value="Balakrishna Kunchala">Balakrishna Kunchala</option>
+                        <option value="Balija Vinay">Balija Vinay</option>
+                        <option value="Kanuri Tarun">Kanuri Tarun</option>
+                    </select>
+                    <input type="text" id="taskTitle" placeholder="Task Title" required>
+                    <select id="priority" required>
+                        <option value="">Select Priority</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div style="flex: 1;">
+                        <label style="display: block; margin-bottom: 5px; color: #2c3e50; font-weight: bold;">Start Date</label>
+                        <input type="date" id="startDate" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="display: block; margin-bottom: 5px; color: #2c3e50; font-weight: bold;">End Date</label>
+                        <input type="date" id="endDate" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="display: block; margin-bottom: 5px; color: #2c3e50; font-weight: bold;">Status</label>
+                        <select id="status" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;">
+                            <option value="">Select Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <textarea id="description" placeholder="Task Description" required></textarea>
+                <input type="text" id="storyReference" placeholder="Story Reference (e.g., JIRA-123, US-456)" style="width: 100%; margin-bottom: 15px;">
+                <button type="submit">Add Task</button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2 style="margin-bottom: 15px; color: #2c3e50;">Available Resources</h2>
+            <div id="unassignedResources" style="max-height: 200px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 10px;">
+                <!-- Unassigned resources will be displayed here -->
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 style="margin-bottom: 15px; color: #2c3e50;">Task History (Last 30 Days)</h2>
+            <div id="taskHistory" style="max-height: 300px; overflow-y: auto;">
+                <!-- Task history will be displayed here -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Employee Task Tracker | Last Updated: <span id="lastUpdated"></span></p>
+        </div>
+    </div>
+
+    <script>
+        let tasks = JSON.parse(localStorage.getItem('employeeTasks')) || [];
+
+        function updateLastUpdated() {
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleString();
+        }
+
+        function saveTasks() {
+            localStorage.setItem('employeeTasks', JSON.stringify(tasks));
+            updateLastUpdated();
+        }
+
+        document.getElementById('taskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const task = {
+                id: Date.now(),
+                employee: document.getElementById('employeeName').value,
+                title: document.getElementById('taskTitle').value,
+                priority: document.getElementById('priority').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                status: document.getElementById('status').value,
+                description: document.getElementById('description').value,
+                storyReference: document.getElementById('storyReference').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            tasks.unshift(task);
+            saveTasks();
+            updateUnassignedResources();
+            updateTaskHistory();
+            
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.innerHTML = '✅ Task added successfully!';
+            successMsg.style.cssText = 'background: #27ae60; color: white; padding: 10px; border-radius: 6px; margin: 10px 0; text-align: center; font-weight: bold;';
+            this.appendChild(successMsg);
+            setTimeout(() => successMsg.remove(), 3000);
+            
+            this.reset();
+        });
+
+        // Check if editing a task from resource page
+        function checkEditingTask() {
+            const editingTask = localStorage.getItem('editingTask');
+            if (editingTask) {
+                const task = JSON.parse(editingTask);
+                
+                setTimeout(() => {
+                    document.getElementById('employeeName').value = task.employee;
+                    document.getElementById('taskTitle').value = task.title;
+                    document.getElementById('priority').value = task.priority;
+                    document.getElementById('startDate').value = task.startDate || '';
+                    document.getElementById('endDate').value = task.endDate || task.dueDate || '';
+                    document.getElementById('status').value = task.status;
+                    document.getElementById('description').value = task.description;
+                    document.getElementById('storyReference').value = task.storyReference || '';
+                }, 100);
+                
+                tasks = tasks.filter(t => t.id !== task.id);
+                saveTasks();
+                localStorage.removeItem('editingTask');
+            }
+        }
+
+        function deleteTask(taskId) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                const deletedTask = tasks.find(task => task.id === taskId);
+                if (deletedTask) {
+                    deletedTask.deletedAt = new Date().toISOString();
+                    
+                    // Store in deleted tasks history
+                    let deletedTasks = JSON.parse(localStorage.getItem('deletedTasks')) || [];
+                    deletedTasks.unshift(deletedTask);
+                    localStorage.setItem('deletedTasks', JSON.stringify(deletedTasks));
+                }
+                
+                tasks = tasks.filter(task => task.id !== taskId);
+                saveTasks();
+                updateTaskHistory();
+            }
+        }
+
+        function updateTaskHistory() {
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            
+            // Get recent active tasks
+            const recentTasks = tasks.filter(task => {
+                const taskDate = new Date(task.createdAt);
+                return taskDate >= thirtyDaysAgo;
+            });
+            
+            // Get deleted tasks from last 30 days
+            const deletedTasks = JSON.parse(localStorage.getItem('deletedTasks')) || [];
+            const recentDeleted = deletedTasks.filter(task => {
+                const deletedDate = new Date(task.deletedAt);
+                return deletedDate >= thirtyDaysAgo;
+            });
+            
+            // Get completed tasks from last 30 days
+            const completedTasks = JSON.parse(localStorage.getItem('completedTasks')) || [];
+            const recentCompleted = completedTasks.filter(task => {
+                const completedDate = new Date(task.completedAt);
+                return completedDate >= thirtyDaysAgo;
+            });
+            
+            // Combine all tasks and sort by most recent
+            const allRecentTasks = [...recentTasks, ...recentDeleted, ...recentCompleted]
+                .sort((a, b) => {
+                    const dateA = new Date(a.deletedAt || a.completedAt || a.createdAt);
+                    const dateB = new Date(b.deletedAt || b.completedAt || b.createdAt);
+                    return dateB - dateA;
+                });
+            
+            const container = document.getElementById('taskHistory');
+            
+            if (allRecentTasks.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #7f8c8d; font-style: italic;">No tasks in the last 30 days</div>';
+                return;
+            }
+            
+            container.innerHTML = allRecentTasks.map(task => {
+                const isDeleted = task.deletedAt;
+                const isCompleted = task.completedAt && !isDeleted;
+                const actionDate = new Date(task.deletedAt || task.completedAt || task.createdAt).toLocaleDateString();
+                const actionType = isDeleted ? 'Deleted' : isCompleted ? 'Completed' : 'Created';
+                const borderColor = isDeleted ? '#e74c3c' : isCompleted ? '#27ae60' : '#3498db';
+                
+                return `
+                    <div style="margin: 10px 0; padding: 12px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid ${borderColor};">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                            <strong style="color: #2c3e50;">${task.title}</strong>
+                            <div>
+                                <span class="task-status status-${task.status.toLowerCase().replace(' ', '')}">${task.status}</span>
+                                <span style="margin-left: 5px; background: ${isDeleted ? '#e74c3c' : isCompleted ? '#27ae60' : '#95a5a6'}; color: white; padding: 2px 6px; border-radius: 10px; font-size: 10px;">${actionType}</span>
+                            </div>
+                        </div>
+                        <div style="color: #7f8c8d; font-size: 12px; margin-bottom: 5px;">
+                            ${task.employee} | ${actionType}: ${actionDate} | Priority: ${task.priority}
+                            ${task.storyReference ? ` | Story: ${task.storyReference}` : ''}
+                        </div>
+                        <div style="color: #2c3e50; font-size: 13px;">${task.description}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateUnassignedResources() {
+            const allEmployees = [
+                "Jonnalagadda JayaKrishna", "Maheshwari Kotha", "Lakshman Reddy Chinnam", "Madhava Reddy Penthali",
+                "Murumuri Bramhanandam", "M S Shruthi", "Goutham Bheesetti", "Abburi Srikanth",
+                "Hrishabh Mishra", "Gayamnane Shilpa", "Shankara Ram Mohan Jaganathan", "Vyshnavi Thatipalli",
+                "Posimsetti Navya Sree", "Chittaranjan Bhuyan", "Harshit Gupta", "Gowtham Govind",
+                "Beldhe Manikanta", "Nadimpalli Haritha", "Sri Sagar Gorripatti", "Boya Nageswara Babu",
+                "Swetha Pulijala", "Sudhakar Thorati", "Karanambalaiahgari Ananth Kumar", "Hema Satya Sri Kaalla",
+                "Manmeet Mayank", "Siddharth Munipelli", "Naveen Kankanala", "Abhishek Saprey",
+                "Paloju Supraja", "Suravarapu Janapriya", "Adla Rachana", "Venkannagari Valleshwar Reddy",
+                "Shrinivas Guntaka", "Siddharth Gargate", "Sumit Saurav", "Sheela Pranavi",
+                "Ummangani Vinay Kumar", "Sonthineni Narendra", "Priyanka Monala", "Ramar Kalangiam K",
+                "Chintala Sreevidya", "Abel Pratley", "Dodla Harshitha", "Chandrakanth Alajpuri",
+                "Sushanth C", "Ketham Pragathi", "Geriki Guru Prakash", "Rambabu Keshetti", "Thadavena Rajesh",
+                "Sharathkumar Mittapally", "Naga Venkata Kumar Raju Mudunuri", "Preethi Uggina",
+                "Rohith Kumar Valapishetty", "Sai Deepak Vaddepally", "Shruthi Gurevugari",
+                "Sivanarayana Thammineni", "Sivasai Pranaya Sri Bandaru", "Swapna Chennuri",
+                "Arunakumari Jangeti", "Balakrishna Kunchala", "Balija Vinay", "Kanuri Tarun"
+            ];
+            
+            const assignedEmployees = [...new Set(tasks.map(task => task.employee))];
+            const unassignedEmployees = allEmployees.filter(emp => !assignedEmployees.includes(emp));
+            
+            const container = document.getElementById('unassignedResources');
+            container.innerHTML = unassignedEmployees.map(emp => 
+                `<span style="background: #27ae60; color: white; padding: 5px 10px; border-radius: 15px; font-size: 12px; white-space: nowrap;">${emp}</span>`
+            ).join('');
+        }
+
+        // Initialize
+        updateLastUpdated();
+        checkEditingTask();
+        updateUnassignedResources();
+        updateTaskHistory();
+    </script>
+</body>
+</html>

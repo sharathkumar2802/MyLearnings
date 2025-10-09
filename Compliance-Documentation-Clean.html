@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Documentation Hub</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        h1 { 
+            color: white; 
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .section-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .section-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .section-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-card.kyc { --card-gradient: linear-gradient(135deg, #667eea, #764ba2); }
+        .section-card.self-exclusion { --card-gradient: linear-gradient(135deg, #f093fb, #f5576c); }
+        .section-card.rg-limits { --card-gradient: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .section-card.misc { --card-gradient: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .section-card.dormancy { --card-gradient: linear-gradient(135deg, #fa709a, #fee140); }
+        
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: var(--card-gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        .card-description {
+            color: #718096;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .explore-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--card-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .explore-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: var(--section-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        
+        .back-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .data-table {
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse;
+        }
+        
+        th { 
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; 
+            padding: 15px 12px; 
+            text-align: left; 
+            font-size: 0.9rem; 
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td { 
+            padding: 12px; 
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 13px; 
+            vertical-align: top;
+            line-height: 1.4;
+        }
+        
+        tbody tr:nth-child(even) { 
+            background: #f8f9fa; 
+        }
+        
+        tbody tr:hover { 
+            background: #e3f2fd;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .status-enabled { 
+            color: #27ae60; 
+            font-weight: 600;
+            background: #e8f5e8;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+        
+        .status-disabled { 
+            color: #e74c3c; 
+            font-weight: 600;
+            background: #ffebee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+        
+        .waiting-period {
+            background: #fff3e0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #f57c00;
+            font-weight: 600;
+            font-size: 11px;
+        }
+        
+        .region-selector {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .region-btn {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .region-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .intl-btn { background: linear-gradient(135deg, #a55eea, #8854d0); }
+        .us-btn { background: linear-gradient(135deg, #26de81, #20bf6b); }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            h1 { font-size: 2rem; }
+            .dashboard-grid { grid-template-columns: 1fr; gap: 20px; }
+            .section-card { padding: 20px; }
+            table { font-size: 11px; }
+            th, td { padding: 8px 6px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Compliance Hub</h1>
+            <p class="subtitle">Comprehensive regulatory compliance management across all jurisdictions</p>
+        </div>
+        
+        <!-- Dashboard View -->
+        <div id="dashboard" class="dashboard-grid">
+            <div class="section-card kyc" onclick="showSection('kyc')">
+                <div class="card-icon">📝</div>
+                <h3 class="card-title">KYC Requirements</h3>
+                <p class="card-description">Know Your Customer verification processes across all jurisdictions</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">35</div>
+                        <div class="stat-label">Jurisdictions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                </div>
+                <button class="explore-btn">Explore KYC</button>
+            </div>
+            
+            <div class="section-card self-exclusion" onclick="showSection('self-exclusion')">
+                <div class="card-icon">🚫</div>
+                <h3 class="card-title">Self-Exclusion</h3>
+                <p class="card-description">Platform and regulatory self-exclusion management systems</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">US States</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Upload Methods</div>
+                    </div>
+                </div>
+                <button class="explore-btn">Explore Self-Exclusion</button>
+            </div>
+            
+
+            
+            <div class="section-card misc" onclick="showSection('misc')">
+                <div class="card-icon">📋</div>
+                <h3 class="card-title">Miscellaneous</h3>
+                <p class="card-description">Time-out, service closure, tax forms and win/loss statements</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Services</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Coverage</div>
+                    </div>
+                </div>
+                <button class="explore-btn">Explore Services</button>
+            </div>
+            
+            <div class="section-card dormancy" onclick="showSection('dormancy')">
+                <div class="card-icon">⏰</div>
+                <h3 class="card-title">Dormancy Rules</h3>
+                <p class="card-description">Account dormancy definitions and reactivation procedures</p>
+                <div class="card-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">36</div>
+                        <div class="stat-label">Avg Months</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">States</div>
+                    </div>
+                </div>
+                <button class="explore-btn">Explore Dormancy</button>
+            </div>
+        </div>
+        
+        <!-- KYC Section -->
+        <div id="kycSection" class="content-section" style="--section-gradient: linear-gradient(135deg, #667eea, #764ba2);">
+            <div class="section-header">
+                <h2 class="section-title">KYC Requirements</h2>
+                <p class="section-subtitle">Know Your Customer verification across jurisdictions</p>
+                <button onclick="goHome()" class="back-btn">← Back to Dashboard</button>
+            </div>
+            <div class="region-selector">
+                <button onclick="showKYCTable('international')" class="region-btn intl-btn">🌍 International</button>
+                <button onclick="showKYCTable('us-states')" class="region-btn us-btn">🇺🇸 US States</button>
+            </div>
+            <div class="data-table" id="kycTableContainer" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jurisdiction</th>
+                            <th>State/Country</th>
+                            <th>Brands</th>
+                            <th>KYC Definition</th>
+                            <th>Products</th>
+                            <th>Vendors</th>
+                            <th>Age</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kycTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+        
+
+        
+        <div class="footer">
+            <p>© 2024 Compliance Hub | Sharathkumar Mittapally</p>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide dashboard
+            document.getElementById('dashboard').style.display = 'none';
+            
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId + 'Section');
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+        }
+        
+        function goHome() {
+            // Show dashboard
+            document.getElementById('dashboard').style.display = 'grid';
+            
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+        
+        function showKYCTable(region) {
+            const tableContainer = document.getElementById('kycTableContainer');
+            const tableBody = document.getElementById('kycTableBody');
+            
+            tableContainer.style.display = 'block';
+            
+            if (region === 'international') {
+                tableBody.innerHTML = `
+                    <tr><td>GBR</td><td>United Kingdom</td><td>bz, pp, gb, sb, ld, cl, ga, fb, ch</td><td>Minimum 1+1 verified</td><td>Sports, Casino, Poker</td><td>CAMS, Jumio</td><td>18</td></tr>
+                    <tr><td>BEL</td><td>Belgium</td><td>bb</td><td>Verification with Egames mandatory</td><td>Sports, Casino</td><td>Regulator+Jumio</td><td>18</td></tr>
+                    <tr><td>SWE</td><td>Sweden</td><td>bs, ps, ns</td><td>No dependency on KYC</td><td>Sports, Casino</td><td>Bank ID</td><td>18</td></tr>
+                    <tr><td>DNK</td><td>Denmark</td><td>dk, bd</td><td>No dependency on KYC</td><td>Sports, Casino</td><td>Nem ID/METID</td><td>18</td></tr>
+                    <tr><td>ESP</td><td>Spain</td><td>be, pe</td><td>Partial Verification with CNJ up to 150 EUR</td><td>Sports, Casino</td><td>Regulator + Jumio</td><td>18</td></tr>
+                    <tr><td>DEU</td><td>Germany</td><td>by, ly, sy, ry, pd, ty, od</td><td>Partial verification with Schufa up to 100 EUR</td><td>Sports, Casino</td><td>CAMS, Sofort Ident</td><td>18</td></tr>
+                `;
+            } else {
+                tableBody.innerHTML = `
+                    <tr><td>NJ</td><td>New Jersey</td><td>BetMGM, Party, Borgata</td><td>ID+Age+SSN+Address+Authentication</td><td>Sports, Casino, Poker</td><td>KYC-CAMS, Jumio</td><td>21</td></tr>
+                    <tr><td>PA</td><td>Pennsylvania</td><td>BetMGM, Borgata</td><td>ID+Age+SSN+Address+Authentication</td><td>Sports, Casino, Poker</td><td>KYC-CAMS, Onfido</td><td>21</td></tr>
+                    <tr><td>MI</td><td>Michigan</td><td>BetMGM</td><td>ID+Age+SSN+Address</td><td>Sports, Casino, Poker</td><td>KYC-CAMS, Onfido</td><td>21</td></tr>
+                    <tr><td>AZ</td><td>Arizona</td><td>BetMGM</td><td>ID+Age+SSN+Address</td><td>Sports</td><td>KYC-CAMS, Onfido</td><td>21</td></tr>
+                    <tr><td>CO</td><td>Colorado</td><td>BetMGM</td><td>ID+Age+SSN+Address</td><td>Sports</td><td>KYC-CAMS, Jumio</td><td>21</td></tr>
+                    <tr><td>IL</td><td>Illinois</td><td>BetMGM</td><td>ID+Age+SSN+Address</td><td>Sports</td><td>KYC-CAMS, Jumio</td><td>21</td></tr>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

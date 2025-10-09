@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ServiceNow Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+        .btn { padding: 15px 30px; margin: 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .result { margin: 20px 0; padding: 20px; background: white; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>ServiceNow Integration Test</h1>
+    
+    <button class="btn btn-primary" onclick="loadData()">Load ServiceNow Data</button>
+    <button class="btn btn-success" onclick="testAlert()">Test Alert</button>
+    
+    <div class="result" id="output">Click buttons to test functionality</div>
+
+    <script>
+        function testAlert() {
+            alert('Button works!');
+            document.getElementById('output').innerHTML = 'Alert button clicked successfully';
+        }
+        
+        function loadData() {
+            alert('Load button clicked!');
+            const url = prompt('Enter ServiceNow URL:');
+            if (url) {
+                document.getElementById('output').innerHTML = 'URL entered: ' + url;
+                fetchServiceNowData(url);
+            }
+        }
+        
+        async function fetchServiceNowData(url) {
+            try {
+                document.getElementById('output').innerHTML = 'Fetching data from: ' + url;
+                const response = await fetch(url);
+                const data = await response.json();
+                document.getElementById('output').innerHTML = 'Success! Data: ' + JSON.stringify(data).substring(0, 500);
+            } catch (error) {
+                document.getElementById('output').innerHTML = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

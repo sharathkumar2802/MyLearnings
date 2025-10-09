@@ -22,6 +22,80 @@
             line-height: 1.6;
             color: #333;
             overflow-x: hidden;
+            position: relative;
+        }
+        
+        .bg-graphics {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .shape-3 {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        .shape-4 {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            right: 30%;
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
         }
         
         .main-header {
@@ -31,6 +105,24 @@
             backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
             margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: headerShine 4s infinite;
+        }
+        
+        @keyframes headerShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
         }
         
         h1 { 
@@ -40,6 +132,12 @@
             margin-bottom: 20px;
             text-shadow: 0 4px 20px rgba(0,0,0,0.3);
             letter-spacing: -0.02em;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            from { text-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.2); }
+            to { text-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 40px rgba(255,255,255,0.4); }
         }
         
         .subtitle {
@@ -92,6 +190,13 @@
         .section-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+            animation: cardPulse 0.6s ease;
+        }
+        
+        @keyframes cardPulse {
+            0% { transform: translateY(-10px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+            100% { transform: translateY(-10px) scale(1); }
         }
         
         .section-card.kyc { --card-gradient: linear-gradient(135deg, #667eea, #764ba2); }
@@ -99,38 +204,8 @@
         .section-card.rg-limits { --card-gradient: linear-gradient(135deg, #4facfe, #00f2fe); }
         .section-card.misc { --card-gradient: linear-gradient(135deg, #43e97b, #38f9d7); }
         .section-card.dormancy { --card-gradient: linear-gradient(135deg, #fa709a, #fee140); }
-        .section-card.api { --card-gradient: linear-gradient(135deg, #667eea, #764ba2); }
         
-        .code-examples {
-            display: grid;
-            gap: 25px;
-            margin-top: 30px;
-        }
-        
-        .code-block {
-            background: #1a1a1a;
-            border-radius: 12px;
-            padding: 25px;
-            border: 1px solid #333;
-        }
-        
-        .code-block h3 {
-            color: #fff;
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
-        
-        .code-block pre {
-            margin: 0;
-            overflow-x: auto;
-        }
-        
-        .code-block code {
-            color: #e6e6e6;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
+
         
         .card-icon {
             width: 80px;
@@ -144,6 +219,26 @@
             background: var(--card-gradient);
             color: white;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+            100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
         }
         
         .card-title {
@@ -598,9 +693,281 @@
             box-shadow: 0 8px 25px rgba(0,0,0,0.2);
             border-color: #3498db;
         }
+        
+        .detail-view {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+            animation: slideInUp 0.6s ease;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .detail-back-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .detail-back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .detail-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .detail-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .detail-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .se-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .se-status-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .se-status-card.active {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-left: 5px solid #28a745;
+        }
+        
+        .se-status-card.inactive {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-left: 5px solid #dc3545;
+        }
+        
+        .se-info-card {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .status-icon, .info-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .rg-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .rg-comprehensive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .rg-limit-card {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .rg-limit-card.enabled {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-left-color: #4caf50;
+        }
+        
+        .rg-limit-card.disabled {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-left-color: #f44336;
+        }
+        
+        .rg-limit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .rg-waiting-card {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .limit-icon, .waiting-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .limit-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .limit-status.enabled {
+            background: #28a745;
+            color: white;
+        }
+        
+        .limit-status.disabled {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .waiting-time {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e91e63;
+            margin: 10px 0;
+        }
+        
+        .misc-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #28a745;
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-status {
+            color: #28a745;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .dormancy-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .dormancy-main-card {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            grid-column: 1 / -1;
+        }
+        
+        .dormancy-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .dormancy-duration {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f57c00;
+            margin: 15px 0;
+        }
+        
+        .dormancy-info-card {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .dormancy-restrictions {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .restriction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .restriction-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(220, 53, 69, 0.1);
+            border-radius: 8px;
+            color: #dc3545;
+            font-weight: 500;
+        }
+        
+        .restriction-icon {
+            font-size: 1.2rem;
+        }
     </style>
 </head>
 <body>
+    <!-- Background Graphics -->
+    <div class="bg-graphics">
+        <div class="grid-pattern"></div>
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+    
     <a href="#" onclick="goHome()" class="back-to-home" id="backToHome">
         ← Back to Dashboard
     </a>
@@ -697,22 +1064,7 @@
                 <button class="explore-btn">Explore Dormancy</button>
             </div>
             
-            <div class="section-card api" onclick="showSection('api')">
-                <div class="card-icon">💻</div>
-                <h3 class="card-title">API Integration</h3>
-                <p class="card-description">Sample code and integration examples for compliance APIs</p>
-                <div class="card-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">5</div>
-                        <div class="stat-label">Examples</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">REST</div>
-                        <div class="stat-label">API Type</div>
-                    </div>
-                </div>
-                <button class="explore-btn">View Code</button>
-            </div>
+
         </div>
         
         <!-- Content Sections -->
@@ -841,64 +1193,7 @@
             </div>
         </div>
         
-        <div id="apiSection" class="content-section" style="--section-gradient: linear-gradient(135deg, #667eea, #764ba2);">
-            <div class="section-header">
-                <h2 class="section-title">API Integration</h2>
-                <p class="section-subtitle">Sample code and integration examples</p>
-            </div>
-            <div class="code-examples">
-                <div class="code-block">
-                    <h3>KYC Verification Check</h3>
-                    <pre><code>// Check KYC status for a user
-const checkKYC = async (userId, jurisdiction) => {
-  const response = await fetch('/api/kyc/check', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ userId, jurisdiction })
-  });
-  return response.json();
-};</code></pre>
-                </div>
-                
-                <div class="code-block">
-                    <h3>Self-Exclusion Status</h3>
-                    <pre><code>// Check self-exclusion status
-const checkSelfExclusion = async (userId, state) => {
-  const response = await fetch('/api/self-exclusion/status', {
-    method: 'GET',
-    headers: { 'Authorization': 'Bearer ' + token },
-    params: { userId, state }
-  });
-  return response.json();
-};</code></pre>
-                </div>
-                
-                <div class="code-block">
-                    <h3>Set Deposit Limit</h3>
-                    <pre><code>// Set responsible gaming deposit limit
-const setDepositLimit = async (userId, amount, period) => {
-  const response = await fetch('/api/rg/deposit-limit', {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ userId, amount, period })
-  });
-  return response.json();
-};</code></pre>
-                </div>
-                
-                <div class="code-block">
-                    <h3>Check Dormancy Status</h3>
-                    <pre><code>// Check account dormancy
-const checkDormancy = async (userId) => {
-  const response = await fetch(`/api/dormancy/${userId}`, {
-    method: 'GET',
-    headers: { 'Authorization': 'Bearer ' + token }
-  });
-  return response.json();
-};</code></pre>
-                </div>
-            </div>
-        </div>
+
     </div>
     <script>
         function showSection(type) {
@@ -918,8 +1213,7 @@ const checkDormancy = async (userId) => {
                 'self-exclusion': 'seSection', 
                 'rg-limits': 'rgSection',
                 'misc': 'miscSection',
-                'dormancy': 'dormancySection',
-                'api': 'apiSection'
+                'dormancy': 'dormancySection'
             };
             
             const sectionId = sectionMap[type];
@@ -942,8 +1236,6 @@ const checkDormancy = async (userId) => {
                 } else if (type === 'dormancy') {
                     loadDormancyData();
                     createDormancyGrid();
-                } else if (type === 'api') {
-                    // API section doesn't need data loading
                 }
             }
         }
@@ -1108,24 +1400,59 @@ const checkDormancy = async (userId) => {
         }
         
         function showStateDetails(stateCode) {
-            const rows = document.querySelectorAll('#kycTable tbody tr');
             const statesGrid = document.getElementById('statesGrid');
             if (statesGrid) statesGrid.style.display = 'none';
-            document.getElementById('kycTable').style.display = 'table';
             
-            let stateName = '';
-            rows.forEach(row => {
-                const jurisdiction = row.querySelector('.jurisdiction').textContent;
-                if (jurisdiction === stateCode) {
-                    row.style.display = 'table-row';
-                    stateName = row.querySelector('.state').textContent;
-                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-            if (stateName) showRelatedCompliance(stateName);
-            addBackButton('us-states');
+            const kycData = {
+                'AZ': { name: 'Arizona', brands: 'BetMGM', kyc: 'ID+Age+SSN+Address', products: 'Sports', vendors: 'KYC-CAMS(IDology+Aristotle)', verification: 'Onfido - KYC', domain: '.com', age: '21' },
+                'NJ': { name: 'New Jersey', brands: 'BetMGM, Party, Borgata', kyc: 'ID+Age+SSN+Address+Authentication', products: 'Sports, Casino, Poker', vendors: 'KYC-CAMS(IDology+Aristotle)', verification: 'Jumio - KYC and Authentication', domain: '.com', age: '21' },
+                'PA': { name: 'Pennsylvania', brands: 'BetMGM, Borgata', kyc: 'ID+Age+SSN+Address+Authentication', products: 'Sports, Casino, Poker', vendors: 'KYC-CAMS(IDology+Aristotle)', verification: 'Onfido - KYC, Manual doc upload', domain: '.com', age: '21' }
+            };
+            
+            const data = kycData[stateCode] || { name: stateCode, brands: 'BetMGM', kyc: 'ID+Age+SSN+Address', products: 'Sports', vendors: 'KYC-CAMS', verification: 'Standard KYC', domain: '.com', age: '21' };
+            
+            const detailView = `
+                <div id="stateDetailView" class="detail-view">
+                    <div class="detail-header">
+                        <h2>${data.name} - KYC Requirements</h2>
+                        <button onclick="goBack('us-states')" class="detail-back-btn">← Back to States</button>
+                    </div>
+                    <div class="detail-cards">
+                        <div class="detail-card">
+                            <div class="detail-icon">🏷️</div>
+                            <h3>Brands & Labels</h3>
+                            <p>${data.brands}</p>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-icon">📋</div>
+                            <h3>KYC Requirements</h3>
+                            <p>${data.kyc}</p>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-icon">🎮</div>
+                            <h3>Products</h3>
+                            <p>${data.products}</p>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-icon">🔧</div>
+                            <h3>KYC Vendors</h3>
+                            <p>${data.vendors}</p>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-icon">✅</div>
+                            <h3>Document Verification</h3>
+                            <p>${data.verification}</p>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-icon">🌐</div>
+                            <h3>Domain & Age</h3>
+                            <p>Domain: ${data.domain}<br>Min Age: ${data.age}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('kycSection').insertAdjacentHTML('beforeend', detailView);
         }
         
         function showJurisdictionDetails(jurisdictionCode) {
@@ -1244,40 +1571,159 @@ const checkDormancy = async (userId) => {
         }
         
         function showSEDetails(stateName) {
-            const rows = document.querySelectorAll('#seTable tbody tr');
             const seGrid = document.getElementById('seGrid');
             if (seGrid) seGrid.style.display = 'none';
-            document.getElementById('seTable').style.display = 'table';
             
-            rows.forEach(row => {
-                const state = row.querySelector('.state').textContent;
-                if (state.includes(stateName)) {
-                    row.style.display = 'table-row';
-                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-            showRelatedCompliance(stateName);
-            addBackButton('self-exclusion');
+            const seData = {
+                'Arizona': { platform: 'No', regulatory: 'Yes', upload: 'Manual upload using BO report', sasw: 'Yes', reversals: 'Yes' },
+                'New Jersey': { platform: 'Yes', regulatory: 'Yes', upload: 'SFTP - BI - Platform', sasw: 'Yes', reversals: 'No' },
+                'Pennsylvania': { platform: 'No', regulatory: 'Yes', upload: 'API', sasw: 'Yes', reversals: 'Yes' }
+            };
+            
+            const data = seData[stateName] || { platform: 'No', regulatory: 'Yes', upload: 'Manual upload using BO report', sasw: 'Yes', reversals: 'Yes' };
+            
+            const detailView = `
+                <div id="seDetailView" class="detail-view">
+                    <div class="detail-header">
+                        <h2>${stateName} - Self-Exclusion Management</h2>
+                        <button onclick="goBack('self-exclusion')" class="detail-back-btn">← Back to States</button>
+                    </div>
+                    <div class="se-dashboard">
+                        <div class="se-status-card ${data.platform === 'Yes' ? 'active' : 'inactive'}">
+                            <div class="status-icon">${data.platform === 'Yes' ? '✅' : '❌'}</div>
+                            <h3>Platform Self-Exclusion</h3>
+                            <p class="status-text">${data.platform}</p>
+                        </div>
+                        <div class="se-status-card ${data.regulatory === 'Yes' ? 'active' : 'inactive'}">
+                            <div class="status-icon">${data.regulatory === 'Yes' ? '✅' : '❌'}</div>
+                            <h3>Regulatory Self-Exclusion</h3>
+                            <p class="status-text">${data.regulatory}</p>
+                        </div>
+                        <div class="se-info-card">
+                            <div class="info-icon">📤</div>
+                            <h3>Data Upload Method</h3>
+                            <p>${data.upload}</p>
+                        </div>
+                        <div class="se-info-card">
+                            <div class="info-icon">🛡️</div>
+                            <h3>SASW State</h3>
+                            <p>${data.sasw}</p>
+                        </div>
+                        <div class="se-info-card">
+                            <div class="info-icon">🔄</div>
+                            <h3>SE Reversals from BO</h3>
+                            <p>${data.reversals}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('seSection').insertAdjacentHTML('beforeend', detailView);
         }
         
         function showRGDetails(stateName) {
-            const rows = document.querySelectorAll('#rgTable tbody tr');
             const rgGrid = document.getElementById('rgGrid');
             if (rgGrid) rgGrid.style.display = 'none';
-            document.getElementById('rgTable').style.display = 'table';
             
-            rows.forEach(row => {
-                const state = row.querySelector('.state').textContent;
-                if (state.includes(stateName)) {
-                    row.style.display = 'table-row';
-                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-            addBackButton('rg-limits');
+            const rgData = {
+                'Arizona': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Colorado': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Illinois': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Indiana': { deposit: 'Yes', loss: 'No', spending: 'No', wagering: 'Yes', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Iowa': { deposit: 'Yes', loss: 'No', spending: 'Yes', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Kansas': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Kentucky': { deposit: 'Yes', loss: 'No', spending: 'No', wagering: 'Yes', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Louisiana': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'Yes', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Maryland': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'Yes', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Massachusetts': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'Yes', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Michigan': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Mississippi': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Nevada': { deposit: 'Yes', loss: 'No', spending: 'Yes', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '24' },
+                'New Jersey': { deposit: 'Yes', loss: 'No', spending: 'Yes', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'New York': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Ohio': { deposit: 'Yes', loss: 'No', spending: 'No', wagering: 'Yes', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Pennsylvania': { deposit: 'Yes', loss: 'No', spending: 'Yes', wagering: 'No', session: 'Yes', sportsStake: 'Yes', casinoStake: 'Yes', pokerStake: 'Yes', realityCheck: 'Yes', waiting: '72' },
+                'Puerto Rico': { deposit: 'Yes', loss: 'No', spending: 'Yes', wagering: 'No', session: 'Yes', sportsStake: 'Yes', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '24' },
+                'Tennessee': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Virginia': { deposit: 'Yes', loss: 'No', spending: 'Yes', wagering: 'No', session: 'Yes', sportsStake: 'Yes', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'West Virginia': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' },
+                'Wyoming': { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' }
+            };
+            
+            const data = rgData[stateName] || { deposit: 'Yes', loss: 'Yes', spending: 'No', wagering: 'No', session: 'Yes', sportsStake: 'No', casinoStake: 'No', pokerStake: 'No', realityCheck: 'No', waiting: '72' };
+            
+            const detailView = `
+                <div id="rgDetailView" class="detail-view">
+                    <div class="detail-header">
+                        <h2>${stateName} - Complete RG Limits Overview</h2>
+                        <button onclick="goBack('rg-limits')" class="detail-back-btn">← Back to States</button>
+                    </div>
+                    <div class="rg-comprehensive-grid">
+                        <div class="rg-limit-card ${data.deposit === 'Yes' ? 'enabled' : 'disabled'}">
+                            <div class="limit-icon">💰</div>
+                            <h3>Deposit Limits</h3>
+                            <div class="limit-status">${data.deposit}</div>
+                            <p>Daily, weekly, monthly deposit restrictions</p>
+                        </div>
+                        <div class="rg-limit-card ${data.loss === 'Yes' ? 'enabled' : 'disabled'}">
+                            <div class="limit-icon">📉</div>
+                            <h3>Loss Limits</h3>
+                            <div class="limit-status">${data.loss}</div>
+                            <p>Maximum loss amount controls</p>
+                        </div>
+                        <div class="rg-limit-card ${data.spending === 'Yes' ? 'enabled' : 'disabled'}">
+                            <div class="limit-icon">💳</div>
+                            <h3>Spending Limits</h3>
+                            <div class="limit-status">${data.spending}</div>
+                            <p>Total spending amount restrictions</p>
+                        </div>
+                        <div class="rg-limit-card ${data.wagering === 'Yes' ? 'enabled' : 'disabled'}">
+                            <div class="limit-icon">🎲</div>
+                            <h3>Wagering Limits</h3>
+                            <div class="limit-status">${data.wagering}</div>
+                            <p>Bet amount and frequency controls</p>
+                        </div>
+                        <div class="rg-limit-card ${data.session === 'Yes' ? 'enabled' : 'disabled'}">
+                            <div class="limit-icon">⏰</div>
+                            <h3>Session Limits</h3>
+                            <div class="limit-status">${data.session}</div>
+                            <p>Time-based gaming session controls</p>
+                        </div>
+                        <div class="rg-limit-card ${data.sportsStake === 'Yes' ? 'enabled' : 'disabled'}">
+                            <div class="limit-icon">⚽</div>
+                            <h3>Sports Stake Limits</h3>
+                            <div class="limit-status">${data.sportsStake}</div>
+                            <p>Sports betting stake restrictions</p>
+                        </div>
+                        <div class="rg-limit-card ${data.casinoStake === 'Yes' ? 'enabled' : 'disabled'}">
+                            <div class="limit-icon">🎰</div>
+                            <h3>Casino Stake Limits</h3>
+                            <div class="limit-status">${data.casinoStake}</div>
+                            <p>Casino game stake controls</p>
+                        </div>
+                        <div class="rg-limit-card ${data.pokerStake === 'Yes' ? 'enabled' : 'disabled'}">
+                            <div class="limit-icon">♠️</div>
+                            <h3>Poker Stake Limits</h3>
+                            <div class="limit-status">${data.pokerStake}</div>
+                            <p>Poker game stake restrictions</p>
+                        </div>
+                        <div class="rg-limit-card ${data.realityCheck === 'Yes' ? 'enabled' : 'disabled'}">
+                            <div class="limit-icon">🔔</div>
+                            <h3>Reality Check</h3>
+                            <div class="limit-status">${data.realityCheck}</div>
+                            <p>Periodic gaming reminders</p>
+                        </div>
+                        <div class="rg-waiting-card">
+                            <div class="waiting-icon">⏳</div>
+                            <h3>Waiting Period</h3>
+                            <div class="waiting-time">${data.waiting} Hours</div>
+                            <p>Required wait time for limit changes</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('rgSection').insertAdjacentHTML('beforeend', detailView);
         }
         
         function showRelatedCompliance(stateName) {
@@ -1332,16 +1778,12 @@ const checkDormancy = async (userId) => {
         }
         
         function goBack(returnTo) {
-            const backBtn = document.getElementById('backButton');
-            const header = document.getElementById('combinedHeader');
-            if (backBtn) backBtn.remove();
-            if (header) header.remove();
-            
-            // Hide all tables
-            document.getElementById('kycTable').style.display = 'none';
-            document.getElementById('seTable').style.display = 'none';
-            document.getElementById('rgTable').style.display = 'none';
-            document.getElementById('miscTable').style.display = 'none';
+            // Remove detail views
+            const detailViews = ['stateDetailView', 'seDetailView', 'rgDetailView', 'miscDetailView', 'dormancyDetailView'];
+            detailViews.forEach(id => {
+                const view = document.getElementById(id);
+                if (view) view.remove();
+            });
             
             // Show appropriate grid
             if (returnTo === 'us-states') {
@@ -2430,21 +2872,45 @@ const checkDormancy = async (userId) => {
         }
         
         function showMiscDetails(stateName) {
-            const rows = document.querySelectorAll('#miscTable tbody tr');
             const miscGrid = document.getElementById('miscGrid');
             if (miscGrid) miscGrid.style.display = 'none';
-            document.getElementById('miscTable').style.display = 'table';
             
-            rows.forEach(row => {
-                const state = row.querySelector('.state').textContent;
-                if (state.includes(stateName)) {
-                    row.style.display = 'table-row';
-                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-            addBackButton('misc');
+            const detailView = `
+                <div id="miscDetailView" class="detail-view">
+                    <div class="detail-header">
+                        <h2>${stateName} - Miscellaneous Services</h2>
+                        <button onclick="goBack('misc')" class="detail-back-btn">← Back to States</button>
+                    </div>
+                    <div class="misc-services">
+                        <div class="service-card available">
+                            <div class="service-icon">⏸️</div>
+                            <h3>Time-out Service</h3>
+                            <div class="service-status">✅ Available</div>
+                            <p>Temporary account suspension feature</p>
+                        </div>
+                        <div class="service-card available">
+                            <div class="service-icon">🔒</div>
+                            <h3>Service Closure</h3>
+                            <div class="service-status">✅ Available</div>
+                            <p>Permanent account closure option</p>
+                        </div>
+                        <div class="service-card available">
+                            <div class="service-icon">📄</div>
+                            <h3>W2G Tax Forms</h3>
+                            <div class="service-status">✅ Available</div>
+                            <p>Automated tax form generation</p>
+                        </div>
+                        <div class="service-card available">
+                            <div class="service-icon">📊</div>
+                            <h3>Win/Loss Statements</h3>
+                            <div class="service-status">✅ Available</div>
+                            <p>Detailed gaming activity reports</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('miscSection').insertAdjacentHTML('beforeend', detailView);
         }
         
         function loadDormancyData() {
@@ -2523,21 +2989,62 @@ const checkDormancy = async (userId) => {
         }
         
         function showDormancyDetails(stateName) {
-            const rows = document.querySelectorAll('#dormancyTable tbody tr');
             const dormancyGrid = document.getElementById('dormancyGrid');
             if (dormancyGrid) dormancyGrid.style.display = 'none';
-            document.getElementById('dormancyTable').style.display = 'table';
             
-            rows.forEach(row => {
-                const state = row.querySelector('.state').textContent;
-                if (state.includes(stateName)) {
-                    row.style.display = 'table-row';
-                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-            addBackButton('dormancy');
+            const dormancyData = {
+                'Arizona': { duration: '36', definition: 'Login', reactivation: 'ID document re-verification required' },
+                'Nevada': { duration: '16', definition: 'No Wagering for 16 Months', reactivation: 'Property visit and ID document submission' },
+                'New Jersey': { duration: '24', definition: 'Login', reactivation: 'ID document re-verification required' }
+            };
+            
+            const data = dormancyData[stateName] || { duration: '36', definition: 'Login', reactivation: 'ID document re-verification required' };
+            
+            const detailView = `
+                <div id="dormancyDetailView" class="detail-view">
+                    <div class="detail-header">
+                        <h2>${stateName} - Dormancy Management</h2>
+                        <button onclick="goBack('dormancy')" class="detail-back-btn">← Back to States</button>
+                    </div>
+                    <div class="dormancy-overview">
+                        <div class="dormancy-main-card">
+                            <div class="dormancy-icon">⏰</div>
+                            <h3>Dormancy Period</h3>
+                            <div class="dormancy-duration">${data.duration} Months</div>
+                            <p>Account becomes dormant after this period</p>
+                        </div>
+                        <div class="dormancy-info-card">
+                            <div class="info-icon">📋</div>
+                            <h3>Dormancy Definition</h3>
+                            <p>${data.definition}</p>
+                        </div>
+                        <div class="dormancy-info-card">
+                            <div class="info-icon">🔄</div>
+                            <h3>Reactivation Process</h3>
+                            <p>${data.reactivation}</p>
+                        </div>
+                        <div class="dormancy-restrictions">
+                            <h3>During Dormancy Period</h3>
+                            <div class="restriction-grid">
+                                <div class="restriction-item disabled">
+                                    <span class="restriction-icon">💰</span>
+                                    <span>Deposits: Not Allowed</span>
+                                </div>
+                                <div class="restriction-item disabled">
+                                    <span class="restriction-icon">💸</span>
+                                    <span>Withdrawals: Not Allowed</span>
+                                </div>
+                                <div class="restriction-item disabled">
+                                    <span class="restriction-icon">🎮</span>
+                                    <span>Gameplay: Not Allowed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('dormancySection').insertAdjacentHTML('beforeend', detailView);
         }
         
         function goBackMisc() {

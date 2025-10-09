@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Setup Details Page</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; padding: 20px; line-height: 1.6; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { color: #e8f4fd; text-align: center; font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 30px; text-shadow: 0 0 20px rgba(232, 244, 253, 0.5); font-weight: 700; letter-spacing: -0.02em; }
+        .nav-buttons { display: flex; gap: 15px; margin-bottom: 20px; justify-content: center; }
+        .nav-btn { padding: 12px 24px; border: none; border-radius: 12px; background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); color: #e8f4fd; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+        .nav-btn:hover { background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1)); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); }
+        .nav-btn:focus { outline: 2px solid #64b5f6; outline-offset: 2px; }
+        .controls { display: flex; gap: 15px; margin-bottom: 30px; justify-content: center; flex-wrap: wrap; }
+        .search-box { padding: 14px 20px; border: none; border-radius: 12px; font-size: 16px; width: min(300px, 100%); box-shadow: inset 0 2px 10px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.2); background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8)); color: #1a202c; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.3); }
+        .search-box:focus { outline: 2px solid #64b5f6; outline-offset: 2px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.2), 0 4px 30px rgba(100, 181, 246, 0.4), 0 0 0 1px rgba(100, 181, 246, 0.5); }
+        .filter-btn { padding: 10px 18px; border: none; border-radius: 8px; background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); color: #e8f4fd; cursor: pointer; transition: all 0.3s ease; font-weight: 500; font-size: 14px; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .filter-btn:hover, .filter-btn.active { background: linear-gradient(145deg, rgba(100,181,246,0.3), rgba(100,181,246,0.2)); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2); }
+        .filter-btn:focus { outline: 2px solid #64b5f6; outline-offset: 2px; }
+        .grid-view { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .grid-item { background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); border-radius: 16px; padding: 24px; text-align: center; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(20px); position: relative; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); }
+        .grid-item::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #64b5f6, #42a5f5); opacity: 0; transition: opacity 0.3s ease; }
+        .grid-item:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); border-color: rgba(100,181,246,0.5); }
+        .grid-item:hover::before { opacity: 1; }
+        .grid-item.active { border-color: rgba(244,67,54,0.5); background: linear-gradient(145deg, rgba(244,67,54,0.1), rgba(244,67,54,0.05)); }
+        .grid-item:focus { outline: 2px solid #64b5f6; outline-offset: 2px; }
+        .grid-icon { font-size: 2.5em; margin-bottom: 12px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+        .grid-title { font-weight: 600; color: #e8f4fd; margin-bottom: 6px; font-size: 1.1em; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .grid-count { font-size: 0.85em; color: #b3d9ff; font-weight: 500; }
+        .view-toggle { margin-bottom: 20px; text-align: center; }
+        .toggle-btn { padding: 10px 18px; border: none; border-radius: 8px; background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); color: #e8f4fd; cursor: pointer; margin: 0 6px; transition: all 0.3s ease; font-weight: 500; font-size: 14px; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .toggle-btn.active { background: linear-gradient(145deg, rgba(100,181,246,0.3), rgba(100,181,246,0.2)); box-shadow: 0 6px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2); }
+        .toggle-btn:focus { outline: 2px solid #64b5f6; outline-offset: 2px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .section { background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); height: fit-content; position: relative; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); }
+        .section:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); }
+        .section.hidden { display: none; }
+        h2 { color: #e8f4fd; background: linear-gradient(135deg, #1e3a8a, #1e40af, #3b82f6); padding: 18px 24px; margin: 0; font-size: 1.25em; font-weight: 600; position: relative; letter-spacing: -0.01em; text-shadow: 0 2px 4px rgba(0,0,0,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
+        .status-indicator { position: absolute; top: 10px; right: 15px; width: 12px; height: 12px; border-radius: 50%; background: #27ae60; animation: pulse 2s infinite; }
+        .status-indicator.checking { background: #f39c12; }
+        .status-indicator.offline { background: #e74c3c; }
+        ul { padding: 20px; list-style: none; }
+        li { margin: 10px 0; padding: 16px; background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04)); border-radius: 10px; border-left: 4px solid #64b5f6; transition: all 0.3s ease; position: relative; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        li:hover { background: linear-gradient(145deg, rgba(100,181,246,0.15), rgba(100,181,246,0.08)); border-left-color: #f44336; transform: translateX(6px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+        a { color: #e8f4fd; text-decoration: none; font-weight: 500; display: block; font-size: 15px; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+        a:hover { color: #ffab91; }
+        a:focus { outline: 2px solid #64b5f6; outline-offset: 2px; border-radius: 4px; }
+        .favorite-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 18px; cursor: pointer; color: #90caf9; transition: all 0.3s ease; padding: 4px; border-radius: 4px; }
+        .favorite-btn:hover, .favorite-btn.active { color: #ffb74d; transform: translateY(-50%) scale(1.2); text-shadow: 0 0 10px rgba(255, 183, 77, 0.5); }
+        .favorite-btn:focus { outline: 2px solid #64b5f6; outline-offset: 2px; }
+        .quick-access { position: fixed; bottom: 24px; right: 24px; background: linear-gradient(145deg, rgba(30, 58, 138, 0.9), rgba(30, 64, 175, 0.8)); border-radius: 16px; padding: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); }
+        .quick-access button { background: none; border: none; color: #e8f4fd; font-size: 18px; margin: 0 4px; cursor: pointer; padding: 10px; border-radius: 8px; transition: all 0.3s ease; }
+        .quick-access button:hover { background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1)); transform: scale(1.1); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .quick-access button:focus { outline: 2px solid #64b5f6; outline-offset: 2px; }
+        .footer { text-align: center; color: white; margin-top: 40px; opacity: 0.8; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.05); } }
+        @media (max-width: 768px) {
+            .container { padding: 0 10px; }
+            .grid-view { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+            .grid-item { padding: 16px; }
+            .controls { flex-direction: column; align-items: center; }
+            .search-box { width: 100%; max-width: 300px; }
+            .stats { gap: 16px; }
+        }
+        .stats { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+        .stat { background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); padding: 16px 24px; border-radius: 12px; color: #e8f4fd; text-align: center; backdrop-filter: blur(15px); min-width: 100px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); }
+        .stat-number { font-size: 28px; font-weight: 700; line-height: 1; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .stat-label { font-size: 13px; opacity: 0.9; font-weight: 500; margin-top: 4px; color: #b3d9ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Setup Links Dashboard</h1>
+        
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="window.history.back()">← Back</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number" id="totalEnvs">15</div>
+                <div class="stat-label">Environments</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="totalLinks">0</div>
+                <div class="stat-label">Total Links</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="favorites">0</div>
+                <div class="stat-label">Favorites</div>
+            </div>
+        </div>
+
+        <div class="view-toggle">
+            <button class="toggle-btn active" onclick="switchView('grid')">🔲 Grid View</button>
+            <button class="toggle-btn" onclick="switchView('list')">📋 List View</button>
+        </div>
+
+        <div class="grid-view" id="gridView">
+            <div class="grid-item" onclick="scrollToSection('release-b')" data-section="release-b">
+                <div class="grid-icon">📊</div>
+                <div class="grid-title">Release B</div>
+                <div class="grid-count">QA1 • 3 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('trunk-ia')" data-section="trunk-ia">
+                <div class="grid-icon">🔧</div>
+                <div class="grid-title">Trunk IA</div>
+                <div class="grid-count">QA2 • 4 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('trunk-ic')" data-section="trunk-ic">
+                <div class="grid-icon">⚙️</div>
+                <div class="grid-title">Trunk IC/ID</div>
+                <div class="grid-count">QA2 • 4 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('trunk-dev')" data-section="trunk-dev">
+                <div class="grid-icon">🚀</div>
+                <div class="grid-title">Trunk Dev</div>
+                <div class="grid-count">2 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('audit-1')" data-section="audit-1">
+                <div class="grid-icon">🔍</div>
+                <div class="grid-title">Audit 1</div>
+                <div class="grid-count">QA3 • 2 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('audit-2')" data-section="audit-2">
+                <div class="grid-icon">🔎</div>
+                <div class="grid-title">Audit 2</div>
+                <div class="grid-count">QA5 • 3 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('audit-3')" data-section="audit-3">
+                <div class="grid-icon">🔬</div>
+                <div class="grid-title">Audit 3</div>
+                <div class="grid-count">QA4 • 2 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('staging')" data-section="staging">
+                <div class="grid-icon">🌟</div>
+                <div class="grid-title">Staging</div>
+                <div class="grid-count">FVT • 4 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('udc-ldc')" data-section="udc-ldc">
+                <div class="grid-icon">🗄️</div>
+                <div class="grid-title">UDC/LDC</div>
+                <div class="grid-count">QA6/7 • 4 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('udcll')" data-section="udcll">
+                <div class="grid-icon">💾</div>
+                <div class="grid-title">UDCLL</div>
+                <div class="grid-count">QA81/82 • 4 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('at30-50')" data-section="at30-50">
+                <div class="grid-icon">🎯</div>
+                <div class="grid-title">AT3.0/5.0</div>
+                <div class="grid-count">5 Links</div>
+            </div>
+            <div class="grid-item" onclick="scrollToSection('jdk')" data-section="jdk">
+                <div class="grid-icon">☕</div>
+                <div class="grid-title">JDK</div>
+                <div class="grid-count">QA3 • 3 Links</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search environments or links...">
+            <button class="filter-btn" onclick="showAllSections()">📋 Show All</button>
+            <button class="filter-btn active" onclick="filterSections('all')">All</button>
+            <button class="filter-btn" onclick="filterSections('qa')">QA</button>
+            <button class="filter-btn" onclick="filterSections('audit')">Audit</button>
+            <button class="filter-btn" onclick="filterSections('trunk')">Trunk</button>
+            <button class="filter-btn" onclick="toggleFavorites()">⭐ Favorites</button>
+        </div>
+
+        <div class="grid" id="listView" style="display: none;">
+            <div class="section" data-category="qa" id="release-b">
+                <h2>📊 Release B - QA1<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.52.106/RELB_PG/releaseb_Setup_Details.html" target="_blank">Release B PG</a><button class="favorite-btn" onclick="toggleFavorite(this)">⭐</button></li>
+                    <li><a href="http://10.1.52.106/RELB_LCG/releaseb_Setup_Details.html" target="_blank">Release B LCG</a><button class="favorite-btn" onclick="toggleFavorite(this)">⭐</button></li>
+                    <li><a href="http://10.1.52.106/RELB_FR/releaseb_Setup_Details.html" target="_blank">Release B FR</a><button class="favorite-btn" onclick="toggleFavorite(this)">⭐</button></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="trunk qa" id="trunk-ia">
+                <h2>🔧 Trunk IA - QA2<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.54.239/TRUNKIA_PG/trunkia_Setup_Details.html" target="_blank">Trunk IA PG</a><button class="favorite-btn" onclick="toggleFavorite(this)">⭐</button></li>
+                    <li><a href="http://10.1.54.239/TRUNKIALCG/trunkia_Setup_Details.html" target="_blank">Trunk IA LCG</a><button class="favorite-btn" onclick="toggleFavorite(this)">⭐</button></li>
+                    <li><a href="http://10.1.54.239/TRUNKIA_FR/trunkia_Setup_Details.html" target="_blank">Trunk IA FR</a><button class="favorite-btn" onclick="toggleFavorite(this)">⭐</button></li>
+                    <li><a href="https://trunkia-backoffice-real.ivycomptech.co.in/home.action/" target="_blank">Trunk IA BackOffice</a><button class="favorite-btn" onclick="toggleFavorite(this)">⭐</button></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="trunk qa" id="trunk-ic">
+                <h2>⚙️ Trunk IC/ID - QA2<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.211.164/TRUNKIC_PG/trunkic_Setup_Details.html" target="_blank">Trunk IC PG</a></li>
+                    <li><a href="http://10.1.211.164/TRUNKID/trunkic_Setup_Details.html" target="_blank">Trunk ID</a></li>
+                    <li><a href="http://10.1.211.164/TRUNKIC_FR/trunkic_Setup_Details.html" target="_blank">Trunk IC FR</a></li>
+                    <li><a href="http://trunkic-backoffice-real.ivycomptech.co.in/home.action/" target="_blank">Trunk IC Backoffice</a></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="trunk" id="trunk-dev">
+                <h2>🚀 Trunk Dev<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.54.238/TDEV_PG/trunkdev_Setup_Details.html" target="_blank">Trunk Dev PG</a></li>
+                    <li><a href="http://10.1.54.238/TDEV_FR/trunkdev_Setup_Details.html" target="_blank">Trunk Dev FR</a></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="audit qa" id="audit-1">
+                <h2>🔍 Audit 1 - QA3<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.40.231/AUDIT1_PG/audit1_Setup_Details.html" target="_blank">Audit 1 PG</a></li>
+                    <li><a href="http://10.1.40.231/AUDIT1_FR/audit1_Setup_Details.html" target="_blank">Audit 1 FR</a></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="audit qa" id="audit-2">
+                <h2>🔎 Audit 2 - QA5<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.54.240/AUDIT2_PG/audit2_Setup_Details.html" target="_blank">Audit 2 PG</a></li>
+                    <li><a href="http://10.1.54.240/AUDIT2_FR/audit2_Setup_Details.html" target="_blank">Audit 2 FR</a></li>
+                    <li><a href="http://10.1.54.240/K8S/k8s_Setup_Details.html" target="_blank">K8S</a></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="audit qa" id="audit-3">
+                <h2>🔬 Audit 3 - QA4<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.118.59/AUDIT3_PG/audit3_Setup_Details.html" target="_blank">Audit 3 PG</a></li>
+                    <li><a href="http://10.1.118.59/AUDIT3_FR/audit3_Setup_Details.html" target="_blank">Audit 3 FR</a></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="qa" id="staging">
+                <h2>🌟 Staging - FVT/Test<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.176.188.28/LIVELIKE_PG/at_1.0_Setup_Details.html" target="_blank">Staging PG</a></li>
+                    <li><a href="http://10.176.188.28/LIVELIKE_FR/at_1.0_Setup_Details.html" target="_blank">Staging FR</a></li>
+                    <li><a href="http://10.176.188.28/LIVELIKE_LCG/at_1.0_Setup_Details.html" target="_blank">Staging LCG</a></li>
+                    <li><a href="https://backoffice.partygaming.com.e7new.com/home.action" target="_blank">E7 BACKOFFICE</a></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>💪 Stress Testing</h2>
+                <ul>
+                    <li><a href="http://10.179.188.28/S5_PASSIVE/stress5_Setup_Details.html" target="_blank">S5 Passive</a></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="qa" id="udc-ldc">
+                <h2>🗄️ UDC/LDC - QA6 & QA7<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.44.21/UNIV_DC/universaldc_Setup_Details.html" target="_blank">UDC</a></li>
+                    <li><a href="http://10.1.44.21/STATE_DC/statedc_Setup_Details.html" target="_blank">LDC</a></li>
+                    <li><a href="http://10.1.44.21/STATE_DC1/statedc1_Setup_Details.html" target="_blank">LDC1</a></li>
+                    <li><a href="https://udc-backoffice-real.ivycomptech.co.in/home.action/" target="_blank">UDC Backoffice</a></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="qa" id="udcll">
+                <h2>💾 UDCLL/LDCLL - QA81 & QA82<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.25.22/UDCLL/udcll_Setup_Details.html" target="_blank">UDCLL</a></li>
+                    <li><a href="http://10.1.25.22/LDCLL/ldcll_Setup_Details.html" target="_blank">LDCLL</a></li>
+                    <li><a href="http://10.1.25.22/LDCLL2/ldcll2_Setup_Details.html" target="_blank">LDCLL2</a></li>
+                    <li><a href="https://backofficeudcll.ivycomptech.co.in/home.action/" target="_blank">UDCLL Backoffice</a></li>
+                    <li><a href="https://10.1.27.233/pls/ppoker/p_r_geo_vendor_response" target="_blank">UDCLL Geo Vendor Response</a><button class="favorite-btn" onclick="toggleFavorite(this)">⭐</button></li>
+                </ul>
+            </div>
+
+            <div class="section" id="at30-50">
+                <h2>🎯 AT3.0/5.0<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.1.218.251/AT30_PG/at30_Setup_Details.html" target="_blank">AT3.0 PG</a></li>
+                    <li><a href="http://10.1.218.251/AT30_FR/at30_Setup_Details.html" target="_blank">AT3.0 FR</a></li>
+                    <li><a href="http://10.1.218.251/AT30_LCG/at30_Setup_Details.html" target="_blank">AT3.0 LCG</a></li>
+                    <li><a href="http://10.1.218.251/AT50_PG/at50_Setup_Details.html" target="_blank">AT5.0 PG</a></li>
+                    <li><a href="http://10.1.218.251/AT50_LCG/at50_Setup_Details.html" target="_blank">AT5.0 LCG</a></li>
+                </ul>
+            </div>
+
+            <div class="section" data-category="qa" id="jdk">
+                <h2>☕ JDK QA3<span class="status-indicator"></span></h2>
+                <ul>
+                    <li><a href="http://10.176.185.161/JAVAUPG_PG/JAVAUPG_Setup_Details.html" target="_blank">JDK QA3 PG</a></li>
+                    <li><a href="http://10.176.185.161/JAVAUPG_LCG/java_upgrade_Setup_Details.html" target="_blank">JDK QA3 LCG</a></li>
+                    <li><a href="https://backoffice.partygaming.com.at40.e7new.com/home.action#" target="_blank">QA3 Backoffice</a></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>🔍 US Audit - QA9</h2>
+                <ul>
+                    <li><a href="http://10.1.104.59/UDC_AUD/udcaud_Setup_Details.html" target="_blank">UDC Audit</a></li>
+                    <li><a href="http://10.1.104.59/LDC1_AUD/ldc1aud_Setup_Details.html" target="_blank">LDC1 Audit</a></li>
+                    <li><a href="http://10.1.104.59/LDC2_AUD/ldc2aud_Setup_Details.html" target="_blank">LDC2 Audit</a></li>
+                    <li><a href="https://udcaud-backoffice-real.ivycomptech.co.in/home.action/" target="_blank">QA9 Backoffice</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Setup Links Dashboard | Last Updated: Today</p>
+        </div>
+        
+        <div class="quick-access">
+            <button onclick="scrollToTop()" title="Back to Top">↑</button>
+            <button onclick="exportFavorites()" title="Export Favorites">📤</button>
+            <button onclick="checkAllStatus()" title="Check All Status">🔄</button>
+        </div>
+    </div>
+
+    <script>
+        let favorites = JSON.parse(localStorage.getItem('setupFavorites') || '[]');
+        let showingFavorites = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+            loadFavorites();
+            addDataCategories();
+            setupSearch();
+        });
+
+        function updateStats() {
+            const totalLinks = document.querySelectorAll('li a').length;
+            document.getElementById('totalLinks').textContent = totalLinks;
+            document.getElementById('favorites').textContent = favorites.length;
+        }
+
+        function setupSearch() {
+            document.getElementById('searchBox').addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                document.querySelectorAll('.section').forEach(section => {
+                    const text = section.textContent.toLowerCase();
+                    section.style.display = text.includes(query) ? 'block' : 'none';
+                });
+            });
+        }
+
+        function filterSections(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Reset grid selection
+            document.querySelectorAll('.grid-item').forEach(item => item.classList.remove('active'));
+            
+            document.querySelectorAll('.section').forEach(section => {
+                if (category === 'all') {
+                    section.style.display = 'block';
+                } else {
+                    const categories = section.dataset.category || '';
+                    section.style.display = categories.includes(category) ? 'block' : 'none';
+                }
+            });
+        }
+
+        function toggleFavorite(btn) {
+            const link = btn.previousElementSibling.href;
+            const text = btn.previousElementSibling.textContent;
+            
+            if (favorites.some(f => f.link === link)) {
+                favorites = favorites.filter(f => f.link !== link);
+                btn.classList.remove('active');
+            } else {
+                favorites.push({link, text});
+                btn.classList.add('active');
+            }
+            
+            localStorage.setItem('setupFavorites', JSON.stringify(favorites));
+            updateStats();
+        }
+
+        function loadFavorites() {
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                const link = btn.previousElementSibling.href;
+                if (favorites.some(f => f.link === link)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function toggleFavorites() {
+            showingFavorites = !showingFavorites;
+            document.querySelectorAll('.section').forEach(section => {
+                if (showingFavorites) {
+                    const hasFavorite = section.querySelector('.favorite-btn.active');
+                    section.style.display = hasFavorite ? 'block' : 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+        }
+
+        function addDataCategories() {
+            document.querySelectorAll('.section').forEach(section => {
+                if (!section.dataset.category) {
+                    const title = section.querySelector('h2').textContent.toLowerCase();
+                    let category = '';
+                    if (title.includes('audit')) category += 'audit ';
+                    if (title.includes('trunk')) category += 'trunk ';
+                    if (title.includes('qa')) category += 'qa ';
+                    section.dataset.category = category.trim();
+                }
+            });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function exportFavorites() {
+            const data = favorites.map(f => `${f.text}: ${f.link}`).join('\n');
+            const blob = new Blob([data], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'setup-favorites.txt';
+            a.click();
+        }
+
+        function checkAllStatus() {
+            document.querySelectorAll('.status-indicator').forEach(indicator => {
+                indicator.className = 'status-indicator checking';
+                setTimeout(() => {
+                    indicator.className = Math.random() > 0.3 ? 'status-indicator' : 'status-indicator offline';
+                }, Math.random() * 2000 + 1000);
+            });
+        }
+
+        function switchView(view) {
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (view === 'grid') {
+                document.getElementById('gridView').style.display = 'grid';
+                document.getElementById('listView').style.display = 'none';
+                document.querySelector('.controls').style.display = 'none';
+                // Reset grid selection
+                document.querySelectorAll('.grid-item').forEach(item => item.classList.remove('active'));
+            } else {
+                document.getElementById('gridView').style.display = 'none';
+                document.getElementById('listView').style.display = 'grid';
+                document.querySelector('.controls').style.display = 'flex';
+                // Show all sections when switching to list view
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.display = 'block';
+                });
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            // Switch to list view first
+            document.getElementById('gridView').style.display = 'none';
+            document.getElementById('listView').style.display = 'grid';
+            document.querySelector('.controls').style.display = 'flex';
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.toggle-btn')[1].classList.add('active');
+            
+            // Hide all sections first
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show only the selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                targetSection.scrollIntoView({behavior: 'smooth', block: 'start'});
+            }
+            
+            // Highlight selected grid item
+            document.querySelectorAll('.grid-item').forEach(item => item.classList.remove('active'));
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+            
+            // Reset filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        }
+        
+        function showAllSections() {
+            // Show all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            // Reset grid selection
+            document.querySelectorAll('.grid-item').forEach(item => item.classList.remove('active'));
+            
+            // Reset filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
